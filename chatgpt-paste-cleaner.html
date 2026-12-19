@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" data-page="paste" data-default-preset="plain">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ChatGPT Paste Cleaner — Remove Markdown From a ChatGPT Copy &amp; Paste | TrimAI</title>
+<meta name="description" content="Paste a ChatGPT or Claude reply to remove ** asterisks, # headings, --- rules, and messy blank lines in one click. Free, private, 100% in your browser.">
+<link rel="canonical" href="https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrimAI">
+<meta property="og:title" content="ChatGPT Paste Cleaner — Remove Markdown From a ChatGPT Copy &amp; Paste | TrimAI">
+<meta property="og:description" content="Paste a ChatGPT or Claude reply to remove ** asterisks, # headings, --- rules, and messy blank lines in one click. Free, private, 100% in your browser.">
+<meta property="og:url" content="https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html">
+<meta property="og:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT Paste Cleaner — Remove Markdown From a ChatGPT Copy &amp; Paste | TrimAI">
+<meta name="twitter:description" content="Paste a ChatGPT or Claude reply to remove ** asterisks, # headings, --- rules, and messy blank lines in one click. Free, private, 100% in your browser.">
+<meta name="twitter:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html#app",
+      "name": "TrimAI ChatGPT Paste Cleaner",
+      "url": "https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html",
+      "description": "Free ChatGPT paste cleaner that removes markdown asterisks, # headings, --- dividers, links, and messy blank lines from copied ChatGPT and Claude replies. Runs 100% in the browser.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Works in any modern browser.",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Remove **bold** and *italic* asterisks from a ChatGPT or Claude paste",
+        "Strip # markdown headings, --- divider lines, and backticks",
+        "Flatten [label](url) links into plain text",
+        "Collapse extra blank lines, trim trailing spaces, and normalize line endings",
+        "Plain text, Chat · Slack, Email · Docs, and Markdown presets"
+      ],
+      "isPartOf": {
+        "@id": "https://wnrdmffkrn-wq.github.io/trimai/#website"
+      },
+      "@type": "WebApplication"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Text Cleaner",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/clean.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ChatGPT Paste Cleaner",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I remove markdown from a ChatGPT paste?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my ChatGPT text paste with asterisks and # symbols?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ChatGPT and Claude format answers in Markdown. When you copy a reply, the **, #, -, and --- markers can be copied along with the words, and email editors, documents, and chat apps show them as raw characters. TrimAI removes those markers without changing your text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix broken line breaks when pasting ChatGPT text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Paste the text here and pick the Chat · Slack preset to remove blank lines between lines, or keep Email · Docs to leave one clean paragraph gap. TrimAI also normalizes line endings, trims trailing spaces, and collapses runs of blank lines — it does not rewrap, translate, or rewrite your sentences."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for Claude, Gemini, and Copilot replies too?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ChatGPT, Claude, Gemini, Copilot, and copied Notion pages use the same markdown-style formatting, so the same cleaner handles them all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which preset should I use for KakaoTalk, Slack, or email?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Chat · Slack for KakaoTalk, Slack, Discord, and Teams: it keeps short - bullets and removes blank lines. Use Email · Docs for Gmail, Outlook, Word, or Google Docs: it switches to • bullets and keeps one blank line between paragraphs. Use Plain text when you want every formatting symbol gone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my pasted ChatGPT text uploaded or stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The cleaner runs entirely in your browser with JavaScript. Nothing you paste is sent to a server, saved, or logged — you can even save this page and use it offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep markdown formatting on purpose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose the Markdown preset to keep #, **, and links as written; only bullet symbols and extra blank lines are tidied. You can also turn off individual rules under Options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work with Korean text and other languages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. TrimAI only changes formatting symbols, so Korean, English, and other languages are cleaned the same way. Nothing is translated or rewritten."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="TrimAI home">
+      <img src="favicon.svg" alt="" width="30" height="30">
+      <span>TrimAI</span>
+    </a>
+    <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+      <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+    </nav>
+    <button type="button" class="lang-toggle" id="btn-lang" data-i18n="lang.btn" data-i18n-aria="lang.aria" aria-label="Switch language to Korean">한국어</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="crumbs" data-i18n-aria="crumbs.aria" aria-label="Breadcrumb">
+    <a href="index.html" data-i18n="crumb.home">Home</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="clean.html" data-i18n="crumb.clean">AI Text Cleaner</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <span aria-current="page" data-i18n="crumb.paste">ChatGPT Paste Cleaner</span>
+  </nav>
+
+  <section class="page-hero">
+    <span class="kicker" data-i18n="pp.kicker">FREE CHATGPT PASTE CLEANER · 100% IN-BROWSER</span>
+    <h1 class="page-title" data-i18n="pp.h1">ChatGPT Paste Cleaner — remove markdown from a copy &amp; paste</h1>
+    <p class="hero-sub" data-i18n="pp.sub">Copied a reply from ChatGPT or Claude and got ** asterisks, # headings, and odd blank lines? Paste it below. TrimAI strips the markdown and tidies line spacing as you type, then gives you plain text ready for email, Notion, KakaoTalk, or Slack — privately, in your browser.</p>
+  </section>
+
+  <!-- CLEANER TOOL -->
+  <section class="tool-shell" aria-label="ChatGPT paste cleaner tool">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" data-i18n="c.inLabel">Original AI text</span>
+          <div class="card-actions">
+            <button type="button" class="btn-ghost" id="btn-sample" data-i18n="c.sample">Sample</button>
+            <button type="button" class="btn-ghost" id="btn-clear" data-i18n="c.clear">Clear</button>
+          </div>
+        </div>
+        <textarea id="input-text" data-i18n-aria="c.inputAria" aria-label="AI text to clean" spellcheck="false"></textarea>
+        <div class="preset-strip" id="preset-chips">
+          <button type="button" class="pill active" data-preset="plain" aria-pressed="true" data-i18n="c.pPlain">Plain text</button>
+          <button type="button" class="pill" data-preset="email" aria-pressed="false" data-i18n="c.pEmail">Email · Docs</button>
+          <button type="button" class="pill" data-preset="chat" aria-pressed="false" data-i18n="c.pChat">Chat · Slack</button>
+          <button type="button" class="pill" data-preset="md" aria-pressed="false" data-i18n="c.pMd">Markdown</button>
+        </div>
+        <button type="button" class="opt-toggle" id="btn-opt-toggle" aria-expanded="false" aria-controls="opt-panel">
+          <span id="t-opt-toggle">Options ▸</span>
+        </button>
+        <div class="opt-grid hidden" id="opt-panel">
+          <label class="opt-item"><input type="checkbox" id="opt-bold" checked><span data-i18n="c.optBold">Remove **bold** asterisks</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-dash" checked><span data-i18n="c.optDash">Em-dash (—) → -</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-quotes" checked><span data-i18n="c.optQuotes">Straighten curly quotes</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-lines" checked><span data-i18n="c.optLines">Trim extra blank lines</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" data-i18n="c.outLabel">Clean result</span>
+          <span class="stat-badge mono" id="diff-badge">0 chars</span>
+        </div>
+        <div class="output-box" id="output-text" data-i18n-aria="c.outputAria" aria-label="Cleaned text"></div>
+        <div class="actions">
+          <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
+        </div>
+      </div>
+    </div>
+    <p class="panel-footlink-wrap"><a class="panel-footlink" href="clean.html" data-i18n="pp.more.clean">Open the full AI Text Cleaner page →</a></p>
+  </section>
+
+  <div class="landing">
+    <section class="section-block" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="pp.how.title">How to clean a ChatGPT paste in 3 steps</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="pp.how.1.t">Copy the reply</h3>
+          <p data-i18n="pp.how.1.d">Use the copy button on a ChatGPT, Claude, Gemini, or Copilot answer. Markdown symbols like ** and # often come along for the ride.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="pp.how.2.t">Paste it into the box above</h3>
+          <p data-i18n="pp.how.2.d">Plain text is selected by default on this page. Switch to Chat · Slack for messaging apps or Email · Docs for mail and documents.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="pp.how.3.t">Copy clean text</h3>
+          <p data-i18n="pp.how.3.d">Press Copy clean text and paste it into Gmail, Outlook, Notion, Google Docs, KakaoTalk, or Slack. Nothing leaves your browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="why-title">
+      <h2 id="why-title" data-i18n="pp.why.title">Why copied ChatGPT text looks broken</h2>
+      <p class="section-lead" data-i18n="pp.why.p1">ChatGPT and Claude write answers in Markdown: **bold**, # headings, --- dividers, bullet lists, and [links](url). When you copy the reply — especially with the Copy button or from a plain-text view — those symbols can land in your clipboard and show up as clutter in email, Word, Hangul, or a chat app.</p>
+      <p class="section-lead" data-i18n="pp.why.p2">Copied text can also carry curly quotes, em-dashes, trailing spaces, and runs of extra blank lines. TrimAI normalizes line endings, trims trailing spaces, collapses runs of blank lines, and can tighten spacing further with the Chat · Slack preset. It only edits formatting — your words and language stay exactly as written.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="clean-title">
+      <h2 id="clean-title" data-i18n="pp.clean.title">What this paste cleaner removes</h2>
+      <p class="section-lead" data-i18n="pp.clean.lead">Every rule runs locally in JavaScript on this page. Turn any of them off under Options.</p>
+      <div class="feature-grid">
+        <div class="feature"><strong data-i18n="pp.f1.t">Bold and italic asterisks</strong><span data-i18n="pp.f1.d">Strips **, __, and * wrappers around bold and italic words while keeping the words themselves.</span></div>
+        <div class="feature"><strong data-i18n="pp.f2.t">Headings and divider lines</strong><span data-i18n="pp.f2.d">Removes #, ##, and ### prefixes at the start of lines and deletes --- and *** divider lines.</span></div>
+        <div class="feature"><strong data-i18n="pp.f3.t">Links and inline code</strong><span data-i18n="pp.f3.d">Turns [label](url) into label (url) and removes backticks from `code`.</span></div>
+        <div class="feature"><strong data-i18n="pp.f4.t">Bullets matched to your preset</strong><span data-i18n="pp.f4.d">Email · Docs turns * and - bullets into •, Chat · Slack uses -, and Plain text drops the bullet symbols entirely.</span></div>
+        <div class="feature"><strong data-i18n="pp.f5.t">Blank lines and trailing spaces</strong><span data-i18n="pp.f5.d">Collapses runs of empty lines into one clean paragraph gap, trims trailing spaces, and normalizes line endings.</span></div>
+        <div class="feature"><strong data-i18n="pp.f6.t">Curly quotes and em-dashes</strong><span data-i18n="pp.f6.d">Curly quotes become straight quotes and long dashes (—) become a simple hyphen (-).</span></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="presets-title">
+      <h2 id="presets-title" data-i18n="pp.presets.title">Which preset should I use?</h2>
+      <p class="section-lead" data-i18n="pp.presets.lead">All four presets above are the same ones used on the AI Text Cleaner page — pick the one that matches where you are pasting.</p>
+      <div class="feature-grid">
+        <div class="feature"><strong data-i18n="pp.preset.plain.t">Plain text</strong><span data-i18n="pp.preset.plain.d">Strips every markdown symbol, drops bullet characters, and turns links into plain URLs. Best for forms, notes, or apps that show raw symbols.</span></div>
+        <div class="feature"><strong data-i18n="pp.preset.chat.t">Chat · Slack</strong><span data-i18n="pp.preset.chat.d">Keeps - bullets and removes blank lines between lines, so replies paste neatly into KakaoTalk, Slack, Discord, or Teams.</span></div>
+        <div class="feature"><strong data-i18n="pp.preset.email.t">Email · Docs</strong><span data-i18n="pp.preset.email.d">Uses • bullets and keeps one blank line between paragraphs — tidy for Gmail, Outlook, Word, or Google Docs.</span></div>
+        <div class="feature"><strong data-i18n="pp.preset.md.t">Markdown</strong><span data-i18n="pp.preset.md.d">Keeps #, **, and links intact and only tidies bullet symbols and extra blank lines, for Notion, Obsidian, or GitHub.</span></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="pp.faq.title">ChatGPT paste cleaner FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq.p1.q">How do I remove markdown from a ChatGPT paste?</summary>
+          <div class="faq-a"><p data-i18n="faq.p1.a">Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p2.q">Why does my ChatGPT text paste with asterisks and # symbols?</summary>
+          <div class="faq-a"><p data-i18n="faq.p2.a">ChatGPT and Claude format answers in Markdown. When you copy a reply, the **, #, -, and --- markers can be copied along with the words, and email editors, documents, and chat apps show them as raw characters. TrimAI removes those markers without changing your text.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p3.q">How do I fix broken line breaks when pasting ChatGPT text?</summary>
+          <div class="faq-a"><p data-i18n="faq.p3.a">Paste the text here and pick the Chat · Slack preset to remove blank lines between lines, or keep Email · Docs to leave one clean paragraph gap. TrimAI also normalizes line endings, trims trailing spaces, and collapses runs of blank lines — it does not rewrap, translate, or rewrite your sentences.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p4.q">Does it work for Claude, Gemini, and Copilot replies too?</summary>
+          <div class="faq-a"><p data-i18n="faq.p4.a">Yes. ChatGPT, Claude, Gemini, Copilot, and copied Notion pages use the same markdown-style formatting, so the same cleaner handles them all.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p5.q">Which preset should I use for KakaoTalk, Slack, or email?</summary>
+          <div class="faq-a"><p data-i18n="faq.p5.a">Use Chat · Slack for KakaoTalk, Slack, Discord, and Teams: it keeps short - bullets and removes blank lines. Use Email · Docs for Gmail, Outlook, Word, or Google Docs: it switches to • bullets and keeps one blank line between paragraphs. Use Plain text when you want every formatting symbol gone.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p6.q">Is my pasted ChatGPT text uploaded or stored?</summary>
+          <div class="faq-a"><p data-i18n="faq.p6.a">No. The cleaner runs entirely in your browser with JavaScript. Nothing you paste is sent to a server, saved, or logged — you can even save this page and use it offline.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p7.q">Can I keep markdown formatting on purpose?</summary>
+          <div class="faq-a"><p data-i18n="faq.p7.a">Yes. Choose the Markdown preset to keep #, **, and links as written; only bullet symbols and extra blank lines are tidied. You can also turn off individual rules under Options.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.p8.q">Does it work with Korean text and other languages?</summary>
+          <div class="faq-a"><p data-i18n="faq.p8.a">Yes. TrimAI only changes formatting symbols, so Korean, English, and other languages are cleaned the same way. Nothing is translated or rewritten.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="note-box" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-i18n="pp.privacy.title">Private by design</h2>
+      <p data-i18n="pp.privacy.body">TrimAI has no server-side processing and no analytics script on this page. Your pasted text never leaves the device — you can save this page and use it offline.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="related-title">
+      <h2 id="related-title" data-i18n="pp.related.title">Related tools and guides</h2>
+      <div class="guide-links">
+        <a class="guide-link" href="clean.html">
+          <strong data-i18n="pp.related.clean.t">AI Text Cleaner</strong>
+          <span data-i18n="pp.related.clean.d">The full cleaner page with every option, guide, and FAQ — the same tool as above.</span>
+        </a>
+        <a class="guide-link" href="cost.html">
+          <strong data-i18n="pp.related.cost.t">AI Cost Calculator</strong>
+          <span data-i18n="pp.related.cost.d">Compare ChatGPT Plus and Claude Pro with API pricing for your daily usage.</span>
+        </a>
+        <a class="guide-link" href="claude-vs-gpt-api-cost.html">
+          <strong data-i18n="pp.related.vs.t">Claude vs ChatGPT vs Gemini API cost</strong>
+          <span data-i18n="pp.related.vs.d">Per-token prices side by side and the $20 flat-plan break-even by usage.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <section class="site-feedback" aria-labelledby="feedback-title">
+      <h2 class="feedback-title" id="feedback-title" data-i18n="footer.feedback.title">Found a bug or have a feature idea?</h2>
+      <div class="feedback-actions">
+        <a class="feedback-btn feedback-btn-primary" href="mailto:wnrdmffkrn@gmail.com?subject=[TrimAI]%20Feedback">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="footer.feedback.email">Send feedback (Email)</span>
+        </a>
+        <a class="feedback-btn" href="https://github.com/wnrdmffkrn-wq/trimai/issues/new" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+          <span data-i18n="footer.feedback.github">GitHub Issues</span>
+        </a>
+      </div>
+    </section>
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
+      <nav class="footer-links" data-i18n-aria="footer.aria" aria-label="Footer">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+        <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+      </nav>
+    </div>
+    <p data-i18n="footer.tagline">Free AI text cleaner &amp; AI cost calculator. Everything runs in your browser.</p>
+    <p data-i18n="footer.privacy">All processing happens on your device. No text is uploaded or stored.</p>
+    <p data-i18n="footer.estimate">Costs are estimates — check official pricing pages before deciding.</p>
+    <p data-i18n="footer.rights">© 2026 TrimAI</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

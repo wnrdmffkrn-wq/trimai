@@ -14,6 +14,8 @@ trimai-site/
 ├── index.html              # 메인 허브 (글 청소기 + 비용 계산기 탭 전환)
 ├── clean.html              # AI Text Cleaner 전용 SEO 랜딩 (도구 + 사용법 + FAQ)
 ├── cost.html               # AI Cost Calculator 전용 SEO 랜딩 (도구 + 요금표 + FAQ + 주의사항)
+├── chatgpt-paste-cleaner.html  # ChatGPT 복붙 정리 SEO 랜딩 (기본 프리셋: Plain text, FAQ 8개)
+├── claude-vs-gpt-api-cost.html # Claude vs ChatGPT vs Gemini API 비용 비교 랜딩 (요금 비교표 + $20 손익분기 + FAQ 8개)
 ├── clean/index.html        # 짧은 주소 .../trimai/clean → clean.html 자동 리다이렉트
 ├── cost/index.html         # 짧은 주소 .../trimai/cost → cost.html 자동 리다이렉트
 ├── assets/
@@ -23,7 +25,7 @@ trimai-site/
 ├── apple-touch-icon.png    # iOS 홈 화면 아이콘 (180×180)
 ├── og-image.png            # OpenGraph/Twitter 공유 카드 이미지 (1200×630)
 ├── robots.txt              # 크롤링 허용 + 사이트맵 주소
-├── sitemap.xml             # 3개 페이지 사이트맵
+├── sitemap.xml             # 5개 페이지 사이트맵
 └── README.md
 ```
 
@@ -34,6 +36,8 @@ trimai-site/
 | `index.html` | `/trimai/` | TrimAI, AI text cleaner, AI cost calculator | 두 도구를 첫 화면에서 탭으로 바로 사용, 전용 페이지 링크 카드 |
 | `clean.html` | `/trimai/clean.html` | AI text cleaner, remove markdown asterisks from ChatGPT, AI 복붙 글 정리 | 청소기 도구가 최상단, 사용법 3단계 · 제거 항목 6개 · FAQ 7개 |
 | `cost.html` | `/trimai/cost.html` | ChatGPT Plus vs API cost calculator, Claude Pro vs API calculator, AI 구독 비용 비교 | 계산기가 최상단(+가벼움/보통/헤비 원탭), 계산 방식 · 요금표 · 손익분기 설명 · FAQ 5개 · 추정치 주의사항 |
+| `chatgpt-paste-cleaner.html` | `/trimai/chatgpt-paste-cleaner.html` | remove markdown from chatgpt paste, ChatGPT 복붙 줄바꿈 깨짐 정리 | 청소기 도구(Plain text 기본 프리셋) + 사용법 3단계 · 원인 설명 · 제거 항목 6개 · 프리셋 안내 4개 · FAQ 8개 · 프라이버시 |
+| `claude-vs-gpt-api-cost.html` | `/trimai/claude-vs-gpt-api-cost.html` | claude vs chatgpt vs gemini api cost calculator, Claude GPT API 구독 비용 비교 | 계산기 도구(같은 모델·프리셋·원/달러 토글) + Claude·ChatGPT·제미나이 요금 비교표 · $20 손익분기 표 · 비교 포인트 6개 · FAQ 8개 · 추정치 주의사항 |
 
 짧은 주소 `https://wnrdmffkrn-wq.github.io/trimai/clean`, `.../trimai/cost`로 들어와도 각각 `clean.html`, `cost.html`로 자동 이동합니다(`clean/index.html`, `cost/index.html` 리다이렉트 스텁). 검색 색인은 canonical이 가리키는 `clean.html` / `cost.html`로 모입니다.
 
@@ -44,6 +48,7 @@ trimai-site/
 - **복사**: `navigator.clipboard.writeText` → 실패/미지원 시 `execCommand('copy')` → 그것도 실패하면 결과 영역 선택 + 안내 토스트 순서로 폴백합니다.
 - **비용 계산기 모델 표**: `assets/app.js`의 `MODELS` 배열(입력·출력 100만 토큰당 USD, 정액 구독 `flatUsd`), 환율 `FX = 1400`, 글 길이 `TOKENS_MAP`에서 관리합니다. 요금을 바꾸면 `cost.html`의 요금표(`table.price`)와 FAQ 문장도 함께 맞춰 주세요.
 - **상태 저장 키**: `trimai_lang`, `trimai_currency`, `trimai_preset`, `trimai_msgs`, `trimai_len`, `trimai_tab` (허브 탭).
+- **페이지 기본 프리셋**: `<html data-default-preset="plain">`처럼 지정하면 저장된 선택이 없는 첫 방문에서 그 프리셋이 기본으로 켜집니다(`chatgpt-paste-cleaner.html`이 `plain` 사용). 저장된 선택이 있으면 그 값이 우선합니다.
 
 ---
 
@@ -99,9 +104,11 @@ git add -A && git commit -m "Update TrimAI site" && git push origin main
 | `index.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `WebSite`·`WebApplication`의 `url`/`@id`/`publisher.url` |
 | `clean.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
 | `cost.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
+| `chatgpt-paste-cleaner.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
+| `claude-vs-gpt-api-cost.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
 | `clean/index.html`, `cost/index.html` | 리다이렉트 대상 절대 주소(리다이렉트 URL·canonical) |
 | `robots.txt` | `Sitemap:` 주소 |
-| `sitemap.xml` | `<loc>` 3개 |
+| `sitemap.xml` | `<loc>` 5개 |
 
 치환 예시 (저장소 루트에서):
 
@@ -126,8 +133,8 @@ grep -rl "https://wnrdmffkrn-wq.github.io/trimai" . | xargs sed -i 's#https://wn
 - [ ] https://search.google.com/search-console → **속성 추가** → *URL 접두어* 방식으로 `https://wnrdmffkrn-wq.github.io/trimai/` 등록 (GitHub 계정이면 *도메인* 속성도 가능)
 - [ ] 소유 확인 (HTML 태그 방식이면 `<head>`에 메타태그 한 줄 추가 후 푸시, 또는 GitHub 저장소 접근 권한 확인)
 - [ ] **Sitemaps** → `sitemap.xml` 제출: `https://wnrdmffkrn-wq.github.io/trimai/sitemap.xml`
-- [ ] **URL 검사**로 `clean.html`, `cost.html` 각각 색인 요청
-- [ ] 1~2주 뒤 **색인 → 페이지**에서 3개 페이지 색인 여부 확인
+- [ ] **URL 검사**로 `clean.html`, `cost.html`, `chatgpt-paste-cleaner.html`, `claude-vs-gpt-api-cost.html` 각각 색인 요청
+- [ ] 1~2주 뒤 **색인 → 페이지**에서 5개 페이지 색인 여부 확인
 - [ ] `robots.txt`가 `200`으로 열리는지 확인 (Sitemap 줄 포함)
 - [ ] 리치 결과 테스트: https://search.google.com/test/rich-results 에 URL 입력 → FAQ / Breadcrumb / WebApplication 인식 확인
 

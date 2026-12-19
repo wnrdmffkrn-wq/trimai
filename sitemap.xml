@@ -2,7 +2,7 @@
 <!--
   TrimAI sitemap
   All URLs use the GitHub Pages project address: https://wnrdmffkrn-wq.github.io/trimai/
-  If the username, repo name, or custom domain changes, replace the base URL in all three <loc> values.
+  If the username, repo name, or custom domain changes, replace the base URL in all five <loc> values.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -22,5 +22,17 @@
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wnrdmffkrn-wq.github.io/trimai/chatgpt-paste-cleaner.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

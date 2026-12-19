@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-page="vs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Claude vs ChatGPT vs Gemini API Cost Calculator — $20 Break-Even | TrimAI</title>
+<meta name="description" content="Compare Claude, ChatGPT, and Gemini API prices for your daily usage and see where the $20 ChatGPT Plus or Claude Pro plan breaks even. Free and in-browser.">
+<link rel="canonical" href="https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrimAI">
+<meta property="og:title" content="Claude vs ChatGPT vs Gemini API Cost Calculator — $20 Break-Even | TrimAI">
+<meta property="og:description" content="Compare Claude, ChatGPT, and Gemini API prices for your daily usage and see where the $20 ChatGPT Plus or Claude Pro plan breaks even. Free and in-browser.">
+<meta property="og:url" content="https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html">
+<meta property="og:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude vs ChatGPT vs Gemini API Cost Calculator — $20 Break-Even | TrimAI">
+<meta name="twitter:description" content="Compare Claude, ChatGPT, and Gemini API prices for your daily usage and see where the $20 ChatGPT Plus or Claude Pro plan breaks even. Free and in-browser.">
+<meta name="twitter:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html#app",
+      "name": "TrimAI Claude vs ChatGPT vs Gemini API Cost Calculator",
+      "url": "https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html",
+      "description": "Free API cost calculator comparing Claude, ChatGPT (GPT-4o, GPT-4o mini), and Gemini prices with the $20 ChatGPT Plus or Claude Pro subscription and its break-even usage.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Works in any modern browser.",
+      "isAccessibleForFree": true,
+      "inLanguage": [
+        "en",
+        "ko"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Claude vs ChatGPT vs Gemini API price comparison",
+        "$20 ChatGPT Plus or Claude Pro break-even by messages per day",
+        "Light, Regular, and Heavy one-tap usage presets",
+        "KRW and USD currency display"
+      ],
+      "isPartOf": {
+        "@id": "https://wnrdmffkrn-wq.github.io/trimai/#website"
+      },
+      "@type": "WebApplication"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Cost Calculator",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/cost.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude vs ChatGPT vs Gemini API Cost",
+          "item": "https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/claude-vs-gpt-api-cost.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which is cheaper: Claude, ChatGPT, or Gemini API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the model tier. In this calculator's list prices, Gemini 2.5 Flash and GPT-4o mini tie for cheapest at $0.15 input / $0.60 output per 1M tokens. Claude 3.5 Haiku sits in the middle at $0.80 / $4.00. Among the bigger models, GPT-4o ($2.50 / $10.00) is cheaper than Claude Sonnet ($3.00 / $15.00). Put your own daily usage into the calculator above for a monthly estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Claude API more expensive than ChatGPT API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At comparable flagship tiers, yes: Claude Sonnet costs $3 input / $15 output per 1M tokens versus GPT-4o at $2.50 / $10 — about 20% more on input and 50% more on output. At this calculator's 40/60 input-to-output mix that is roughly 46% higher ($9.18 vs $6.30 at 25 messages a day). For smaller models, Claude 3.5 Haiku ($0.80 / $4.00) costs more than GPT-4o mini ($0.15 / $0.60) as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many messages a day until Claude or ChatGPT API costs $20?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At Medium length (about 1,200 tokens) with this calculator's 40/60 input-to-output mix, Claude Sonnet reaches $20 a month at about 55 messages a day, GPT-4o at about 80, Claude 3.5 Haiku at about 205, and Gemini 2.5 Flash or GPT-4o mini at about 1,320. Shorter messages raise these numbers and longer ones lower them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ChatGPT Plus or Claude Pro worth it compared with the API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For light or regular chat — a few dozen short messages a day — pay-as-you-go API pricing is usually only a few dollars a month, well below $20. The flat plan makes sense for heavy daily use (for example, long 3,000-token conversations past roughly 32 messages a day on GPT-4o) or when you want the bundled apps, voice mode, and image generation. API keys are billed separately and do not include the chat app features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Gemini have a flat monthly plan in this calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator compares Gemini 2.5 Flash on pay-as-you-go API pricing with the $20 flat plans listed as ChatGPT Plus and Claude Pro. Check Google's official Gemini or Google One pages for current subscription options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see the costs in Korean won?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the ₩ KRW button in the calculator to switch between US dollars and Korean won. The conversion uses $1 = 1,400 KRW as a convenience estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are these API prices official and up to date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is this page different from the AI Cost Calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page puts Claude, ChatGPT, and Gemini side by side and adds a $20 break-even table. The AI Cost Calculator page has the full pricing table and its own FAQ; both pages use the same calculator, model list, presets, and KRW/USD toggle."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="TrimAI home">
+      <img src="favicon.svg" alt="" width="30" height="30">
+      <span>TrimAI</span>
+    </a>
+    <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="Main navigation">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+      <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+    </nav>
+    <button type="button" class="lang-toggle" id="btn-lang" data-i18n="lang.btn" data-i18n-aria="lang.aria" aria-label="Switch language to Korean">한국어</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="crumbs" data-i18n-aria="crumbs.aria" aria-label="Breadcrumb">
+    <a href="index.html" data-i18n="crumb.home">Home</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <a href="cost.html" data-i18n="crumb.cost">AI Cost Calculator</a>
+    <span class="sep" aria-hidden="true">/</span>
+    <span aria-current="page" data-i18n="crumb.vs">Claude vs ChatGPT vs Gemini API Cost</span>
+  </nav>
+
+  <section class="page-hero">
+    <span class="kicker" data-i18n="vp.kicker">CLAUDE VS CHATGPT VS GEMINI · API COST CALCULATOR</span>
+    <h1 class="page-title" data-i18n="vp.h1">Claude vs ChatGPT vs Gemini API cost calculator</h1>
+    <p class="hero-sub" data-i18n="vp.sub">Pick how much you chat to see monthly API costs for Claude, ChatGPT (GPT-4o and GPT-4o mini), and Gemini side by side — and whether a flat $20/month plan like ChatGPT Plus or Claude Pro is cheaper for your habits.</p>
+  </section>
+
+  <!-- COST CALCULATOR TOOL -->
+  <section class="tool-shell" aria-label="Claude vs ChatGPT vs Gemini API cost calculator tool">
+    <div class="hero">
+      <div class="card-head">
+        <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
+        <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
+      </div>
+      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.3</div>
+      <div class="hero-caption" id="hero-sub">Save about $13.7/mo vs a flat $20 plan.</div>
+    </div>
+
+    <div class="card">
+      <div class="quick-grid" id="quick-presets" role="group" data-i18n-aria="k.tabsAria" aria-label="Usage presets">
+        <button type="button" class="quick-btn" data-msgs="6" data-len="1" aria-pressed="false"><strong data-i18n="k.qLight">Light</strong><span data-i18n="k.qLightSub">6 msgs/day</span></button>
+        <button type="button" class="quick-btn active" data-msgs="25" data-len="2" aria-pressed="true"><strong data-i18n="k.qMid">Regular</strong><span data-i18n="k.qMidSub">25 msgs/day</span></button>
+        <button type="button" class="quick-btn" data-msgs="100" data-len="3" aria-pressed="false"><strong data-i18n="k.qHeavy">Heavy</strong><span data-i18n="k.qHeavySub">100 msgs/day</span></button>
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="r-msgs" data-i18n="k.sMsgs">Messages per day</label>
+          <strong class="mono" id="v-msgs">25/day</strong>
+        </div>
+        <input type="range" id="r-msgs" min="2" max="200" step="1" value="25">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="r-len" data-i18n="k.sLen">Average message length</label>
+          <strong id="v-len">Medium (1,200 tokens)</strong>
+        </div>
+        <input type="range" id="r-len" min="1" max="3" step="1" value="2">
+      </div>
+
+      <div class="card-head">
+        <span class="stat-badge mono" id="t-monthly-tokens">Est. monthly: ~0.90M tokens</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cost-list" id="cost-list"></div>
+      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW. Check each provider's official pricing page for current rates.</p>
+    </div>
+    <p class="panel-footlink-wrap"><a class="panel-footlink" href="cost.html" data-i18n="vp.more.cost">Open the full AI Cost Calculator page →</a></p>
+  </section>
+
+  <div class="landing">
+    <section class="section-block" aria-labelledby="how-title">
+      <h2 id="how-title" data-i18n="kp.how.title">How the estimate works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3 data-i18n="kp.how.1.t">Count your messages</h3>
+          <p data-i18n="kp.how.1.d">Daily messages × 30 days × average tokens per message gives your estimated monthly token volume.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3 data-i18n="kp.how.2.t">Split input and output</h3>
+          <p data-i18n="kp.how.2.d">A typical chat is about 40% input tokens and 60% output tokens, which is the ratio used here.</p>
+        </div>
+        <div class="step">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3 data-i18n="kp.how.3.t">Compare API vs subscription</h3>
+          <p data-i18n="kp.how.3.d">Each API model is priced per 1M tokens (input and output separately). The $20 subscription is compared as a flat monthly fee.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="compare-title">
+      <h2 id="compare-title" data-i18n="vp.compare.title">Claude vs ChatGPT vs Gemini: API price comparison</h2>
+      <p class="section-lead" data-i18n="vp.compare.lead">List prices per 1 million tokens in USD, as built into the calculator on this page. Output tokens cost more than input on every model, so longer answers dominate the bill.</p>
+      <div class="table-scroll">
+        <table class="price">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="vp.compare.col1">Model</th>
+              <th scope="col" data-i18n="vp.compare.col2">Provider</th>
+              <th scope="col" class="num" data-i18n="vp.compare.col3">Input / 1M tokens</th>
+              <th scope="col" class="num" data-i18n="vp.compare.col4">Output / 1M tokens</th>
+              <th scope="col" class="num" data-i18n="vp.compare.col5">Est. monthly at Regular*</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gemini 2.5 Flash</td><td>Google</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.38</td></tr>
+            <tr><td>GPT-4o mini</td><td>OpenAI</td><td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.38</td></tr>
+            <tr><td>Claude 3.5 Haiku</td><td>Anthropic</td><td class="num">$0.80</td><td class="num">$4.00</td><td class="num">$2.45</td></tr>
+            <tr><td>GPT-4o</td><td>OpenAI</td><td class="num">$2.50</td><td class="num">$10.00</td><td class="num">$6.30</td></tr>
+            <tr><td>Claude Sonnet</td><td>Anthropic</td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$9.18</td></tr>
+            <tr class="flat"><td>ChatGPT Plus / Claude Pro</td><td>OpenAI / Anthropic</td><td class="num" colspan="3" data-i18n="kp.table.flat">$20 / month (flat)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote" style="margin-top:10px;" data-i18n="vp.compare.note">* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, and a 30-day month. KRW uses a fixed $1 = 1,400 KRW estimate.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="break-title">
+      <h2 id="break-title" data-i18n="vp.break.title">Where does the $20/month plan break even?</h2>
+      <p class="section-lead" data-i18n="vp.break.lead">Pay-as-you-go API is usually cheaper until your monthly API bill would pass $20. The table shows how many messages a day it takes for each API model to reach $20, depending on message length.</p>
+      <div class="table-scroll">
+        <table class="price">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="vp.break.col1">Model</th>
+              <th scope="col" class="num" data-i18n="vp.break.col2">Short (500 tokens) · msgs/day</th>
+              <th scope="col" class="num" data-i18n="vp.break.col3">Medium (1,200 tokens) · msgs/day</th>
+              <th scope="col" class="num" data-i18n="vp.break.col4">Long (3,000 tokens) · msgs/day</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Gemini 2.5 Flash / GPT-4o mini</td><td class="num">~3,175</td><td class="num">~1,320</td><td class="num">~530</td></tr>
+            <tr><td>Claude 3.5 Haiku</td><td class="num">~490</td><td class="num">~205</td><td class="num">~82</td></tr>
+            <tr><td>GPT-4o</td><td class="num">~191</td><td class="num">~80</td><td class="num">~32</td></tr>
+            <tr><td>Claude Sonnet</td><td class="num">~131</td><td class="num">~55</td><td class="num">~22</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="footnote" style="margin-top:10px;" data-i18n="vp.break.note">Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month). Below the number, the API is cheaper; above it, the $20 flat plan wins.</p>
+      <p class="section-lead" style="margin-top:14px;" data-i18n="vp.break.p1">At this calculator's 40% input / 60% output mix, GPT-4o reaches $20 a month at about 191 messages a day when messages are Short (500 tokens), about 80 at Medium length (1,200 tokens), and only about 32 at Long length (3,000 tokens). Claude Sonnet gets there sooner — about 131, 55, and 22 messages a day — while Claude 3.5 Haiku needs about 490, 205, and 82.</p>
+      <p class="section-lead" data-i18n="vp.break.p2">The budget tier is hard to beat: Gemini 2.5 Flash and GPT-4o mini need more than 1,300 messages a day at Medium length to reach $20. Even at the slider's 200-message maximum with Medium messages, they cost only about $3.02 a month, and Claude 3.5 Haiku stays just under $20 at about $19.58. In short, light and regular users almost always pay less with the API; the flat plan pulls ahead for heavy daily use.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="point-title">
+      <h2 id="point-title" data-i18n="vp.point.title">What decides the winner between Claude, ChatGPT, and Gemini</h2>
+      <p class="section-lead" data-i18n="vp.point.lead">Six price facts from this calculator that explain most of the difference.</p>
+      <div class="feature-grid">
+        <div class="feature"><strong data-i18n="vp.point.1.t">Flash and mini lead on price</strong><span data-i18n="vp.point.1.d">Gemini 2.5 Flash and GPT-4o mini tie at $0.15 input / $0.60 output per 1M tokens — the cheapest tier in this calculator. At Regular usage (25 messages a day, Medium length) they cost about $0.38 a month.</span></div>
+        <div class="feature"><strong data-i18n="vp.point.2.t">Claude Sonnet is the priciest flagship here</strong><span data-i18n="vp.point.2.d">Claude Sonnet ($3 / $15) is about 20% more than GPT-4o ($2.50 / $10) on input and 50% more on output. With a typical 40/60 input-to-output mix that comes to roughly 46% more per month — $9.18 vs $6.30 at Regular usage.</span></div>
+        <div class="feature"><strong data-i18n="vp.point.3.t">Output tokens drive the bill</strong><span data-i18n="vp.point.3.d">Every API model charges several times more for output than for input. Because answers make up about 60% of the token mix here, longer replies push Claude and ChatGPT API costs up faster than short prompts.</span></div>
+        <div class="feature"><strong data-i18n="vp.point.4.t">Claude Haiku sits in the middle</strong><span data-i18n="vp.point.4.d">Claude 3.5 Haiku ($0.80 / $4.00) costs about $2.45 a month at Regular usage: roughly 6.5 times the Gemini Flash and GPT-4o mini tier, but far below GPT-4o and Claude Sonnet.</span></div>
+        <div class="feature"><strong data-i18n="vp.point.5.t">The $20 flat plan is a hedge</strong><span data-i18n="vp.point.5.d">ChatGPT Plus or Claude Pro costs $20 a month however much you chat. At Medium length, GPT-4o API spending reaches $20 at about 80 messages a day and Claude Sonnet at about 55; below that, pay-as-you-go is usually cheaper.</span></div>
+        <div class="feature"><strong data-i18n="vp.point.6.t">Subscriptions bundle more than tokens</strong><span data-i18n="vp.point.6.d">A flat plan also includes the chat apps, voice mode, image generation, and higher usage limits. This calculator compares text-token API cost only, so weigh those extras too.</span></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-i18n="vp.faq.title">Claude vs ChatGPT vs Gemini API cost FAQ</h2>
+      <div class="faq">
+        <details open>
+          <summary data-i18n="faq.v1.q">Which is cheaper: Claude, ChatGPT, or Gemini API?</summary>
+          <div class="faq-a"><p data-i18n="faq.v1.a">It depends on the model tier. In this calculator's list prices, Gemini 2.5 Flash and GPT-4o mini tie for cheapest at $0.15 input / $0.60 output per 1M tokens. Claude 3.5 Haiku sits in the middle at $0.80 / $4.00. Among the bigger models, GPT-4o ($2.50 / $10.00) is cheaper than Claude Sonnet ($3.00 / $15.00). Put your own daily usage into the calculator above for a monthly estimate.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v2.q">Is Claude API more expensive than ChatGPT API?</summary>
+          <div class="faq-a"><p data-i18n="faq.v2.a">At comparable flagship tiers, yes: Claude Sonnet costs $3 input / $15 output per 1M tokens versus GPT-4o at $2.50 / $10 — about 20% more on input and 50% more on output. At this calculator's 40/60 input-to-output mix that is roughly 46% higher ($9.18 vs $6.30 at 25 messages a day). For smaller models, Claude 3.5 Haiku ($0.80 / $4.00) costs more than GPT-4o mini ($0.15 / $0.60) as well.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v3.q">How many messages a day until Claude or ChatGPT API costs $20?</summary>
+          <div class="faq-a"><p data-i18n="faq.v3.a">At Medium length (about 1,200 tokens) with this calculator's 40/60 input-to-output mix, Claude Sonnet reaches $20 a month at about 55 messages a day, GPT-4o at about 80, Claude 3.5 Haiku at about 205, and Gemini 2.5 Flash or GPT-4o mini at about 1,320. Shorter messages raise these numbers and longer ones lower them.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v4.q">Is ChatGPT Plus or Claude Pro worth it compared with the API?</summary>
+          <div class="faq-a"><p data-i18n="faq.v4.a">For light or regular chat — a few dozen short messages a day — pay-as-you-go API pricing is usually only a few dollars a month, well below $20. The flat plan makes sense for heavy daily use (for example, long 3,000-token conversations past roughly 32 messages a day on GPT-4o) or when you want the bundled apps, voice mode, and image generation. API keys are billed separately and do not include the chat app features.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v5.q">Does Gemini have a flat monthly plan in this calculator?</summary>
+          <div class="faq-a"><p data-i18n="faq.v5.a">No. This calculator compares Gemini 2.5 Flash on pay-as-you-go API pricing with the $20 flat plans listed as ChatGPT Plus and Claude Pro. Check Google's official Gemini or Google One pages for current subscription options.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v6.q">Can I see the costs in Korean won?</summary>
+          <div class="faq-a"><p data-i18n="faq.v6.a">Yes. Use the ₩ KRW button in the calculator to switch between US dollars and Korean won. The conversion uses $1 = 1,400 KRW as a convenience estimate.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v7.q">Are these API prices official and up to date?</summary>
+          <div class="faq-a"><p data-i18n="faq.v7.a">No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding.</p></div>
+        </details>
+        <details>
+          <summary data-i18n="faq.v8.q">How is this page different from the AI Cost Calculator?</summary>
+          <div class="faq-a"><p data-i18n="faq.v8.a">This page puts Claude, ChatGPT, and Gemini side by side and adds a $20 break-even table. The AI Cost Calculator page has the full pricing table and its own FAQ; both pages use the same calculator, model list, presets, and KRW/USD toggle.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="note-box" aria-labelledby="disclaimer-title">
+      <h2 id="disclaimer-title" data-i18n="kp.disclaimer.title">Please note</h2>
+      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were hard-coded in December 2026. Always check the provider's official pricing page before subscribing or switching.</p>
+    </section>
+
+    <section class="section-block" aria-labelledby="related-title">
+      <h2 id="related-title" data-i18n="vp.related.title">Related tools and guides</h2>
+      <div class="guide-links">
+        <a class="guide-link" href="cost.html">
+          <strong data-i18n="vp.related.cost.t">AI Cost Calculator</strong>
+          <span data-i18n="vp.related.cost.d">The full calculator page with pricing table and FAQ — the same tool as above.</span>
+        </a>
+        <a class="guide-link" href="clean.html">
+          <strong data-i18n="vp.related.clean.t">AI Text Cleaner</strong>
+          <span data-i18n="vp.related.clean.d">Remove markdown asterisks, # headings, and messy blank lines from ChatGPT or Claude text.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <section class="site-feedback" aria-labelledby="feedback-title">
+      <h2 class="feedback-title" id="feedback-title" data-i18n="footer.feedback.title">Found a bug or have a feature idea?</h2>
+      <div class="feedback-actions">
+        <a class="feedback-btn feedback-btn-primary" href="mailto:wnrdmffkrn@gmail.com?subject=[TrimAI]%20Feedback">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="footer.feedback.email">Send feedback (Email)</span>
+        </a>
+        <a class="feedback-btn" href="https://github.com/wnrdmffkrn-wq/trimai/issues/new" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+          <span data-i18n="footer.feedback.github">GitHub Issues</span>
+        </a>
+      </div>
+    </section>
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
+      <nav class="footer-links" data-i18n-aria="footer.aria" aria-label="Footer">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+        <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+      </nav>
+    </div>
+    <p data-i18n="footer.tagline">Free AI text cleaner &amp; AI cost calculator. Everything runs in your browser.</p>
+    <p data-i18n="footer.privacy">All processing happens on your device. No text is uploaded or stored.</p>
+    <p data-i18n="footer.estimate">Costs are estimates — check official pricing pages before deciding.</p>
+    <p data-i18n="footer.rights">© 2026 TrimAI</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
