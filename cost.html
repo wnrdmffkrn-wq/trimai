@@ -70,12 +70,12 @@
         {
           "@type": "Question",
           "name": "Is ChatGPT Plus cheaper than using the API?",
-          "acceptedAnswer": { "@type": "Answer", "text": "It depends on usage. For light chat — a handful of messages a day — API models like GPT-4o mini or Gemini Flash can cost only a few dollars a month. For heavy daily use, the flat $20 subscription is usually the better deal. Try the Light, Regular, and Heavy presets above to see the break-even for your habits." }
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on usage. For light chat — a handful of messages a day — API models like GPT-6 Luna, Claude Haiku 5.5, or Gemini 3.5 Flash-Lite can cost only a few dollars a month, and even GPT-6.2 Sol costs about $6.12 at 25 messages a day. For heavy daily use, the flat $20 subscription is usually the better deal; top-tier models such as GPT-6.3 Astra already cost about $24.48 a month at Regular usage. Try the Light, Regular, and Heavy presets above to see the break-even for your habits." }
         },
         {
           "@type": "Question",
           "name": "How many messages does a $20 ChatGPT Plus plan equal on the API?",
-          "acceptedAnswer": { "@type": "Answer", "text": "At medium message length (about 1,200 tokens), GPT-4o API pricing reaches about $20 a month at roughly 80 messages a day. Lighter models such as GPT-4o mini and Gemini 2.5 Flash stay well below $20 even at the Heavy preset." }
+          "acceptedAnswer": { "@type": "Answer", "text": "At medium message length (about 1,200 tokens), GPT-6.2 Sol API pricing reaches about $20 a month at roughly 82 messages a day, Gemini Carbon at about 41, and GPT-6.3 Astra at about 21. Lighter models such as GPT-6 Luna, Claude Haiku 5.5, and Gemini 3.5 Flash-Lite stay well below $20 even at the Heavy preset." }
         },
         {
           "@type": "Question",
@@ -85,7 +85,7 @@
         {
           "@type": "Question",
           "name": "Are these prices official and up to date?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The per-token list prices were checked against the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 (Updated Dec 2026), using standard pay-as-you-go rates: OpenAI Standard short-context prices (up to 272K input tokens), Claude Haiku 5.5 at its ≤100K-token prompt rate, and Gemini paid-tier list prices. Monthly totals are still estimates, and providers change prices and model names often, so confirm on the official pages before deciding." }
         },
         {
           "@type": "Question",
@@ -134,8 +134,8 @@
         <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
         <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
       </div>
-      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.3</div>
-      <div class="hero-caption" id="hero-sub">Save about $13.7/mo vs a flat $20 plan.</div>
+      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.12</div>
+      <div class="hero-caption" id="hero-sub">Save about $13.88/mo vs a flat $20 plan.</div>
     </div>
 
     <div class="card">
@@ -167,8 +167,12 @@
     </div>
 
     <div class="card">
+      <div class="card-head">
+        <span class="card-label" data-i18n="k.listTitle">Estimated monthly cost</span>
+        <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
+      </div>
       <div class="cost-list" id="cost-list"></div>
-      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW. Check each provider's official pricing page for current rates.</p>
+      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
     </div>
   </section>
   <p class="panel-footlink-wrap"><a class="panel-footlink" href="claude-vs-gpt-api-cost.html" data-i18n="kp.related.vs">Compare Claude, ChatGPT, and Gemini API prices and the $20 break-even →</a></p>
@@ -196,8 +200,11 @@
     </section>
 
     <section class="section-block" aria-labelledby="price-title">
-      <h2 id="price-title" data-i18n="kp.table.title">API prices used in this calculator</h2>
-      <p class="section-lead" data-i18n="kp.table.lead">Reference list prices per 1 million tokens in USD. They are built into this page for speed and offline use — check the official pages for current rates.</p>
+      <div class="section-head">
+        <h2 id="price-title" data-i18n="kp.table.title">API prices used in this calculator</h2>
+        <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
+      </div>
+      <p class="section-lead" data-i18n="kp.table.lead">Official list prices per 1 million tokens in USD, checked on the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026. They are built into this page for speed and offline use — check the official pages for current rates.</p>
       <div class="table-scroll">
         <table class="price">
           <thead>
@@ -208,21 +215,25 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Gemini 2.5 Flash</td><td class="num">$0.15</td><td class="num">$0.60</td></tr>
-            <tr><td>GPT-4o mini</td><td class="num">$0.15</td><td class="num">$0.60</td></tr>
-            <tr><td>Claude 3.5 Haiku</td><td class="num">$0.80</td><td class="num">$4.00</td></tr>
-            <tr><td>GPT-4o</td><td class="num">$2.50</td><td class="num">$10.00</td></tr>
-            <tr><td>Claude Sonnet</td><td class="num">$3.00</td><td class="num">$15.00</td></tr>
+            <tr><td>GPT-6 Luna</td><td class="num">$0.10</td><td class="num">$0.50</td></tr>
+            <tr><td>Claude Haiku 5.5</td><td class="num">$0.10</td><td class="num">$0.50</td></tr>
+            <tr><td>Gemini 3.5 Flash-Lite</td><td class="num">$0.30</td><td class="num">$2.50</td></tr>
+            <tr><td>GPT-6.2 Sol</td><td class="num">$2.00</td><td class="num">$10.00</td></tr>
+            <tr><td>Claude Sonnet 5.5</td><td class="num">$2.00</td><td class="num">$10.00</td></tr>
+            <tr><td>Gemini Neon</td><td class="num">$3.00</td><td class="num">$15.00</td></tr>
+            <tr><td>Gemini Carbon</td><td class="num">$4.00</td><td class="num">$20.00</td></tr>
+            <tr><td>GPT-6.3 Astra</td><td class="num">$8.00</td><td class="num">$40.00</td></tr>
+            <tr><td>Claude Fable 5.2</td><td class="num">$8.00</td><td class="num">$40.00</td></tr>
             <tr class="flat"><td>ChatGPT Plus / Claude Pro</td><td class="num" colspan="2" data-i18n="kp.table.flat">$20 / month (flat)</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="footnote" style="margin-top:10px;" data-i18n="kp.table.note">Exchange rate used for KRW: $1 = 1,400 KRW. Message size presets: Short = 500 tokens, Medium = 1,200 tokens, Long = 3,000 tokens.</p>
+      <p class="footnote" style="margin-top:10px;" data-i18n="kp.table.note">Exchange rate used for KRW: $1 = 1,400 KRW (estimate). Message size presets: Short = 500 tokens, Medium = 1,200 tokens, Long = 3,000 tokens. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate. Flat plans: ChatGPT Plus $20/month; Claude Pro $20/month billed monthly ($17/month with annual billing).</p>
     </section>
 
     <section class="section-block" aria-labelledby="when-title">
       <h2 id="when-title" data-i18n="kp.when.title">When is a subscription the better deal?</h2>
-      <p class="section-lead" data-i18n="kp.when.p1">For light and regular chat, pay-as-you-go API models such as GPT-4o mini, Gemini 2.5 Flash, and Claude 3.5 Haiku are often only a few dollars a month — well under a $20 subscription. The break-even moves quickly with usage: at medium message length (about 1,200 tokens), GPT-4o API usage reaches $20 around 80 messages a day, and long 3,000-token conversations at 100 messages a day cost several times the flat fee.</p>
+      <p class="section-lead" data-i18n="kp.when.p1">For light and regular chat, pay-as-you-go API models such as GPT-6 Luna, Claude Haiku 5.5, and Gemini 3.5 Flash-Lite are often only a few dollars a month — well under a $20 subscription. The break-even moves quickly with usage: at medium message length (about 1,200 tokens), GPT-6.2 Sol API usage reaches $20 around 82 messages a day, and long 3,000-token conversations at 100 messages a day cost several times the flat fee.</p>
       <p class="section-lead" data-i18n="kp.when.p2">A flat plan like ChatGPT Plus or Claude Pro bundles apps, voice mode, image generation, and higher usage limits that API token pricing does not include. Use the calculator above to see which side wins for your own habits.</p>
     </section>
 
@@ -231,11 +242,11 @@
       <div class="faq">
         <details open>
           <summary data-i18n="faq.k1.q">Is ChatGPT Plus cheaper than using the API?</summary>
-          <div class="faq-a"><p data-i18n="faq.k1.a">It depends on usage. For light chat — a handful of messages a day — API models like GPT-4o mini or Gemini Flash can cost only a few dollars a month. For heavy daily use, the flat $20 subscription is usually the better deal. Try the Light, Regular, and Heavy presets above to see the break-even for your habits.</p></div>
+          <div class="faq-a"><p data-i18n="faq.k1.a">It depends on usage. For light chat — a handful of messages a day — API models like GPT-6 Luna, Claude Haiku 5.5, or Gemini 3.5 Flash-Lite can cost only a few dollars a month, and even GPT-6.2 Sol costs about $6.12 at 25 messages a day. For heavy daily use, the flat $20 subscription is usually the better deal; top-tier models such as GPT-6.3 Astra already cost about $24.48 a month at Regular usage. Try the Light, Regular, and Heavy presets above to see the break-even for your habits.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.k2.q">How many messages does a $20 ChatGPT Plus plan equal on the API?</summary>
-          <div class="faq-a"><p data-i18n="faq.k2.a">At medium message length (about 1,200 tokens), GPT-4o API pricing reaches about $20 a month at roughly 80 messages a day. Lighter models such as GPT-4o mini and Gemini 2.5 Flash stay well below $20 even at the Heavy preset.</p></div>
+          <div class="faq-a"><p data-i18n="faq.k2.a">At medium message length (about 1,200 tokens), GPT-6.2 Sol API pricing reaches about $20 a month at roughly 82 messages a day, Gemini Carbon at about 41, and GPT-6.3 Astra at about 21. Lighter models such as GPT-6 Luna, Claude Haiku 5.5, and Gemini 3.5 Flash-Lite stay well below $20 even at the Heavy preset.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.k3.q">What exchange rate is used for KRW?</summary>
@@ -243,7 +254,7 @@
         </details>
         <details>
           <summary data-i18n="faq.k4.q">Are these prices official and up to date?</summary>
-          <div class="faq-a"><p data-i18n="faq.k4.a">No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding.</p></div>
+          <div class="faq-a"><p data-i18n="faq.k4.a">The per-token list prices were checked against the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 (Updated Dec 2026), using standard pay-as-you-go rates: OpenAI Standard short-context prices (up to 272K input tokens), Claude Haiku 5.5 at its ≤100K-token prompt rate, and Gemini paid-tier list prices. Monthly totals are still estimates, and providers change prices and model names often, so confirm on the official pages before deciding.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.k5.q">Does API pricing include everything a subscription does?</summary>
@@ -254,7 +265,7 @@
 
     <section class="note-box" aria-labelledby="disclaimer-title">
       <h2 id="disclaimer-title" data-i18n="kp.disclaimer.title">Please note</h2>
-      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were hard-coded in December 2026. Always check the provider's official pricing page before subscribing or switching.</p>
+      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching.</p>
     </section>
   </div>
 

@@ -140,6 +140,7 @@
         <div class="output-box" id="output-text" data-i18n-aria="c.outputAria" aria-label="Cleaned text"></div>
         <div class="actions">
           <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
+          <button type="button" class="btn-sub" id="btn-download" data-i18n="c.download">Download .txt</button>
         </div>
       </div>
     </div>
@@ -154,8 +155,8 @@
           <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
           <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
         </div>
-        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.3</div>
-        <div class="hero-caption" id="hero-sub">Save about $13.7/mo vs a flat $20 plan.</div>
+        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.12</div>
+        <div class="hero-caption" id="hero-sub">Save about $13.88/mo vs a flat $20 plan.</div>
       </div>
 
       <div class="card">
@@ -187,8 +188,12 @@
       </div>
 
       <div class="card">
+        <div class="card-head">
+          <span class="card-label" data-i18n="k.listTitle">Estimated monthly cost</span>
+          <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
+        </div>
         <div class="cost-list" id="cost-list"></div>
-        <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW. Check each provider's official pricing page for current rates.</p>
+        <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
       </div>
     </div>
     <p class="panel-footlink-wrap"><a class="panel-footlink" href="cost.html" data-i18n="panel.cost.link">Open the full AI Cost Calculator page →</a></p>

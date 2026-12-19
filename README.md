@@ -46,7 +46,8 @@ trimai-site/
 - **언어**: 기본 HTML은 영어(글로벌 SEO). 첫 방문 시 브라우저 언어가 `ko*`면 자동으로 한국어로 전환되고, 상단 버튼(`한국어` ↔ `English`)으로 언제든 한 번에 바꿀 수 있습니다. 선택은 `localStorage`(`trimai_lang`)에 기억됩니다. `?lang=ko` / `?lang=en` 쿼리로 강제 지정도 가능합니다.
 - **다크/라이트**: `prefers-color-scheme` 자동 (별도 토글 없음).
 - **복사**: `navigator.clipboard.writeText` → 실패/미지원 시 `execCommand('copy')` → 그것도 실패하면 결과 영역 선택 + 안내 토스트 순서로 폴백합니다.
-- **비용 계산기 모델 표**: `assets/app.js`의 `MODELS` 배열(입력·출력 100만 토큰당 USD, 정액 구독 `flatUsd`), 환율 `FX = 1400`, 글 길이 `TOKENS_MAP`에서 관리합니다. 요금을 바꾸면 `cost.html`의 요금표(`table.price`)와 FAQ 문장도 함께 맞춰 주세요.
+- **파일 저장 (.txt)**: 결과 영역의 `Download .txt` / `파일 저장 (.txt)` 버튼(`#btn-download`)은 정리된 텍스트를 서버 전송 없이 브라우저 `Blob` + `URL.createObjectURL`로 `trimai-clean-YYYY-MM-DD.txt` 파일로 내려받습니다 (`clean.html`, `chatgpt-paste-cleaner.html`, 허브의 청소기 탭 공통).
+- **비용 계산기 모델 표**: `assets/app.js`의 `MODELS` 배열(입력·출력 100만 토큰당 USD, 정액 구독 `flatUsd`), 환율 `FX = 1400`, 글 길이 `TOKENS_MAP`에서 관리합니다. 요금은 2026년 12월에 OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 확인한 정가(GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite, GPT-6.2 Sol, Claude Sonnet 5.5, Gemini Neon, Gemini Carbon, GPT-6.3 Astra, Claude Fable 5.2, ChatGPT Plus / Claude Pro $20)이며, 화면의 `Updated Dec 2026` / `2026년 12월 기준 확인` 배지(`k.updated`)로 확인일을 표시합니다. 요금을 바꾸면 `cost.html`·`claude-vs-gpt-api-cost.html`의 요금표(`table.price`)·손익분기 표와 FAQ 문장도 함께 맞춰 주세요.
 - **상태 저장 키**: `trimai_lang`, `trimai_currency`, `trimai_preset`, `trimai_msgs`, `trimai_len`, `trimai_tab` (허브 탭).
 - **페이지 기본 프리셋**: `<html data-default-preset="plain">`처럼 지정하면 저장된 선택이 없는 첫 방문에서 그 프리셋이 기본으로 켜집니다(`chatgpt-paste-cleaner.html`이 `plain` 사용). 저장된 선택이 있으면 그 값이 우선합니다.
 
@@ -154,7 +155,7 @@ grep -rl "https://wnrdmffkrn-wq.github.io/trimai" . | xargs sed -i 's#https://wn
 
 ## 7. 운영 팁
 
-- **요금 업데이트**: `assets/app.js`의 `MODELS`(모델명, `inPrice`, `outPrice`, 구독 `flatUsd`), `FX`, `TOKENS_MAP`을 고치고 `cost.html`의 요금표·FAQ·`lastmod`를 맞춥니다. 모든 숫자는 추정치이며 공식 요금표 확인을 안내하고 있습니다.
+- **요금 업데이트**: `assets/app.js`의 `MODELS`(모델명, `inPrice`, `outPrice`, 구독 `flatUsd`), `FX`, `TOKENS_MAP`을 고치고 `cost.html`·`claude-vs-gpt-api-cost.html`의 요금표·손익분기 표·FAQ·`lastmod`, `k.updated` 확인일을 맞춥니다. 모든 숫자는 추정치이며 공식 요금표 확인을 안내하고 있습니다.
 - **문구 수정**: 화면 문구는 HTML 본문(영어 기본값)과 `assets/app.js`의 `I18N`(`en`/`ko`)에 한 쌍으로 들어 있습니다. 한쪽만 고치면 언어 전환 시 어긋나므로 둘 다 바꿔 주세요. `data-i18n="키"`로 연결되어 있습니다.
 - **오프라인 동작**: 외부 폰트·CDN·분석 스크립트를 쓰지 않아 `file://`로 열어도 그대로 동작합니다(복사는 클립보드 권한이 되는 https에서 가장 매끄럽습니다).
 - **색상 토큰**: `assets/style.css` 맨 위 `:root`(라이트)와 `@media (prefers-color-scheme: dark)`(다크)에 모여 있습니다. 인디고 포인트 `--accent: #4F46E5`.

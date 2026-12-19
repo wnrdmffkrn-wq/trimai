@@ -7,12 +7,20 @@
 
   var FX = 1400;
   var TOKENS_MAP = [0, 500, 1200, 3000];
+  /* Official list prices per 1M tokens in USD (input / output), checked on the
+     official OpenAI, Anthropic and Google Gemini pricing pages in December 2026.
+     OpenAI: Standard short-context rates (up to 272K input tokens).
+     Claude Haiku 5.5: rate for prompts up to 100,000 tokens. */
   var MODELS = [
-    { name: "Gemini 2.5 Flash", type: "api", inPrice: 0.15, outPrice: 0.60 },
-    { name: "GPT-4o mini", type: "api", inPrice: 0.15, outPrice: 0.60 },
-    { name: "Claude 3.5 Haiku", type: "api", inPrice: 0.80, outPrice: 4.00 },
-    { name: "GPT-4o", type: "api", inPrice: 2.50, outPrice: 10.00 },
-    { name: "Claude Sonnet", type: "api", inPrice: 3.00, outPrice: 15.00 },
+    { name: "GPT-6 Luna", type: "api", inPrice: 0.10, outPrice: 0.50 },
+    { name: "Claude Haiku 5.5", type: "api", inPrice: 0.10, outPrice: 0.50 },
+    { name: "Gemini 3.5 Flash-Lite", type: "api", inPrice: 0.30, outPrice: 2.50 },
+    { name: "GPT-6.2 Sol", type: "api", inPrice: 2.00, outPrice: 10.00 },
+    { name: "Claude Sonnet 5.5", type: "api", inPrice: 2.00, outPrice: 10.00 },
+    { name: "Gemini Neon", type: "api", inPrice: 3.00, outPrice: 15.00 },
+    { name: "Gemini Carbon", type: "api", inPrice: 4.00, outPrice: 20.00 },
+    { name: "GPT-6.3 Astra", type: "api", inPrice: 8.00, outPrice: 40.00 },
+    { name: "Claude Fable 5.2", type: "api", inPrice: 8.00, outPrice: 40.00 },
     { name: "ChatGPT Plus / Claude Pro", type: "sub", flatUsd: 20.00 }
   ];
 
@@ -156,7 +164,9 @@
       "c.optQuotes": "Straighten curly quotes",
       "c.optLines": "Trim extra blank lines",
       "c.copy": "Copy clean text",
+      "c.download": "Download .txt",
       "c.copied": "Copied to clipboard!",
+      "c.downloaded": "Saved as a .txt file",
       "c.selectedHint": "Selected — press Ctrl/⌘+C to copy",
       "c.emptyHint": "Paste an AI reply on the left and it will be cleaned instantly.",
       "c.chars": " chars",
@@ -186,7 +196,9 @@
       "k.verdictSub": "Flat subscription wins",
       "k.saveFmt": function (m) { return "Save about " + m + "/mo vs a flat $20 plan."; },
       "k.subDesc": "At this volume, a flat monthly plan is the safer pick.",
-      "k.note": "* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW. Check each provider's official pricing page for current rates.",
+      "k.note": "* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.",
+      "k.updated": "Updated Dec 2026",
+      "k.listTitle": "Estimated monthly cost",
       "k.tabsAria": "Usage presets",
 
       "cp.kicker": "FREE AI TEXT CLEANER · 100% IN-BROWSER",
@@ -198,7 +210,7 @@
       "cp.how.2.t": "Pick a preset",
       "cp.how.2.d": "Email · Docs keeps tidy • bullets, Chat flattens blank lines for Slack, Plain text drops symbols, and Markdown keeps markdown intact.",
       "cp.how.3.t": "Copy clean text",
-      "cp.how.3.d": "The result updates as you type. Press Copy clean text and paste it anywhere — email, docs, Notion, or KakaoTalk.",
+      "cp.how.3.d": "The result updates as you type. Press Copy clean text — or Download .txt to save it as a file — and paste it anywhere: email, docs, Notion, or KakaoTalk.",
       "cp.clean.title": "What the cleaner removes",
       "cp.clean.lead": "Every option runs locally in JavaScript. Turn any rule off under Options.",
       "cp.f1.t": "Bold and italic asterisks",
@@ -215,7 +227,7 @@
       "cp.f6.d": "Trims trailing spaces and collapses runs of empty lines into clean paragraph breaks.",
       "cp.faq.title": "AI text cleaner FAQ",
       "faq.c1.q": "How do I remove asterisks from ChatGPT text?",
-      "faq.c1.a": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type. Then press “Copy clean text” to copy the result.",
+      "faq.c1.a": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
       "faq.c2.q": "Is this AI text cleaner free?",
       "faq.c2.a": "Yes. TrimAI is free to use, with no sign-up, no login, and no limit on how many times you clean text.",
       "faq.c3.q": "Is my text uploaded or stored anywhere?",
@@ -250,7 +262,7 @@
       "pp.how.2.t": "Paste it into the box above",
       "pp.how.2.d": "Plain text is selected by default on this page. Switch to Chat · Slack for messaging apps or Email · Docs for mail and documents.",
       "pp.how.3.t": "Copy clean text",
-      "pp.how.3.d": "Press Copy clean text and paste it into Gmail, Outlook, Notion, Google Docs, KakaoTalk, or Slack. Nothing leaves your browser.",
+      "pp.how.3.d": "Press Copy clean text — or Download .txt to save it as a file — and paste it into Gmail, Outlook, Notion, Google Docs, KakaoTalk, or Slack. Nothing leaves your browser.",
       "pp.why.title": "Why copied ChatGPT text looks broken",
       "pp.why.p1": "ChatGPT and Claude write answers in Markdown: **bold**, # headings, --- dividers, bullet lists, and [links](url). When you copy the reply — especially with the Copy button or from a plain-text view — those symbols can land in your clipboard and show up as clutter in email, Word, Hangul, or a chat app.",
       "pp.why.p2": "Copied text can also carry curly quotes, em-dashes, trailing spaces, and runs of extra blank lines. TrimAI normalizes line endings, trims trailing spaces, collapses runs of blank lines, and can tighten spacing further with the Chat · Slack preset. It only edits formatting — your words and language stay exactly as written.",
@@ -280,7 +292,7 @@
       "pp.preset.md.d": "Keeps #, **, and links intact and only tidies bullet symbols and extra blank lines, for Notion, Obsidian, or GitHub.",
       "pp.faq.title": "ChatGPT paste cleaner FAQ",
       "faq.p1.q": "How do I remove markdown from a ChatGPT paste?",
-      "faq.p1.a": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result.",
+      "faq.p1.a": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
       "faq.p2.q": "Why does my ChatGPT text paste with asterisks and # symbols?",
       "faq.p2.a": "ChatGPT and Claude format answers in Markdown. When you copy a reply, the **, #, -, and --- markers can be copied along with the words, and email editors, documents, and chat apps show them as raw characters. TrimAI removes those markers without changing your text.",
       "faq.p3.q": "How do I fix broken line breaks when pasting ChatGPT text?",
@@ -307,54 +319,54 @@
 
       "vp.kicker": "CLAUDE VS CHATGPT VS GEMINI · API COST CALCULATOR",
       "vp.h1": "Claude vs ChatGPT vs Gemini API cost calculator",
-      "vp.sub": "Pick how much you chat to see monthly API costs for Claude, ChatGPT (GPT-4o and GPT-4o mini), and Gemini side by side — and whether a flat $20/month plan like ChatGPT Plus or Claude Pro is cheaper for your habits.",
+      "vp.sub": "Pick how much you chat to see monthly API costs for Claude, ChatGPT (GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna), and Gemini side by side — and whether a flat $20/month plan like ChatGPT Plus or Claude Pro is cheaper for your habits.",
       "vp.more.cost": "Open the full AI Cost Calculator page →",
       "vp.compare.title": "Claude vs ChatGPT vs Gemini: API price comparison",
-      "vp.compare.lead": "List prices per 1 million tokens in USD, as built into the calculator on this page. Output tokens cost more than input on every model, so longer answers dominate the bill.",
+      "vp.compare.lead": "Official list prices per 1 million tokens in USD, checked on the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 and built into the calculator on this page. Output tokens cost more than input on every model, so longer answers dominate the bill.",
       "vp.compare.col1": "Model",
       "vp.compare.col2": "Provider",
       "vp.compare.col3": "Input / 1M tokens",
       "vp.compare.col4": "Output / 1M tokens",
       "vp.compare.col5": "Est. monthly at Regular*",
-      "vp.compare.note": "* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, and a 30-day month. KRW uses a fixed $1 = 1,400 KRW estimate.",
+      "vp.compare.note": "* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, and a 30-day month. KRW uses a fixed $1 = 1,400 KRW estimate. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate.",
       "vp.break.title": "Where does the $20/month plan break even?",
       "vp.break.lead": "Pay-as-you-go API is usually cheaper until your monthly API bill would pass $20. The table shows how many messages a day it takes for each API model to reach $20, depending on message length.",
       "vp.break.col1": "Model",
       "vp.break.col2": "Short (500 tokens) · msgs/day",
       "vp.break.col3": "Medium (1,200 tokens) · msgs/day",
       "vp.break.col4": "Long (3,000 tokens) · msgs/day",
-      "vp.break.p1": "At this calculator's 40% input / 60% output mix, GPT-4o reaches $20 a month at about 191 messages a day when messages are Short (500 tokens), about 80 at Medium length (1,200 tokens), and only about 32 at Long length (3,000 tokens). Claude Sonnet gets there sooner — about 131, 55, and 22 messages a day — while Claude 3.5 Haiku needs about 490, 205, and 82.",
-      "vp.break.p2": "The budget tier is hard to beat: Gemini 2.5 Flash and GPT-4o mini need more than 1,300 messages a day at Medium length to reach $20. Even at the slider's 200-message maximum with Medium messages, they cost only about $3.02 a month, and Claude 3.5 Haiku stays just under $20 at about $19.58. In short, light and regular users almost always pay less with the API; the flat plan pulls ahead for heavy daily use.",
+      "vp.break.p1": "At this calculator's 40% input / 60% output mix, GPT-6.2 Sol reaches $20 a month at about 197 messages a day when messages are Short (500 tokens), about 82 at Medium length (1,200 tokens), and only about 33 at Long length (3,000 tokens). Gemini Carbon gets there at about 99, 41, and 17 messages a day, Gemini Neon at about 131, 55, and 22, and the top tier — GPT-6.3 Astra and Claude Fable 5.2 — at about 50, 21, and 9.",
+      "vp.break.p2": "The budget tier is hard to beat: GPT-6 Luna and Claude Haiku 5.5 need about 1,634 messages a day at Medium length to reach $20, and Gemini 3.5 Flash-Lite about 343. Even at the slider's 200-message maximum with Medium messages, Luna and Haiku 5.5 cost only about $2.45 a month, and Flash-Lite about $11.66. In short, light and regular users almost always pay less with the API; the flat plan pulls ahead for heavy daily use — and top-tier models already pass $20 at Regular usage (GPT-6.3 Astra and Claude Fable 5.2: about $24.48 a month).",
       "vp.break.note": "Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month). Below the number, the API is cheaper; above it, the $20 flat plan wins.",
       "vp.point.title": "What decides the winner between Claude, ChatGPT, and Gemini",
       "vp.point.lead": "Six price facts from this calculator that explain most of the difference.",
-      "vp.point.1.t": "Flash and mini lead on price",
-      "vp.point.1.d": "Gemini 2.5 Flash and GPT-4o mini tie at $0.15 input / $0.60 output per 1M tokens — the cheapest tier in this calculator. At Regular usage (25 messages a day, Medium length) they cost about $0.38 a month.",
-      "vp.point.2.t": "Claude Sonnet is the priciest flagship here",
-      "vp.point.2.d": "Claude Sonnet ($3 / $15) is about 20% more than GPT-4o ($2.50 / $10) on input and 50% more on output. With a typical 40/60 input-to-output mix that comes to roughly 46% more per month — $9.18 vs $6.30 at Regular usage.",
+      "vp.point.1.t": "Luna and Haiku 5.5 lead on price",
+      "vp.point.1.d": "GPT-6 Luna and Claude Haiku 5.5 tie at $0.10 input / $0.50 output per 1M tokens — the cheapest tier in this calculator (Haiku 5.5 at prompts up to 100K tokens). At Regular usage (25 messages a day, Medium length) they cost about $0.31 a month. Gemini 3.5 Flash-Lite follows at $0.30 / $2.50, about $1.46 a month.",
+      "vp.point.2.t": "At the standard tier, Claude and ChatGPT are tied",
+      "vp.point.2.d": "Claude Sonnet 5.5 and GPT-6.2 Sol both cost $2 / $10 per 1M tokens, so with a typical 40/60 input-to-output mix they come to about $6.12 a month each at Regular usage. Gemini Neon sits above them at $3 / $15 (about $9.18), and Gemini Carbon at $4 / $20 (about $12.24).",
       "vp.point.3.t": "Output tokens drive the bill",
       "vp.point.3.d": "Every API model charges several times more for output than for input. Because answers make up about 60% of the token mix here, longer replies push Claude and ChatGPT API costs up faster than short prompts.",
-      "vp.point.4.t": "Claude Haiku sits in the middle",
-      "vp.point.4.d": "Claude 3.5 Haiku ($0.80 / $4.00) costs about $2.45 a month at Regular usage: roughly 6.5 times the Gemini Flash and GPT-4o mini tier, but far below GPT-4o and Claude Sonnet.",
+      "vp.point.4.t": "Frontier models pass $20 at Regular usage",
+      "vp.point.4.d": "GPT-6.3 Astra and Claude Fable 5.2 both list at $8 / $40 — at Regular usage (25 messages a day at 1,200 tokens) that is about $24.48 a month, already more than ChatGPT Plus or Claude Pro. Gemini Carbon is half their input price at $4 / $20 (about $12.24).",
       "vp.point.5.t": "The $20 flat plan is a hedge",
-      "vp.point.5.d": "ChatGPT Plus or Claude Pro costs $20 a month however much you chat. At Medium length, GPT-4o API spending reaches $20 at about 80 messages a day and Claude Sonnet at about 55; below that, pay-as-you-go is usually cheaper.",
+      "vp.point.5.d": "ChatGPT Plus or Claude Pro costs $20 a month however much you chat (Claude Pro is $20 billed monthly, $17 with annual billing). At Medium length, GPT-6.2 Sol API spending reaches $20 at about 82 messages a day, Gemini Carbon at about 41, and GPT-6.3 Astra at about 21; below that, pay-as-you-go is usually cheaper.",
       "vp.point.6.t": "Subscriptions bundle more than tokens",
       "vp.point.6.d": "A flat plan also includes the chat apps, voice mode, image generation, and higher usage limits. This calculator compares text-token API cost only, so weigh those extras too.",
       "vp.faq.title": "Claude vs ChatGPT vs Gemini API cost FAQ",
       "faq.v1.q": "Which is cheaper: Claude, ChatGPT, or Gemini API?",
-      "faq.v1.a": "It depends on the model tier. In this calculator's list prices, Gemini 2.5 Flash and GPT-4o mini tie for cheapest at $0.15 input / $0.60 output per 1M tokens. Claude 3.5 Haiku sits in the middle at $0.80 / $4.00. Among the bigger models, GPT-4o ($2.50 / $10.00) is cheaper than Claude Sonnet ($3.00 / $15.00). Put your own daily usage into the calculator above for a monthly estimate.",
+      "faq.v1.a": "It depends on the model tier. In this calculator's list prices, GPT-6 Luna and Claude Haiku 5.5 tie for cheapest at $0.10 input / $0.50 output per 1M tokens (Haiku 5.5 applies up to 100K-token prompts), with Gemini 3.5 Flash-Lite next at $0.30 / $2.50. At the standard tier, Claude Sonnet 5.5 and GPT-6.2 Sol tie at $2.00 / $10.00, while Gemini Neon is $3.00 / $15.00. At the top tier, Gemini Carbon ($4.00 / $20.00) costs half of GPT-6.3 Astra and Claude Fable 5.2 ($8.00 / $40.00). Put your own daily usage into the calculator above for a monthly estimate.",
       "faq.v2.q": "Is Claude API more expensive than ChatGPT API?",
-      "faq.v2.a": "At comparable flagship tiers, yes: Claude Sonnet costs $3 input / $15 output per 1M tokens versus GPT-4o at $2.50 / $10 — about 20% more on input and 50% more on output. At this calculator's 40/60 input-to-output mix that is roughly 46% higher ($9.18 vs $6.30 at 25 messages a day). For smaller models, Claude 3.5 Haiku ($0.80 / $4.00) costs more than GPT-4o mini ($0.15 / $0.60) as well.",
+      "faq.v2.a": "At matching tiers, no — the list prices are the same: Claude Haiku 5.5 matches GPT-6 Luna at $0.10 input / $0.50 output per 1M tokens (Haiku 5.5 for prompts up to 100K tokens), Claude Sonnet 5.5 matches GPT-6.2 Sol at $2 / $10, and Claude Fable 5.2 matches GPT-6.3 Astra at $8 / $40. Gemini is often in between or cheaper: Gemini 3.5 Flash-Lite is $0.30 / $2.50, Gemini Neon $3 / $15, and Gemini Carbon $4 / $20.",
       "faq.v3.q": "How many messages a day until Claude or ChatGPT API costs $20?",
-      "faq.v3.a": "At Medium length (about 1,200 tokens) with this calculator's 40/60 input-to-output mix, Claude Sonnet reaches $20 a month at about 55 messages a day, GPT-4o at about 80, Claude 3.5 Haiku at about 205, and Gemini 2.5 Flash or GPT-4o mini at about 1,320. Shorter messages raise these numbers and longer ones lower them.",
+      "faq.v3.a": "At Medium length (about 1,200 tokens) with this calculator's 40/60 input-to-output mix, GPT-6.3 Astra and Claude Fable 5.2 reach $20 a month at about 21 messages a day, GPT-6.2 Sol and Claude Sonnet 5.5 at about 82, Gemini Carbon at about 41, and Gemini Neon at about 55. GPT-6 Luna and Claude Haiku 5.5 need about 1,634, and Gemini 3.5 Flash-Lite about 343. Shorter messages raise these numbers and longer ones lower them.",
       "faq.v4.q": "Is ChatGPT Plus or Claude Pro worth it compared with the API?",
-      "faq.v4.a": "For light or regular chat — a few dozen short messages a day — pay-as-you-go API pricing is usually only a few dollars a month, well below $20. The flat plan makes sense for heavy daily use (for example, long 3,000-token conversations past roughly 32 messages a day on GPT-4o) or when you want the bundled apps, voice mode, and image generation. API keys are billed separately and do not include the chat app features.",
+      "faq.v4.a": "For light or regular chat — a few dozen short messages a day — pay-as-you-go API pricing on budget and standard models is usually only a few dollars a month, well below $20 (GPT-6.2 Sol is about $6.12 at Regular usage). The flat plan makes sense for heavy daily use (for example, long 3,000-token conversations past roughly 33 messages a day on GPT-6.2 Sol) or when you want the bundled apps, voice mode, and image generation. Note that top-tier API models such as GPT-6.3 Astra and Claude Fable 5.2 already cost about $24.48 a month at Regular usage, more than the flat plan. API keys are billed separately and do not include the chat app features.",
       "faq.v5.q": "Does Gemini have a flat monthly plan in this calculator?",
-      "faq.v5.a": "No. This calculator compares Gemini 2.5 Flash on pay-as-you-go API pricing with the $20 flat plans listed as ChatGPT Plus and Claude Pro. Check Google's official Gemini or Google One pages for current subscription options.",
+      "faq.v5.a": "No. This calculator compares Gemini models (Gemini 3.5 Flash-Lite, Gemini Neon, and Gemini Carbon) on pay-as-you-go API pricing with the $20 flat plans listed as ChatGPT Plus and Claude Pro. Check Google's official Gemini or Google One pages for current subscription options.",
       "faq.v6.q": "Can I see the costs in Korean won?",
       "faq.v6.a": "Yes. Use the ₩ KRW button in the calculator to switch between US dollars and Korean won. The conversion uses $1 = 1,400 KRW as a convenience estimate.",
       "faq.v7.q": "Are these API prices official and up to date?",
-      "faq.v7.a": "No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding.",
+      "faq.v7.a": "The per-token list prices were checked against the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 (Updated Dec 2026), using standard pay-as-you-go rates: OpenAI Standard short-context prices (up to 272K input tokens), Claude Haiku 5.5 at its ≤100K-token prompt rate, and Gemini paid-tier list prices. Monthly totals are still estimates, and providers change prices and model names often, so confirm on the official pages before deciding.",
       "faq.v8.q": "How is this page different from the AI Cost Calculator?",
       "faq.v8.a": "This page puts Claude, ChatGPT, and Gemini side by side and adds a $20 break-even table. The AI Cost Calculator page has the full pricing table and its own FAQ; both pages use the same calculator, model list, presets, and KRW/USD toggle.",
       "vp.related.title": "Related tools and guides",
@@ -374,28 +386,28 @@
       "kp.how.3.t": "Compare API vs subscription",
       "kp.how.3.d": "Each API model is priced per 1M tokens (input and output separately). The $20 subscription is compared as a flat monthly fee.",
       "kp.table.title": "API prices used in this calculator",
-      "kp.table.lead": "Reference list prices per 1 million tokens in USD. They are built into this page for speed and offline use — check the official pages for current rates.",
+      "kp.table.lead": "Official list prices per 1 million tokens in USD, checked on the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026. They are built into this page for speed and offline use — check the official pages for current rates.",
       "kp.table.col1": "Model / plan",
       "kp.table.col2": "Input / 1M tokens",
       "kp.table.col3": "Output / 1M tokens",
       "kp.table.flat": "$20 / month (flat)",
-      "kp.table.note": "Exchange rate used for KRW: $1 = 1,400 KRW. Message size presets: Short = 500 tokens, Medium = 1,200 tokens, Long = 3,000 tokens.",
+      "kp.table.note": "Exchange rate used for KRW: $1 = 1,400 KRW (estimate). Message size presets: Short = 500 tokens, Medium = 1,200 tokens, Long = 3,000 tokens. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate. Flat plans: ChatGPT Plus $20/month; Claude Pro $20/month billed monthly ($17/month with annual billing).",
       "kp.when.title": "When is a subscription the better deal?",
-      "kp.when.p1": "For light and regular chat, pay-as-you-go API models such as GPT-4o mini, Gemini 2.5 Flash, and Claude 3.5 Haiku are often only a few dollars a month — well under a $20 subscription. The break-even moves quickly with usage: at medium message length (about 1,200 tokens), GPT-4o API usage reaches $20 around 80 messages a day, and long 3,000-token conversations at 100 messages a day cost several times the flat fee.",
+      "kp.when.p1": "For light and regular chat, pay-as-you-go API models such as GPT-6 Luna, Claude Haiku 5.5, and Gemini 3.5 Flash-Lite are often only a few dollars a month — well under a $20 subscription. The break-even moves quickly with usage: at medium message length (about 1,200 tokens), GPT-6.2 Sol API usage reaches $20 around 82 messages a day, and long 3,000-token conversations at 100 messages a day cost several times the flat fee.",
       "kp.when.p2": "A flat plan like ChatGPT Plus or Claude Pro bundles apps, voice mode, image generation, and higher usage limits that API token pricing does not include. Use the calculator above to see which side wins for your own habits.",
       "kp.faq.title": "AI subscription vs API FAQ",
       "faq.k1.q": "Is ChatGPT Plus cheaper than using the API?",
-      "faq.k1.a": "It depends on usage. For light chat — a handful of messages a day — API models like GPT-4o mini or Gemini Flash can cost only a few dollars a month. For heavy daily use, the flat $20 subscription is usually the better deal. Try the Light, Regular, and Heavy presets above to see the break-even for your habits.",
+      "faq.k1.a": "It depends on usage. For light chat — a handful of messages a day — API models like GPT-6 Luna, Claude Haiku 5.5, or Gemini 3.5 Flash-Lite can cost only a few dollars a month, and even GPT-6.2 Sol costs about $6.12 at 25 messages a day. For heavy daily use, the flat $20 subscription is usually the better deal; top-tier models such as GPT-6.3 Astra already cost about $24.48 a month at Regular usage. Try the Light, Regular, and Heavy presets above to see the break-even for your habits.",
       "faq.k2.q": "How many messages does a $20 ChatGPT Plus plan equal on the API?",
-      "faq.k2.a": "At medium message length (about 1,200 tokens), GPT-4o API pricing reaches about $20 a month at roughly 80 messages a day. Lighter models such as GPT-4o mini and Gemini 2.5 Flash stay well below $20 even at the Heavy preset.",
+      "faq.k2.a": "At medium message length (about 1,200 tokens), GPT-6.2 Sol API pricing reaches about $20 a month at roughly 82 messages a day, Gemini Carbon at about 41, and GPT-6.3 Astra at about 21. Lighter models such as GPT-6 Luna, Claude Haiku 5.5, and Gemini 3.5 Flash-Lite stay well below $20 even at the Heavy preset.",
       "faq.k3.q": "What exchange rate is used for KRW?",
       "faq.k3.a": "The calculator converts at $1 = 1,400 KRW as a convenience estimate. Use the ₩ KRW button to switch to raw US dollars.",
       "faq.k4.q": "Are these prices official and up to date?",
-      "faq.k4.a": "No. They are reference estimates based on published API list prices when this page was built. AI providers change prices and model names often, so confirm on the official OpenAI, Anthropic, and Google pricing pages before deciding.",
+      "faq.k4.a": "The per-token list prices were checked against the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 (Updated Dec 2026), using standard pay-as-you-go rates: OpenAI Standard short-context prices (up to 272K input tokens), Claude Haiku 5.5 at its ≤100K-token prompt rate, and Gemini paid-tier list prices. Monthly totals are still estimates, and providers change prices and model names often, so confirm on the official pages before deciding.",
       "faq.k5.q": "Does API pricing include everything a subscription does?",
       "faq.k5.a": "No. Subscriptions usually bundle chat apps, voice mode, image generation, and higher limits. This calculator compares only text-token API cost with the flat monthly fee.",
       "kp.disclaimer.title": "Please note",
-      "kp.disclaimer.body": "Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were hard-coded in December 2026. Always check the provider's official pricing page before subscribing or switching."
+      "kp.disclaimer.body": "Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching."
     },
 
     ko: {
@@ -472,7 +484,9 @@
       "c.optQuotes": "곡선 따옴표 정리",
       "c.optLines": "빈 줄 과다 축소",
       "c.copy": "결과 복사하기",
+      "c.download": "파일 저장 (.txt)",
       "c.copied": "클립보드에 복사했어요!",
+      "c.downloaded": ".txt 파일로 저장했어요",
       "c.selectedHint": "선택됐어요 — 길게 누르거나 Ctrl/⌘+C로 복사하세요",
       "c.emptyHint": "왼쪽에 AI 답변을 붙여넣으면 바로 정리돼요.",
       "c.chars": "자",
@@ -502,7 +516,9 @@
       "k.verdictSub": "정액 구독 추천",
       "k.saveFmt": function (m) { return "$20 구독 대신 상위 API 기준 매달 약 " + m + " 절약돼요."; },
       "k.subDesc": "이 사용량이라면 정액 구독(ChatGPT Plus / Claude Pro)이 더 든든해요.",
-      "k.note": "* 입력 40% : 출력 60%, 한 달 30일, 환율 $1 = 1,400원 기준 추정치입니다. 실제 요금은 각 서비스 공식 요금표를 확인하세요.",
+      "k.note": "* 입력 40% : 출력 60%, 한 달 30일, 환율 $1 = 1,400원(추정) 기준 추정치입니다. 요금은 OpenAI·Anthropic·Google 공식 요금 페이지에서 2026년 12월 기준으로 확인했습니다. 실제 요금은 각 서비스 공식 요금표를 확인하세요.",
+      "k.updated": "2026년 12월 기준 확인",
+      "k.listTitle": "월 예상 비용",
       "k.tabsAria": "사용량 프리셋",
 
       "cp.kicker": "무료 AI 글 청소기 · 브라우저에서만 처리",
@@ -514,7 +530,7 @@
       "cp.how.2.t": "프리셋 고르기",
       "cp.how.2.d": "이메일·문서는 • 글머리표로, 카톡·슬랙은 빈 줄을 줄여서, 순수 텍스트는 기호 없이, 마크다운은 마크다운을 살려서 정리합니다.",
       "cp.how.3.t": "복사해서 바로 보내기",
-      "cp.how.3.d": "결과는 입력하는 즉시 바뀝니다. ‘결과 복사하기’를 누르고 메일·문서·Notion·카톡 어디든 붙여넣으세요.",
+      "cp.how.3.d": "결과는 입력하는 즉시 바뀝니다. ‘결과 복사하기’를 누르거나 ‘파일 저장 (.txt)’로 저장한 뒤 메일·문서·Notion·카톡 어디든 붙여넣으세요.",
       "cp.clean.title": "이런 것들을 지워 드려요",
       "cp.clean.lead": "모든 옵션은 자바스크립트로 이 기기에서만 실행됩니다. 세부 옵션에서 각 규칙을 켜고 끌 수 있어요.",
       "cp.f1.t": "굵게·기울임 별표",
@@ -531,7 +547,7 @@
       "cp.f6.d": "줄 끝 공백을 지우고, 여러 줄로 이어진 빈 줄을 깔끔한 문단 간격으로 줄입니다.",
       "cp.faq.title": "AI 글 청소기 자주 묻는 질문",
       "faq.c1.q": "ChatGPT 글에서 별표(*)를 없애려면?",
-      "faq.c1.a": "ChatGPT 답변을 위 청소기에 붙여넣으세요. ‘**굵게** 별표 제거’ 옵션이 기본으로 켜져 있어서, 굵게·기울임을 감싸던 별표가 입력하는 즉시 사라집니다. 그다음 ‘결과 복사하기’를 누르면 끝.",
+      "faq.c1.a": "ChatGPT 답변을 위 청소기에 붙여넣으세요. ‘**굵게** 별표 제거’ 옵션이 기본으로 켜져 있어서, 굵게·기울임을 감싸던 별표가 입력하는 즉시 사라집니다. 그다음 ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 텍스트 파일로 바로 저장할 수도 있어요.",
       "faq.c2.q": "이 AI 글 청소기는 무료인가요?",
       "faq.c2.a": "네. TrimAI는 무료이고, 가입·로그인·사용 횟수 제한이 없습니다.",
       "faq.c3.q": "붙여넣은 글이 어딘가에 저장되거나 전송되나요?",
@@ -566,7 +582,7 @@
       "pp.how.2.t": "위 입력창에 붙여넣기",
       "pp.how.2.d": "이 페이지는 ‘순수 텍스트’ 프리셋이 기본으로 선택돼 있어요. 메신저용은 ‘카톡·슬랙’, 메일·문서용은 ‘이메일·문서’로 바꾸세요.",
       "pp.how.3.t": "정리된 결과 복사하기",
-      "pp.how.3.d": "‘결과 복사하기’를 누르고 지메일·Outlook·Notion·Google 문서·카톡·슬랙에 붙여넣으세요. 붙여넣은 글은 브라우저를 벗어나지 않습니다.",
+      "pp.how.3.d": "‘결과 복사하기’를 누르거나 ‘파일 저장 (.txt)’로 저장한 뒤 지메일·Outlook·Notion·Google 문서·카톡·슬랙에 붙여넣으세요. 붙여넣은 글은 브라우저를 벗어나지 않습니다.",
       "pp.why.title": "ChatGPT에서 복사한 글이 깨져 보이는 이유",
       "pp.why.p1": "ChatGPT와 Claude는 답변을 마크다운으로 씁니다. **굵게**, # 제목, --- 구분선, 글머리표, [링크](주소) 같은 기호가 바로 그것인데, 복사 버튼이나 텍스트 보기에서 복사하면 이런 기호가 클립보드에 함께 들어가 메일·워드·한글·채팅앱에서 지저분하게 보입니다.",
       "pp.why.p2": "복사한 글에는 둥근 따옴표, 긴 대시, 줄 끝 공백, 과한 빈 줄도 따라붙기 쉽습니다. TrimAI는 줄바꿈 문자를 정리하고, 줄 끝 공백을 지우고, 여러 줄 빈 칸을 문단 간격 하나로 줄이며, ‘카톡·슬랙’ 프리셋에서는 줄 사이 빈 줄까지 없앱니다. 서식만 다듬을 뿐 단어와 언어는 원문 그대로 둡니다.",
@@ -596,7 +612,7 @@
       "pp.preset.md.d": "#, **, 링크는 그대로 두고 글머리표와 과한 빈 줄만 다듬습니다. Notion·Obsidian·GitHub용.",
       "pp.faq.title": "ChatGPT 복붙 정리 자주 묻는 질문",
       "faq.p1.q": "ChatGPT에서 복사한 글의 마크다운은 어떻게 지우나요?",
-      "faq.p1.a": "복사한 답변을 위 청소기에 붙여넣으세요. 이 페이지는 ‘순수 텍스트’ 프리셋이 기본이고 ‘**굵게** 별표 제거’ 옵션도 켜져 있어서 별표, # 제목, --- 구분선, 백틱, 링크가 입력하는 즉시 정리됩니다. ‘결과 복사하기’를 누르면 끝.",
+      "faq.p1.a": "복사한 답변을 위 청소기에 붙여넣으세요. 이 페이지는 ‘순수 텍스트’ 프리셋이 기본이고 ‘**굵게** 별표 제거’ 옵션도 켜져 있어서 별표, # 제목, --- 구분선, 백틱, 링크가 입력하는 즉시 정리됩니다. ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 정리된 글을 텍스트 파일로 저장할 수도 있어요.",
       "faq.p2.q": "ChatGPT 글을 붙여넣으면 별표와 # 기호가 같이 붙는 이유는?",
       "faq.p2.a": "ChatGPT와 Claude는 답변을 마크다운 형식으로 쓰기 때문입니다. 복사할 때 **, #, -, --- 기호가 단어와 함께 복사되고, 메일 편집기·문서·채팅앱은 이를 글자 그대로 보여 줍니다. TrimAI는 글 내용은 그대로 두고 이 기호들만 지웁니다.",
       "faq.p3.q": "ChatGPT 글을 붙여넣을 때 줄바꿈이 깨지는 건 어떻게 정리하나요?",
@@ -623,54 +639,54 @@
 
       "vp.kicker": "CLAUDE VS CHATGPT VS GEMINI · API 비용 계산기",
       "vp.h1": "Claude vs ChatGPT vs Gemini API 구독 비용 비교 계산기",
-      "vp.sub": "하루 대화량을 고르면 Claude, ChatGPT(GPT-4o·GPT-4o mini), 제미나이를 API 종량제로 쓸 때의 월 예상 비용을 나란히 비교하고, 월 $20 정액 구독(ChatGPT Plus·Claude Pro)이 내 습관에 더 유리한지 바로 알려 드립니다.",
+      "vp.sub": "하루 대화량을 고르면 Claude, ChatGPT(GPT-6.3 Astra·GPT-6.2 Sol·GPT-6 Luna), 제미나이를 API 종량제로 쓸 때의 월 예상 비용을 나란히 비교하고, 월 $20 정액 구독(ChatGPT Plus·Claude Pro)이 내 습관에 더 유리한지 바로 알려 드립니다.",
       "vp.more.cost": "요금표와 FAQ가 있는 AI 비용 계산기 페이지 열기 →",
       "vp.compare.title": "Claude vs ChatGPT vs Gemini API 요금 비교",
-      "vp.compare.lead": "이 페이지 계산기에 내장된 100만 토큰당 미국 달러 정가입니다. 모든 모델에서 출력 토큰이 입력보다 비싸기 때문에 답변이 길수록 요금이 커집니다.",
+      "vp.compare.lead": "OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 2026년 12월에 확인해 이 페이지 계산기에 내장한 100만 토큰당 미국 달러 정가입니다. 모든 모델에서 출력 토큰이 입력보다 비싸기 때문에 답변이 길수록 요금이 커집니다.",
       "vp.compare.col1": "모델",
       "vp.compare.col2": "제공사",
       "vp.compare.col3": "입력 / 100만 토큰",
       "vp.compare.col4": "출력 / 100만 토큰",
       "vp.compare.col5": "보통 사용량* 월 예상",
-      "vp.compare.note": "* 월 예상은 하루 25회·회당 1,200토큰, 입력 40% : 출력 60%, 한 달 30일 기준입니다. 원화는 $1 = 1,400원 고정 환율로 환산합니다.",
+      "vp.compare.note": "* 월 예상은 하루 25회·회당 1,200토큰, 입력 40% : 출력 60%, 한 달 30일 기준입니다. 원화는 $1 = 1,400원 고정 환율(추정)로 환산합니다. OpenAI 요금은 표준 단축 컨텍스트(입력 272K 토큰 이하) 기준이고, Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준입니다.",
       "vp.break.title": "$20 정액 구독 손익분기는 어디일까요?",
       "vp.break.lead": "월 API 요금이 $20을 넘기 전까지는 종량제가 보통 더 저렴합니다. 아래 표는 글 길이별로 각 API 모델이 월 $20에 닿는 하루 대화 수입니다.",
       "vp.break.col1": "모델",
       "vp.break.col2": "짧게 (500 토큰) · 하루 대화 수",
       "vp.break.col3": "보통 (1,200 토큰) · 하루 대화 수",
       "vp.break.col4": "길게 (3,000 토큰) · 하루 대화 수",
-      "vp.break.p1": "이 계산기의 입력 40% : 출력 60% 비중 기준으로, GPT-4o는 짧은 글(500토큰)이면 하루 약 191회, 보통 길이(1,200토큰)면 약 80회, 긴 글(3,000토큰)이면 약 32회에서 월 $20에 닿습니다. Claude Sonnet은 더 빨리 — 하루 약 131회·55회·22회 — 닿고, Claude 3.5 Haiku는 약 490회·205회·82회가 필요합니다.",
-      "vp.break.p2": "저가 모델은 쉽게 넘기 어렵습니다. Gemini 2.5 Flash와 GPT-4o mini는 보통 길이에서 월 $20에 닿으려면 하루 1,300회 이상이 필요합니다. 슬라이더 최대치인 하루 200회·보통 길이에서도 월 약 $3.02에 그치고, Claude 3.5 Haiku도 약 $19.58로 $20 아래입니다. 즉 가볍거나 보통 수준으로 쓴다면 API가 거의 항상 저렴하고, 정액제는 매일 많이 쓰는 경우에 유리합니다.",
+      "vp.break.p1": "이 계산기의 입력 40% : 출력 60% 비중 기준으로, GPT-6.2 Sol은 짧은 글(500토큰)이면 하루 약 197회, 보통 길이(1,200토큰)면 약 82회, 긴 글(3,000토큰)이면 약 33회에서 월 $20에 닿습니다. Gemini Carbon은 약 99회·41회·17회, Gemini Neon은 약 131회·55회·22회, 최상위 등급인 GPT-6.3 Astra와 Claude Fable 5.2는 약 50회·21회·9회가 필요합니다.",
+      "vp.break.p2": "저가 모델은 쉽게 넘기 어렵습니다. GPT-6 Luna와 Claude Haiku 5.5는 보통 길이에서 월 $20에 닿으려면 하루 약 1,634회, Gemini 3.5 Flash-Lite는 약 343회가 필요합니다. 슬라이더 최대치인 하루 200회·보통 길이에서도 Luna·Haiku 5.5는 월 약 $2.45, Flash-Lite는 약 $11.66에 그칩니다. 즉 가볍거나 보통 수준으로 쓴다면 API가 거의 항상 저렴하고, 정액제는 매일 많이 쓸 때 유리합니다. 반대로 GPT-6.3 Astra·Claude Fable 5.2 같은 최상위 모델은 보통 사용량에서도 이미 월 약 $24.48로 $20을 넘습니다.",
       "vp.break.note": "각 API 모델의 월 예상 요금이 $20에 닿는 하루 대화 수(입력 40% : 출력 60%, 30일 기준). 이 숫자보다 적게 쓰면 API가, 많게 쓰면 $20 정액제가 유리합니다.",
       "vp.point.title": "Claude·ChatGPT·제미나이 중 뭐가 유리한지 가르는 것",
       "vp.point.lead": "이 계산기에서 뽑은 여섯 가지 가격 포인트로 차이를 정리했습니다.",
-      "vp.point.1.t": "가격 1위는 Flash·mini",
-      "vp.point.1.d": "Gemini 2.5 Flash와 GPT-4o mini가 입력 $0.15 / 출력 $0.60(100만 토큰당)으로 공동 최저가입니다. 보통 사용량(하루 25회·보통 길이)에서는 월 약 $0.38에 그칩니다.",
-      "vp.point.2.t": "플래그십 중에는 Claude Sonnet이 가장 비쌈",
-      "vp.point.2.d": "Claude Sonnet($3 / $15)은 GPT-4o($2.50 / $10)보다 입력이 약 20%, 출력이 50% 비쌉니다. 일반적인 입력 40% : 출력 60% 비중으로는 월 약 46% 더 비싸져, 보통 사용량에서 $9.18 vs $6.30 차이가 납니다.",
+      "vp.point.1.t": "최저가는 Luna·Haiku 5.5",
+      "vp.point.1.d": "GPT-6 Luna와 Claude Haiku 5.5가 입력 $0.10 / 출력 $0.50(100만 토큰당)으로 공동 최저가입니다(Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준). 보통 사용량(하루 25회·보통 길이)에서는 월 약 $0.31에 그칩니다. Gemini 3.5 Flash-Lite는 입력 $0.30 / 출력 $2.50으로 월 약 $1.46입니다.",
+      "vp.point.2.t": "표준 등급은 Claude·ChatGPT 가격이 같아짐",
+      "vp.point.2.d": "Claude Sonnet 5.5와 GPT-6.2 Sol은 둘 다 100만 토큰당 입력 $2 / 출력 $10이라, 입력 40% : 출력 60% 비중의 보통 사용량에서 각각 월 약 $6.12입니다. Gemini Neon은 $3 / $15(월 약 $9.18), Gemini Carbon은 $4 / $20(월 약 $12.24)으로 그 위에 있습니다.",
       "vp.point.3.t": "출력 토큰이 요금을 좌우",
       "vp.point.3.d": "모든 API 모델은 출력 토큰을 입력보다 몇 배 비싸게 받습니다. 이 계산기는 답변 비중이 약 60%라서 긴 답변일수록 짧은 질문보다 Claude·ChatGPT API 요금을 훨씬 빠르게 올립니다.",
-      "vp.point.4.t": "Claude Haiku는 중간 가격대",
-      "vp.point.4.d": "Claude 3.5 Haiku($0.80 / $4.00)는 보통 사용량에서 월 약 $2.45로, Gemini Flash·GPT-4o mini의 약 6.5배이지만 GPT-4o·Claude Sonnet보다는 훨씬 저렴합니다.",
+      "vp.point.4.t": "최상위 모델은 보통 사용량에서도 $20 돌파",
+      "vp.point.4.d": "GPT-6.3 Astra와 Claude Fable 5.2는 둘 다 $8 / $40으로, 보통 사용량(하루 25회·1,200토큰)에서 월 약 $24.48이 되어 이미 ChatGPT Plus·Claude Pro보다 비쌉니다. Gemini Carbon은 입력 단가가 절반인 $4 / $20(월 약 $12.24)입니다.",
       "vp.point.5.t": "$20 정액제는 사용량이 많을 때 유리",
-      "vp.point.5.d": "ChatGPT Plus·Claude Pro는 사용량과 상관없이 월 $20입니다. 보통 길이 기준 GPT-4o API는 하루 약 80회, Claude Sonnet은 약 55회에서 $20에 닿습니다. 그보다 적게 쓰면 종량제가 대개 더 쌉니다.",
+      "vp.point.5.d": "ChatGPT Plus·Claude Pro는 사용량과 상관없이 월 $20입니다(Claude Pro는 월간 결제 시 $20, 연간 결제 시 월 $17). 보통 길이 기준 GPT-6.2 Sol API는 하루 약 82회, Gemini Carbon은 약 41회, GPT-6.3 Astra는 약 21회에서 $20에 닿습니다. 그보다 적게 쓰면 종량제가 대개 더 쌉니다.",
       "vp.point.6.t": "구독에는 토큰 외 기능도 포함",
       "vp.point.6.d": "정액제에는 채팅 앱, 음성 모드, 이미지 생성, 더 높은 사용 한도가 함께 들어 있습니다. 이 계산기는 텍스트 토큰 API 비용만 비교하니 이런 기능도 함께 따져 보세요.",
       "vp.faq.title": "Claude vs ChatGPT vs Gemini API 비용 자주 묻는 질문",
       "faq.v1.q": "Claude·ChatGPT·제미나이 API 중 뭐가 가장 싼가요?",
-      "faq.v1.a": "모델 등급에 따라 다릅니다. 이 계산기의 정가 기준으로 Gemini 2.5 Flash와 GPT-4o mini가 입력 $0.15 / 출력 $0.60(100만 토큰당)으로 공동 최저가입니다. Claude 3.5 Haiku는 $0.80 / $4.00으로 중간이고, 큰 모델 중에는 GPT-4o($2.50 / $10.00)가 Claude Sonnet($3.00 / $15.00)보다 쌉니다. 위 계산기에 내 하루 사용량을 넣어 월 예상 비용을 확인해 보세요.",
+      "faq.v1.a": "모델 등급에 따라 다릅니다. 이 계산기의 정가 기준으로 GPT-6 Luna와 Claude Haiku 5.5가 입력 $0.10 / 출력 $0.50(100만 토큰당)으로 공동 최저가이고(Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준), 그다음이 Gemini 3.5 Flash-Lite($0.30 / $2.50)입니다. 표준 등급에서는 Claude Sonnet 5.5와 GPT-6.2 Sol이 $2.00 / $10.00으로 같고 Gemini Neon은 $3.00 / $15.00입니다. 최상위 등급에서는 Gemini Carbon($4.00 / $20.00)이 GPT-6.3 Astra·Claude Fable 5.2($8.00 / $40.00)의 절반 가격입니다. 위 계산기에 내 하루 사용량을 넣어 월 예상 비용을 확인해 보세요.",
       "faq.v2.q": "Claude API가 ChatGPT API보다 비싼가요?",
-      "faq.v2.a": "비슷한 플래그십 등급이라면 그렇습니다. Claude Sonnet은 100만 토큰당 입력 $3 / 출력 $15로 GPT-4o의 $2.50 / $10보다 입력이 약 20%, 출력이 50% 비쌉니다. 이 계산기의 입력 40% : 출력 60% 비중으로는 약 46% 더 비싸 하루 25회 기준 $9.18 vs $6.30입니다. 작은 모델도 Claude 3.5 Haiku($0.80 / $4.00)가 GPT-4o mini($0.15 / $0.60)보다 비쌉니다.",
+      "faq.v2.a": "같은 등급끼리 비교하면 이제 가격이 같습니다. Claude Haiku 5.5는 GPT-6 Luna와 입력 $0.10 / 출력 $0.50(100만 토큰당)으로 같고(Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준), Claude Sonnet 5.5는 GPT-6.2 Sol과 $2 / $10, Claude Fable 5.2는 GPT-6.3 Astra와 $8 / $40으로 같습니다. Gemini는 그 사이이거나 더 저렴한 경우가 많습니다. Gemini 3.5 Flash-Lite는 $0.30 / $2.50, Gemini Neon은 $3 / $15, Gemini Carbon은 $4 / $20입니다.",
       "faq.v3.q": "Claude·ChatGPT API가 월 $20이 되려면 하루 몇 회나 써야 하나요?",
-      "faq.v3.a": "보통 길이(약 1,200토큰), 입력 40% : 출력 60% 비중 기준으로 Claude Sonnet은 하루 약 55회, GPT-4o는 약 80회, Claude 3.5 Haiku는 약 205회, Gemini 2.5 Flash·GPT-4o mini는 약 1,320회에서 월 $20에 닿습니다. 글을 짧게 쓰면 이 숫자는 늘고, 길게 쓰면 줄어듭니다.",
+      "faq.v3.a": "보통 길이(약 1,200토큰), 입력 40% : 출력 60% 비중 기준으로 GPT-6.3 Astra와 Claude Fable 5.2는 하루 약 21회, GPT-6.2 Sol과 Claude Sonnet 5.5는 약 82회, Gemini Carbon은 약 41회, Gemini Neon은 약 55회에서 월 $20에 닿습니다. GPT-6 Luna와 Claude Haiku 5.5는 약 1,634회, Gemini 3.5 Flash-Lite는 약 343회가 필요합니다. 글을 짧게 쓰면 이 숫자는 늘고, 길게 쓰면 줄어듭니다.",
       "faq.v4.q": "ChatGPT Plus·Claude Pro 구독이 API보다 나은가요?",
-      "faq.v4.a": "가볍거나 보통 수준 — 하루 수십 회의 짧은 대화 — 라면 API 종량제가 월 몇 달러면 충분해 $20보다 훨씬 저렴합니다. 매일 많이 쓰거나(예: GPT-4o 기준 3,000토큰 긴 대화를 하루 32회 이상) 채팅 앱·음성 모드·이미지 생성 같은 번들 기능이 필요할 때 정액제가 유리합니다. API 키는 별도 청구이며 채팅 앱 기능은 포함되지 않습니다.",
+      "faq.v4.a": "가볍거나 보통 수준 — 하루 수십 회의 짧은 대화 — 이라면 저가·표준 API 모델의 종량제 요금은 대개 월 몇 달러면 충분해 $20보다 훨씬 저렴합니다(보통 사용량의 GPT-6.2 Sol은 약 $6.12). 매일 많이 쓰거나(예: GPT-6.2 Sol 기준 3,000토큰 긴 대화를 하루 약 33회 이상) 채팅 앱·음성 모드·이미지 생성 같은 번들 기능이 필요할 때 정액제가 유리합니다. 다만 GPT-6.3 Astra·Claude Fable 5.2 같은 최상위 API 모델은 보통 사용량에서도 월 약 $24.48로 정액제보다 비쌉니다. API 키는 별도 청구이며 채팅 앱 기능은 포함되지 않습니다.",
       "faq.v5.q": "이 계산기에 제미나이 정액 요금제도 있나요?",
-      "faq.v5.a": "아니요. 이 계산기는 Gemini 2.5 Flash를 API 종량제로만 비교하고, 월 $20 정액제는 ChatGPT Plus와 Claude Pro로 표시합니다. 현재 제미나이·Google One 구독 옵션은 Google 공식 페이지에서 확인하세요.",
+      "faq.v5.a": "아니요. 이 계산기는 Gemini 모델(Gemini 3.5 Flash-Lite, Gemini Neon, Gemini Carbon)을 API 종량제로만 비교하고, 월 $20 정액제는 ChatGPT Plus와 Claude Pro로 표시합니다. 현재 제미나이·Google One 구독 옵션은 Google 공식 페이지에서 확인하세요.",
       "faq.v6.q": "원화로도 볼 수 있나요?",
-      "faq.v6.a": "네. 계산기의 ‘₩ KRW’ 버튼으로 달러와 원화를 오갈 수 있습니다. 환산은 편의상 $1 = 1,400원 기준입니다.",
+      "faq.v6.a": "네. 계산기의 ‘₩ KRW’ 버튼으로 달러와 원화를 오갈 수 있습니다. 환산은 편의상 $1 = 1,400원 기준(추정)입니다.",
       "faq.v7.q": "이 요금은 공식·최신 요금인가요?",
-      "faq.v7.a": "아니요. 페이지를 만들 당시 공개된 API 정가를 바탕으로 한 참고 추정치입니다. AI 업체는 가격과 모델 이름을 자주 바꾸므로, 결정 전에 OpenAI·Anthropic·Google 공식 요금 페이지에서 확인하세요.",
+      "faq.v7.a": "100만 토큰당 정가는 2026년 12월에 OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 확인했습니다(2026년 12월 기준 확인). OpenAI 표준 단축 컨텍스트(입력 272K 토큰 이하), Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준, Gemini 유료 등급 정가를 사용했습니다. 다만 월 예상액은 여전히 추정치이고 업체가 가격과 모델 이름을 자주 바꾸므로, 결정 전에 공식 페이지에서 확인하세요.",
       "faq.v8.q": "AI 비용 계산기 페이지와 뭐가 다른가요?",
       "faq.v8.a": "이 페이지는 Claude·ChatGPT·제미나이를 나란히 비교하고 $20 손익분기 표를 더했습니다. AI 비용 계산기 페이지에는 전체 요금표와 자체 FAQ가 있고, 두 페이지 모두 같은 계산기·모델 목록·프리셋·원/달러 토글을 씁니다.",
       "vp.related.title": "관련 도구와 가이드",
@@ -690,28 +706,28 @@
       "kp.how.3.t": "API vs 구독 비교",
       "kp.how.3.d": "각 API 모델은 100만 토큰당 입력·출력 가격을 따로 매기고, 월 $20 구독은 정액 요금으로 비교합니다.",
       "kp.table.title": "계산에 쓰인 API 요금표",
-      "kp.table.lead": "100만 토큰당 미국 달러 기준 참고 가격입니다. 빠른 계산을 위해 페이지에 내장되어 있으니, 최신 요금은 공식 페이지에서 확인하세요.",
+      "kp.table.lead": "OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 2026년 12월에 확인한 100만 토큰당 미국 달러 정가입니다. 빠른 계산을 위해 페이지에 내장되어 있으니, 최신 요금은 공식 페이지에서 확인하세요.",
       "kp.table.col1": "모델 / 요금제",
       "kp.table.col2": "입력 / 100만 토큰",
       "kp.table.col3": "출력 / 100만 토큰",
       "kp.table.flat": "월 $20 정액",
-      "kp.table.note": "원화 환산: $1 = 1,400원. 글 길이 프리셋: 짧게 = 500 토큰, 보통 = 1,200 토큰, 길게 = 3,000 토큰.",
+      "kp.table.note": "원화 환산: $1 = 1,400원(추정). 글 길이 프리셋: 짧게 = 500 토큰, 보통 = 1,200 토큰, 길게 = 3,000 토큰. OpenAI 요금은 표준 단축 컨텍스트(입력 272K 토큰 이하) 기준이고, Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준입니다. 정액제: ChatGPT Plus 월 $20, Claude Pro 월간 결제 시 월 $20(연간 결제 시 월 $17).",
       "kp.when.title": "구독이 더 유리한 경우는?",
-      "kp.when.p1": "가볍거나 보통 수준으로 쓴다면 GPT-4o mini, Gemini 2.5 Flash, Claude 3.5 Haiku 같은 API 종량제 모델이 월 몇 천 원대에 그쳐 $20 구독보다 훨씬 저렴한 경우가 많아요. 손익분기점은 사용량에 따라 빠르게 움직입니다. 보통 길이(약 1,200토큰)로 GPT-4o API를 쓰면 하루 약 80회 대화에서 월 $20에 닿고, 3,000토큰짜리 긴 대화를 하루 100회 하면 정액제의 몇 배가 됩니다.",
+      "kp.when.p1": "가볍거나 보통 수준으로 쓴다면 GPT-6 Luna, Claude Haiku 5.5, Gemini 3.5 Flash-Lite 같은 API 종량제 모델이 월 몇 천 원대에 그쳐 $20 구독보다 훨씬 저렴한 경우가 많아요. 손익분기점은 사용량에 따라 빠르게 움직입니다. 보통 길이(약 1,200토큰)로 GPT-6.2 Sol API를 쓰면 하루 약 82회 대화에서 월 $20에 닿고, 3,000토큰짜리 긴 대화를 하루 100회 하면 정액제의 몇 배가 됩니다.",
       "kp.when.p2": "ChatGPT Plus·Claude Pro 같은 정액제에는 앱, 음성 모드, 이미지 생성, 더 높은 사용 한도가 함께 들어 있어 API 토큰 요금과는 구성이 다릅니다. 위 계산기로 내 습관에는 어느 쪽이 유리한지 확인해 보세요.",
       "kp.faq.title": "AI 구독 vs API 자주 묻는 질문",
       "faq.k1.q": "ChatGPT Plus가 API보다 싼가요?",
-      "faq.k1.a": "사용량에 달려 있어요. 하루 몇 번 수준의 가벼운 채팅이라면 GPT-4o mini·Gemini Flash 같은 API 모델이 월 몇 달러면 충분합니다. 매일 많이 쓴다면 보통 월 $20 정액 구독이 더 유리합니다. 위의 가벼움·보통·헤비 버튼으로 내 습관의 손익분기점을 확인해 보세요.",
+      "faq.k1.a": "사용량에 달려 있어요. 하루 몇 번 수준의 가벼운 채팅이라면 GPT-6 Luna·Claude Haiku 5.5·Gemini 3.5 Flash-Lite 같은 API 모델이 월 몇 달러면 충분하고, GPT-6.2 Sol도 하루 25회 기준 약 $6.12입니다. 매일 많이 쓴다면 보통 월 $20 정액 구독이 더 유리하며, GPT-6.3 Astra 같은 최상위 모델은 보통 사용량에서도 이미 월 약 $24.48입니다. 위의 가벼움·보통·헤비 버튼으로 내 습관의 손익분기점을 확인해 보세요.",
       "faq.k2.q": "$20 ChatGPT Plus 구독은 API로 치면 하루 몇 번인가요?",
-      "faq.k2.a": "보통 길이(약 1,200토큰) 기준으로 GPT-4o API는 하루 약 80회 대화에서 월 $20에 가까워집니다. GPT-4o mini나 Gemini 2.5 Flash 같은 가벼운 모델은 헤비 프리셋에서도 $20보다 훨씬 저렴합니다.",
+      "faq.k2.a": "보통 길이(약 1,200토큰) 기준으로 GPT-6.2 Sol API는 하루 약 82회 대화에서 월 $20에 가까워지고, Gemini Carbon은 약 41회, GPT-6.3 Astra는 약 21회입니다. GPT-6 Luna·Claude Haiku 5.5·Gemini 3.5 Flash-Lite 같은 가벼운 모델은 헤비 프리셋에서도 $20보다 훨씬 저렴합니다.",
       "faq.k3.q": "원화 환율은 얼마로 계산하나요?",
       "faq.k3.a": "편의상 $1 = 1,400원으로 환산합니다. ‘₩ KRW’ 버튼을 눌러 달러 원금액으로 바꿔 볼 수 있어요.",
       "faq.k4.q": "이 요금은 공식·최신 요금인가요?",
-      "faq.k4.a": "아니요. 페이지를 만들 당시 공개된 API 정가를 바탕으로 한 참고 추정치입니다. AI 업체는 가격과 모델 이름을 자주 바꾸므로, 결정 전에 OpenAI·Anthropic·Google 공식 요금 페이지에서 확인하세요.",
+      "faq.k4.a": "100만 토큰당 정가는 2026년 12월에 OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 확인했습니다(2026년 12월 기준 확인). OpenAI 표준 단축 컨텍스트(입력 272K 토큰 이하), Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준, Gemini 유료 등급 정가를 사용했습니다. 다만 월 예상액은 여전히 추정치이고 업체가 가격과 모델 이름을 자주 바꾸므로, 결정 전에 공식 페이지에서 확인하세요.",
       "faq.k5.q": "API 요금에는 구독 기능이 다 포함되나요?",
       "faq.k5.a": "아니요. 구독에는 보통 채팅 앱, 음성 모드, 이미지 생성, 더 높은 한도가 포함됩니다. 이 계산기는 텍스트 토큰 API 비용과 월 정액 요금만 비교합니다.",
       "kp.disclaimer.title": "꼭 확인하세요",
-      "kp.disclaimer.body": "이 페이지의 모든 숫자는 견적이 아닌 추정치입니다. 언어마다 토큰 수가 달라서 한국어는 같은 내용이라도 영어보다 토큰을 더 쓸 수 있고, 실제 청구액은 모델 선택·입력 캐시·출력 길이에 따라 달라집니다. 가격은 2026년 12월 기준으로 직접 입력해 둔 값입니다. 구독하거나 갈아타기 전에 항상 각 서비스 공식 요금표를 확인하세요."
+      "kp.disclaimer.body": "이 페이지의 모든 숫자는 견적이 아닌 추정치입니다. 언어마다 토큰 수가 달라서 한국어는 같은 내용이라도 영어보다 토큰을 더 쓸 수 있고, 실제 청구액은 모델 선택·입력 캐시·출력 길이에 따라 달라집니다. 가격은 2026년 12월에 OpenAI·Anthropic·Google 공식 요금 페이지를 기준으로 확인해 반영했습니다(2026년 12월 기준 확인). 구독하거나 갈아타기 전에 항상 각 서비스 공식 요금표를 확인하세요."
     }
   };
 
@@ -848,6 +864,8 @@
     }
     var copyBtn = $("btn-copy");
     if (copyBtn) copyBtn.disabled = !out.length;
+    var dlBtn = $("btn-download");
+    if (dlBtn) dlBtn.disabled = !out.length;
   }
 
   function selectOutput() {
@@ -900,6 +918,29 @@
       } catch (e) {}
     }
     legacyCopy(out, t);
+  }
+
+  function downloadCleanResult() {
+    var input = $("input-text");
+    if (!input) return;
+    var out = cleanTextWith(input.value, getCleanOptions());
+    if (!out) return;
+    var t = I18N[state.lang];
+    try {
+      var blob = new Blob([out], { type: "text/plain;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      var d = new Date();
+      var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      a.href = url;
+      a.download = "trimai-clean-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".txt";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      showToast(t["c.downloaded"]);
+    } catch (e) {}
   }
 
   function initCleaner() {
@@ -957,6 +998,8 @@
     }
     var copyBtn = $("btn-copy");
     if (copyBtn) copyBtn.addEventListener("click", copyCleanResult);
+    var dlBtn = $("btn-download");
+    if (dlBtn) dlBtn.addEventListener("click", downloadCleanResult);
 
     syncPresetChips();
   }
@@ -1008,7 +1051,7 @@
     var maxUsd = Math.max(rows[rows.length - 1].usd, 20);
     var flagship = null;
     for (var k = 0; k < rows.length; k++) {
-      if (rows[k].name === "GPT-4o") flagship = rows[k];
+      if (rows[k].name === "GPT-6.2 Sol") flagship = rows[k];
     }
 
     var heroTitle = $("hero-title");
