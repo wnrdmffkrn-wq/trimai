@@ -107,6 +107,9 @@
       "footer.privacy": "All processing happens on your device. No text is uploaded or stored.",
       "footer.estimate": "Costs are estimates — check official pricing pages before deciding.",
       "footer.rights": "© 2026 TrimAI",
+      "footer.feedback.title": "Found a bug or have a feature idea?",
+      "footer.feedback.email": "Send feedback (Email)",
+      "footer.feedback.github": "GitHub Issues",
 
       "hub.kicker": "TRIMAI · FREE · NO SIGN-UP",
       "hub.h1": "AI text cleaner & AI cost calculator",
@@ -282,6 +285,9 @@
       "footer.privacy": "모든 처리는 내 기기에서만 이뤄집니다. 붙여넣은 글은 어디에도 전송·저장되지 않습니다.",
       "footer.estimate": "비용은 추정치입니다 — 결정 전 각 서비스 공식 요금표를 확인하세요.",
       "footer.rights": "© 2026 TrimAI",
+      "footer.feedback.title": "오류 제보나 추가했으면 하는 기능이 있나요?",
+      "footer.feedback.email": "의견 보내기 (이메일)",
+      "footer.feedback.github": "GitHub 이슈 등록",
 
       "hub.kicker": "TRIMAI · 무료 · 가입 없음",
       "hub.h1": "AI 복붙 글 정리 & AI 비용 계산기",
