@@ -14,6 +14,8 @@ trimai-site/
 ├── index.html              # 메인 허브 (글 청소기 + 비용 계산기 탭 전환)
 ├── clean.html              # AI Text Cleaner 전용 SEO 랜딩 (도구 + 사용법 + FAQ)
 ├── cost.html               # AI Cost Calculator 전용 SEO 랜딩 (도구 + 요금표 + FAQ + 주의사항)
+├── clean/index.html        # 짧은 주소 .../trimai/clean → clean.html 자동 리다이렉트
+├── cost/index.html         # 짧은 주소 .../trimai/cost → cost.html 자동 리다이렉트
 ├── assets/
 │   ├── style.css           # 공용 스타일 (라이트/다크 자동, 인디고 포인트)
 │   └── app.js              # 공용 스크립트 (한/영 i18n, 청소기, 계산기, 클립보드)
@@ -32,6 +34,8 @@ trimai-site/
 | `index.html` | `/trimai/` | TrimAI, AI text cleaner, AI cost calculator | 두 도구를 첫 화면에서 탭으로 바로 사용, 전용 페이지 링크 카드 |
 | `clean.html` | `/trimai/clean.html` | AI text cleaner, remove markdown asterisks from ChatGPT, AI 복붙 글 정리 | 청소기 도구가 최상단, 사용법 3단계 · 제거 항목 6개 · FAQ 7개 |
 | `cost.html` | `/trimai/cost.html` | ChatGPT Plus vs API cost calculator, Claude Pro vs API calculator, AI 구독 비용 비교 | 계산기가 최상단(+가벼움/보통/헤비 원탭), 계산 방식 · 요금표 · 손익분기 설명 · FAQ 5개 · 추정치 주의사항 |
+
+짧은 주소 `https://wnrdmffkrn-wq.github.io/trimai/clean`, `.../trimai/cost`로 들어와도 각각 `clean.html`, `cost.html`로 자동 이동합니다(`clean/index.html`, `cost/index.html` 리다이렉트 스텁). 검색 색인은 canonical이 가리키는 `clean.html` / `cost.html`로 모입니다.
 
 ### 기능 메모
 
@@ -95,6 +99,7 @@ git add -A && git commit -m "Update TrimAI site" && git push origin main
 | `index.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD `WebSite`·`WebApplication`의 `url`/`@id`/`publisher.url` |
 | `clean.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
 | `cost.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
+| `clean/index.html`, `cost/index.html` | 리다이렉트 대상 절대 주소(리다이렉트 URL·canonical) |
 | `robots.txt` | `Sitemap:` 주소 |
 | `sitemap.xml` | `<loc>` 3개 |
 
