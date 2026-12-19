@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-page="hub">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TrimAI — Free AI Text Cleaner &amp; AI Cost Calculator</title>
+<meta name="description" content="Clean messy ChatGPT or Claude text in one click and compare ChatGPT Plus and Claude Pro with API costs. Free, instant, private — runs in your browser.">
+<link rel="canonical" href="https://wnrdmffkrn-wq.github.io/trimai/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TrimAI">
+<meta property="og:title" content="TrimAI — Free AI Text Cleaner &amp; AI Cost Calculator">
+<meta property="og:description" content="Clean messy ChatGPT or Claude text in one click and compare ChatGPT Plus and Claude Pro with API costs. Free, instant, private — runs in your browser.">
+<meta property="og:url" content="https://wnrdmffkrn-wq.github.io/trimai/">
+<meta property="og:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TrimAI — Free AI Text Cleaner &amp; AI Cost Calculator">
+<meta name="twitter:description" content="Clean messy ChatGPT or Claude text in one click and compare ChatGPT Plus and Claude Pro with API costs. Free, instant, private — runs in your browser.">
+<meta name="twitter:image" content="https://wnrdmffkrn-wq.github.io/trimai/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/#website",
+      "url": "https://wnrdmffkrn-wq.github.io/trimai/",
+      "name": "TrimAI",
+      "description": "Free AI text cleaner and AI cost calculator that run entirely in your browser.",
+      "inLanguage": ["en", "ko"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://wnrdmffkrn-wq.github.io/trimai/#app",
+      "name": "TrimAI",
+      "url": "https://wnrdmffkrn-wq.github.io/trimai/",
+      "description": "TrimAI is a free AI text cleaner that removes markdown asterisks, headings, and messy formatting from ChatGPT, Claude, and Gemini replies, plus an AI cost calculator comparing ChatGPT Plus and Claude Pro subscriptions with pay-as-you-go API pricing.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript. Works in any modern browser.",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "ko"],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "AI text cleaner that removes markdown asterisks, headings, and messy formatting from ChatGPT, Claude, and Gemini replies",
+        "AI cost calculator comparing ChatGPT Plus and Claude Pro subscriptions with pay-as-you-go API pricing"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "TrimAI",
+        "url": "https://wnrdmffkrn-wq.github.io/trimai/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="TrimAI home">
+      <img src="favicon.svg" alt="" width="30" height="30">
+      <span>TrimAI</span>
+    </a>
+    <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="Main navigation">
+      <a href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+      <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+      <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+    </nav>
+    <button type="button" class="lang-toggle" id="btn-lang" data-i18n="lang.btn" data-i18n-aria="lang.aria" aria-label="Switch language to Korean">한국어</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="hub-hero">
+    <span class="kicker" data-i18n="hub.kicker">TRIMAI · FREE · NO SIGN-UP</span>
+    <h1 class="page-title" data-i18n="hub.h1">AI text cleaner &amp; AI cost calculator</h1>
+    <p class="hero-sub" data-i18n="hub.sub">Paste any ChatGPT, Claude, or Gemini reply to strip messy formatting in one click — or compare ChatGPT Plus and Claude Pro with API pricing in seconds. Everything runs privately in your browser.</p>
+    <div class="badges">
+      <span class="badge" data-i18n="hub.badge1">100% in-browser</span>
+      <span class="badge" data-i18n="hub.badge2">No sign-up</span>
+      <span class="badge" data-i18n="hub.badge3">Free forever</span>
+    </div>
+  </section>
+
+  <nav class="seg hub-tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Choose a tool">
+    <button type="button" class="active" id="tab-cleaner" role="tab" aria-selected="true" aria-controls="panel-cleaner" data-i18n="tab.cleaner">AI Text Cleaner</button>
+    <button type="button" id="tab-cost" role="tab" aria-selected="false" aria-controls="panel-cost" data-i18n="tab.cost">AI Cost Calculator</button>
+  </nav>
+
+  <!-- PANEL 1: AI TEXT CLEANER -->
+  <section id="panel-cleaner" class="panel" role="tabpanel" aria-labelledby="tab-cleaner">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" data-i18n="c.inLabel">Original AI text</span>
+          <div class="card-actions">
+            <button type="button" class="btn-ghost" id="btn-sample" data-i18n="c.sample">Sample</button>
+            <button type="button" class="btn-ghost" id="btn-clear" data-i18n="c.clear">Clear</button>
+          </div>
+        </div>
+        <textarea id="input-text" data-i18n-aria="c.inputAria" aria-label="AI text to clean" spellcheck="false"></textarea>
+        <div class="preset-strip" id="preset-chips">
+          <button type="button" class="pill active" data-preset="email" aria-pressed="true" data-i18n="c.pEmail">Email · Docs</button>
+          <button type="button" class="pill" data-preset="chat" aria-pressed="false" data-i18n="c.pChat">Chat · Slack</button>
+          <button type="button" class="pill" data-preset="plain" aria-pressed="false" data-i18n="c.pPlain">Plain text</button>
+          <button type="button" class="pill" data-preset="md" aria-pressed="false" data-i18n="c.pMd">Markdown</button>
+        </div>
+        <button type="button" class="opt-toggle" id="btn-opt-toggle" aria-expanded="false" aria-controls="opt-panel">
+          <span id="t-opt-toggle">Options ▸</span>
+        </button>
+        <div class="opt-grid hidden" id="opt-panel">
+          <label class="opt-item"><input type="checkbox" id="opt-bold" checked><span data-i18n="c.optBold">Remove **bold** asterisks</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-dash" checked><span data-i18n="c.optDash">Em-dash (—) → -</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-quotes" checked><span data-i18n="c.optQuotes">Straighten curly quotes</span></label>
+          <label class="opt-item"><input type="checkbox" id="opt-lines" checked><span data-i18n="c.optLines">Trim extra blank lines</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-label" data-i18n="c.outLabel">Clean result</span>
+          <span class="stat-badge mono" id="diff-badge">0 chars</span>
+        </div>
+        <div class="output-box" id="output-text" data-i18n-aria="c.outputAria" aria-label="Cleaned text"></div>
+        <div class="actions">
+          <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
+        </div>
+      </div>
+    </div>
+    <p class="panel-footlink-wrap"><a class="panel-footlink" href="clean.html" data-i18n="panel.cleaner.link">Open the full AI Text Cleaner page →</a></p>
+  </section>
+
+  <!-- PANEL 2: AI COST CALCULATOR -->
+  <section id="panel-cost" class="panel hidden" role="tabpanel" aria-labelledby="tab-cost">
+    <div class="stack">
+      <div class="hero">
+        <div class="card-head">
+          <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
+          <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
+        </div>
+        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.3</div>
+        <div class="hero-caption" id="hero-sub">Save about $13.7/mo vs a flat $20 plan.</div>
+      </div>
+
+      <div class="card">
+        <div class="quick-grid" id="quick-presets" role="group" data-i18n-aria="k.tabsAria" aria-label="Usage presets">
+          <button type="button" class="quick-btn" data-msgs="6" data-len="1" aria-pressed="false"><strong data-i18n="k.qLight">Light</strong><span data-i18n="k.qLightSub">6 msgs/day</span></button>
+          <button type="button" class="quick-btn active" data-msgs="25" data-len="2" aria-pressed="true"><strong data-i18n="k.qMid">Regular</strong><span data-i18n="k.qMidSub">25 msgs/day</span></button>
+          <button type="button" class="quick-btn" data-msgs="100" data-len="3" aria-pressed="false"><strong data-i18n="k.qHeavy">Heavy</strong><span data-i18n="k.qHeavySub">100 msgs/day</span></button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="r-msgs" data-i18n="k.sMsgs">Messages per day</label>
+            <strong class="mono" id="v-msgs">25/day</strong>
+          </div>
+          <input type="range" id="r-msgs" min="2" max="200" step="1" value="25">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="r-len" data-i18n="k.sLen">Average message length</label>
+            <strong id="v-len">Medium (1,200 tokens)</strong>
+          </div>
+          <input type="range" id="r-len" min="1" max="3" step="1" value="2">
+        </div>
+
+        <div class="card-head">
+          <span class="stat-badge mono" id="t-monthly-tokens">Est. monthly: ~0.90M tokens</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cost-list" id="cost-list"></div>
+        <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW. Check each provider's official pricing page for current rates.</p>
+      </div>
+    </div>
+    <p class="panel-footlink-wrap"><a class="panel-footlink" href="cost.html" data-i18n="panel.cost.link">Open the full AI Cost Calculator page →</a></p>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="landing" aria-labelledby="explore-title">
+    <div class="section-block">
+      <h2 id="explore-title" data-i18n="hub.explore.title">Two focused tools, one clean workspace</h2>
+      <p class="section-lead" data-i18n="hub.explore.lead">Bookmark whichever page you use most — each tool has its own quick guide and FAQ.</p>
+      <div class="link-cards">
+        <a class="link-card" href="clean.html">
+          <span class="lc-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h11"/><path d="M4 18h7"/><path d="M19 10l4 10"/></svg>
+          </span>
+          <h3 data-i18n="hub.card.clean.title">AI Text Cleaner</h3>
+          <p data-i18n="hub.card.clean.desc">Remove asterisks, # headings, links, and stray blank lines from ChatGPT, Claude, Gemini, or Notion text. Paste, clean, copy — done.</p>
+          <span class="lc-go" data-i18n="hub.card.clean.go">Open the text cleaner →</span>
+        </a>
+        <a class="link-card" href="cost.html">
+          <span class="lc-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+          </span>
+          <h3 data-i18n="hub.card.cost.title">AI Cost Calculator</h3>
+          <p data-i18n="hub.card.cost.desc">ChatGPT Plus vs API, Claude Pro vs API: see your estimated monthly bill for Light, Regular, and Heavy usage and find the cheapest route.</p>
+          <span class="lc-go" data-i18n="hub.card.cost.go">Open the cost calculator →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
+      <nav class="footer-links" data-i18n-aria="footer.aria" aria-label="Footer">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
+        <a href="cost.html" data-i18n="nav.cost">Cost Calculator</a>
+      </nav>
+    </div>
+    <p data-i18n="footer.tagline">Free AI text cleaner &amp; AI cost calculator. Everything runs in your browser.</p>
+    <p data-i18n="footer.privacy">All processing happens on your device. No text is uploaded or stored.</p>
+    <p data-i18n="footer.estimate">Costs are estimates — check official pricing pages before deciding.</p>
+    <p data-i18n="footer.rights">© 2026 TrimAI</p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

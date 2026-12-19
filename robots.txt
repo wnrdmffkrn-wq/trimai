@@ -1,0 +1,7 @@
+# TrimAI — robots.txt
+# If you publish under a different GitHub username or repository name,
+# update the Sitemap URL below to match the new address.
+User-agent: *
+Allow: /
+
+Sitemap: https://wnrdmffkrn-wq.github.io/trimai/sitemap.xml

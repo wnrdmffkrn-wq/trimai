@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TrimAI">
+  <defs>
+    <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#312E81"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#tg)"/>
+  <rect x="16" y="19" width="26" height="7" rx="3.5" fill="#FFFFFF"/>
+  <rect x="16" y="30" width="19" height="7" rx="3.5" fill="#FFFFFF" opacity="0.92"/>
+  <rect x="16" y="41" width="12" height="7" rx="3.5" fill="#FFFFFF" opacity="0.84"/>
+  <path d="M50 11L38 55" stroke="#A5B4FC" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

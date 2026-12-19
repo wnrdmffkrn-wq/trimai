@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TrimAI sitemap
+  All URLs use the GitHub Pages project address: https://wnrdmffkrn-wq.github.io/trimai/
+  If the username, repo name, or custom domain changes, replace the base URL in all three <loc> values.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://wnrdmffkrn-wq.github.io/trimai/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://wnrdmffkrn-wq.github.io/trimai/clean.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://wnrdmffkrn-wq.github.io/trimai/cost.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
