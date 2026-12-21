@@ -143,6 +143,7 @@
           <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
           <button type="button" class="btn-sub" id="btn-download" data-i18n="c.download">Download .txt</button>
         </div>
+        <p class="clean-note hidden" id="clean-note" aria-live="polite"></p>
       </div>
     </div>
     <p class="panel-footlink-wrap"><a class="panel-footlink" href="clean.html" data-i18n="panel.cleaner.link">Open the full AI Text Cleaner page →</a></p>
@@ -153,11 +154,12 @@
     <div class="stack">
       <div class="hero">
         <div class="card-head">
-          <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
+          <span class="hero-kicker" data-i18n="k.heroKicker">API vs flat $20 plan for this usage</span>
           <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
         </div>
-        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.12</div>
-        <div class="hero-caption" id="hero-sub">Save about $13.88/mo vs a flat $20 plan.</div>
+        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins vs GPT-6.2 Sol · $6.12</div>
+        <div class="hero-caption" id="hero-sub">GPT-6.2 Sol API: about $6.12/mo — save about $13.88/mo vs a flat $20 plan.</div>
+        <div class="hero-cheapest" id="hero-cheapest">Cheapest API overall: GPT-6 Luna &amp; Claude Haiku 5.5 · $0.31/mo — still below the $20 flat plan.</div>
       </div>
 
       <div class="card">
@@ -183,6 +185,15 @@
           <input type="range" id="r-len" min="1" max="3" step="1" value="2">
         </div>
 
+        <div class="slider-row">
+          <div class="slider-top">
+            <label for="r-turns" data-i18n="k.sTurns">Turns per conversation</label>
+            <strong class="mono" id="v-turns">1 turn (new chat each message)</strong>
+          </div>
+          <input type="range" id="r-turns" min="1" max="20" step="1" value="1">
+          <p class="slider-hint" data-i18n="k.turnsHint">In a multi-turn chat, every new message re-sends the earlier turns as input tokens. 1 = no history (each message starts a new chat); 4–6 is typical for a real conversation.</p>
+        </div>
+
         <div class="card-head">
           <span class="stat-badge mono" id="t-monthly-tokens">Est. monthly: ~0.90M tokens</span>
         </div>
@@ -194,7 +205,7 @@
           <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
         </div>
         <div class="cost-list" id="cost-list"></div>
-        <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
+        <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Input tokens include earlier turns re-sent when Turns per conversation is above 1. Prompt-caching discounts (cached input pricing) and reasoning tokens are not modeled. Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
       </div>
     </div>
     <p class="panel-footlink-wrap"><a class="panel-footlink" href="cost.html" data-i18n="panel.cost.link">Open the full AI Cost Calculator page →</a></p>

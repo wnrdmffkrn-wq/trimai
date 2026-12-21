@@ -48,9 +48,10 @@
       "inLanguage": ["en", "ko"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "featureList": [
-        "Remove **bold** and *italic* asterisks",
+        "Remove **bold** and *italic* asterisks without touching numbers like 2*3*4",
         "Strip # markdown headings and --- horizontal rules",
         "Flatten [label](url) links and remove inline-code backticks",
+        "Protect code spans, fenced code blocks, and identifiers like __init__ or *.py",
         "Straighten curly quotes and replace em-dashes",
         "Trim extra blank lines and trailing spaces"
       ],
@@ -71,7 +72,7 @@
         {
           "@type": "Question",
           "name": "How do I remove asterisks from ChatGPT text?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file." }
         },
         {
           "@type": "Question",
@@ -178,6 +179,7 @@
           <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
           <button type="button" class="btn-sub" id="btn-download" data-i18n="c.download">Download .txt</button>
         </div>
+        <p class="clean-note hidden" id="clean-note" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -209,10 +211,10 @@
       <h2 id="clean-title" data-i18n="cp.clean.title">What the cleaner removes</h2>
       <p class="section-lead" data-i18n="cp.clean.lead">Every option runs locally in JavaScript. Turn any rule off under Options.</p>
       <div class="feature-grid">
-        <div class="feature"><strong data-i18n="cp.f1.t">Bold and italic asterisks</strong><span data-i18n="cp.f1.d">Strips **, __, and * wrappers around bold and italic words while keeping the words themselves.</span></div>
+        <div class="feature"><strong data-i18n="cp.f1.t">Bold and italic asterisks</strong><span data-i18n="cp.f1.d">Strips **bold** and *italic* wrappers — and multi-word __…__ emphasis — while keeping the words. Code spans, fenced code blocks, and identifiers like __init__ or *.py are left untouched.</span></div>
         <div class="feature"><strong data-i18n="cp.f2.t">Markdown headings</strong><span data-i18n="cp.f2.d">Removes #, ##, and ### prefixes at the start of lines so headings read like plain sentences.</span></div>
         <div class="feature"><strong data-i18n="cp.f3.t">Horizontal rules</strong><span data-i18n="cp.f3.d">Deletes --- and *** divider lines that clutter pasted AI answers.</span></div>
-        <div class="feature"><strong data-i18n="cp.f4.t">Links and inline code</strong><span data-i18n="cp.f4.d">Turns [label](url) into label (url) and removes backticks from `code`.</span></div>
+        <div class="feature"><strong data-i18n="cp.f4.t">Links and inline code</strong><span data-i18n="cp.f4.d">Turns [label](url) into label (url) and removes the backticks around `inline code`; the code itself, and anything inside a fenced code block, is kept exactly as written.</span></div>
         <div class="feature"><strong data-i18n="cp.f5.t">Smart quotes and em-dashes</strong><span data-i18n="cp.f5.d">Curly quotes become straight quotes and long dashes (—) become simple hyphens (-).</span></div>
         <div class="feature"><strong data-i18n="cp.f6.t">Extra blank lines</strong><span data-i18n="cp.f6.d">Trims trailing spaces and collapses runs of empty lines into clean paragraph breaks.</span></div>
       </div>
@@ -223,7 +225,7 @@
       <div class="faq">
         <details open>
           <summary data-i18n="faq.c1.q">How do I remove asterisks from ChatGPT text?</summary>
-          <div class="faq-a"><p data-i18n="faq.c1.a">Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.</p></div>
+          <div class="faq-a"><p data-i18n="faq.c1.a">Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.c2.q">Is this AI text cleaner free?</summary>

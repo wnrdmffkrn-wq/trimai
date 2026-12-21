@@ -30,8 +30,165 @@
   /* ------------------------------------------------------------------------
      Pure helpers (no DOM) — also exposed for tests via window.TrimAI
      ------------------------------------------------------------------------ */
-  function cleanTextWith(raw, opts) {
+  var CODE_TOKEN_RE = /\uE000(\d+)\uE001/g;
+
+  function isAsciiAlnum(ch) {
+    return !!ch && /[A-Za-z0-9]/.test(ch);
+  }
+  function isSpaceChar(ch) {
+    return !ch || /\s/.test(ch);
+  }
+  function repeatChar(ch, n) {
+    var out = "";
+    for (var i = 0; i < n; i++) out += ch;
+    return out;
+  }
+
+  /* Swap fenced code blocks (``` / ~~~) and inline code spans (`...`) for private-use
+     placeholder tokens so the cleaning rules never rewrite code. Spans keep their inner
+     text (backticks are dropped later only when the preset removes them), blocks are
+     stored verbatim including their fence lines. */
+  function protectCode(s) {
+    var store = [];
+    var lines = s.split("\n");
+    var out = [];
+    var fence = null;
+    var buf = [];
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!fence) {
+        var m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+        if (m && !(m[1].charAt(0) === "`" && m[2].indexOf("`") !== -1)) {
+          fence = { ch: m[1].charAt(0), len: m[1].length };
+          buf = [line];
+          continue;
+        }
+        out.push(line);
+      } else {
+        buf.push(line);
+        var closeRe = new RegExp("^ {0,3}" + fence.ch + "{" + fence.len + ",}[ \\t]*$");
+        if (closeRe.test(line)) {
+          store.push({ type: "block", text: buf.join("\n") });
+          out.push("\uE000" + (store.length - 1) + "\uE001");
+          fence = null;
+          buf = [];
+        }
+      }
+    }
+    if (fence) {
+      store.push({ type: "block", text: buf.join("\n") });
+      out.push("\uE000" + (store.length - 1) + "\uE001");
+    }
+
+    var joined = out.join("\n");
+    var res = "";
+    var p = 0;
+    while (p < joined.length) {
+      if (joined.charAt(p) !== "`") {
+        res += joined.charAt(p);
+        p++;
+        continue;
+      }
+      var run = 0;
+      while (joined.charAt(p + run) === "`") run++;
+      var q = p + run;
+      var closeAt = -1;
+      while (q < joined.length) {
+        if (joined.charAt(q) === "`") {
+          var r = 0;
+          while (joined.charAt(q + r) === "`") r++;
+          if (r === run) { closeAt = q; break; }
+          q += r;
+        } else {
+          q++;
+        }
+      }
+      if (closeAt === -1) {
+        res += joined.slice(p, p + run);
+        p += run;
+        continue;
+      }
+      var content = joined.slice(p + run, closeAt);
+      if (content.length >= 2 && content.charAt(0) === " " && content.charAt(content.length - 1) === " " && /[^ ]/.test(content)) {
+        content = content.slice(1, -1);
+      }
+      store.push({ type: "span", text: content, ticks: run, raw: joined.slice(p, closeAt + run) });
+      res += "\uE000" + (store.length - 1) + "\uE001";
+      p = closeAt + run;
+    }
+    return { text: res, store: store };
+  }
+
+  function restoreCode(s, store, keepTicks) {
+    return s.replace(CODE_TOKEN_RE, function (m, idx) {
+      var seg = store[Number(idx)];
+      if (!seg) return m;
+      if (seg.type === "span" && keepTicks) return seg.raw;
+      return seg.text;
+    });
+  }
+
+  /* Find the closing run of exactly `len` marker characters starting at `start`. */
+  function findEmphasisClose(s, start, ch, len) {
+    var j = start;
+    while (j < s.length) {
+      if (s.charAt(j) !== ch) { j++; continue; }
+      var run = 0;
+      while (s.charAt(j + run) === ch) run++;
+      if (run === len) return j;
+      j += run;
+    }
+    return -1;
+  }
+
+  /* Strip **bold**, *italic* and multi-word __bold__ emphasis. An opener is only
+     accepted when nothing alphanumeric (ASCII letter/digit) sits right before it —
+     so 2*3*4, 12*34*56 and 2**3**4 stay intact — and underscores are skipped when
+     the wrapped word is an identifier-like token (__init__, __name__, ...). */
+  function stripEmphasis(s, stats) {
+    var out = "";
+    var i = 0;
+    var n = s.length;
+    while (i < n) {
+      var ch = s.charAt(i);
+      if (ch !== "*" && ch !== "_") { out += ch; i++; continue; }
+      var run = 0;
+      while (i + run < n && s.charAt(i + run) === ch) run++;
+      var L = -1;
+      if (ch === "*" && run <= 3) L = run;
+      else if (ch === "_" && run === 2) L = 2;
+      var prev = i > 0 ? s.charAt(i - 1) : "";
+      var replaced = false;
+      if (L !== -1 && !isAsciiAlnum(prev) && prev !== "\\" && prev !== ch) {
+        var innerStart = i + L;
+        var next = s.charAt(innerStart);
+        if (next && !isSpaceChar(next)) {
+          var j = findEmphasisClose(s, innerStart, ch, L);
+          if (j !== -1) {
+            var after = s.charAt(j + L);
+            var inner = s.slice(innerStart, j);
+            if (!isAsciiAlnum(after) && after !== ch && inner.length &&
+                !isSpaceChar(inner.charAt(0)) && !isSpaceChar(inner.charAt(inner.length - 1)) &&
+                !/\n\s*\n/.test(inner) &&
+                !(ch === "*" && L === 1 && inner.indexOf("\n") !== -1) &&
+                !(ch === "_" && /^[A-Za-z_][A-Za-z0-9_]*$/.test(inner))) {
+              out += stripEmphasis(inner, stats);
+              if (stats) stats.emphasis = (stats.emphasis || 0) + 1;
+              i = j + L;
+              replaced = true;
+            }
+          }
+        }
+      }
+      if (!replaced) { out += s.slice(i, i + run); i += run; }
+    }
+    return out;
+  }
+
+  function runClean(raw, opts) {
     opts = opts || {};
+    var stats = { emphasis: 0, heading: 0, rule: 0, link: 0, bullet: 0, codeSpans: 0, codeBlocks: 0 };
     var s = String(raw == null ? "" : raw).replace(/\r\n?/g, "\n");
     var preset = opts.preset || "email";
     var removeBold = opts.bold !== false;
@@ -39,42 +196,63 @@
     var fixQuotes = opts.quotes !== false;
     var fixLines = opts.lines !== false;
 
+    var prot = protectCode(s);
+    s = prot.text;
+    var si;
+    for (si = 0; si < prot.store.length; si++) {
+      if (prot.store[si].type === "span") stats.codeSpans++;
+      else stats.codeBlocks++;
+    }
+
     if (fixQuotes) s = s.replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
     if (fixDash) s = s.replace(/\s*[\u2014\u2013]\s*/g, " - ");
 
     if (preset !== "md") {
-      s = s.replace(/^#{1,6}\s*/gm, "");
-      s = s.replace(/^\s*([-*_]){3,}\s*$/gm, "");
-      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, "$1 ($2)");
-      s = s.replace(/`([^`]+)`/g, "$1");
-      if (removeBold) {
-        s = s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/__([^_]+)__/g, "$1").replace(/\*([^*\n]+)\*/g, "$1");
-      }
+      s = s.replace(/^#{1,6}\s*/gm, function () { stats.heading++; return ""; });
+      s = s.replace(/^\s*([-*_]){3,}\s*$/gm, function () { stats.rule++; return ""; });
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, url) { stats.link++; return label + " (" + url + ")"; });
+      if (removeBold) s = stripEmphasis(s, stats);
       if (preset === "email") {
-        s = s.replace(/^\s*[*+-]\s+/gm, "\u2022 ");
+        s = s.replace(/^\s*[*+-]\s+/gm, function () { stats.bullet++; return "\u2022 "; });
       } else if (preset === "chat") {
-        s = s.replace(/^\s*[*+-]\s+/gm, "- ");
+        s = s.replace(/^\s*[*+-]\s+/gm, function () { stats.bullet++; return "- "; });
         s = s.replace(/\n{2,}/g, "\n");
       } else if (preset === "plain") {
-        s = s.replace(/^\s*[*+-]\s+/gm, "");
+        s = s.replace(/^\s*[*+-]\s+/gm, function () { stats.bullet++; return ""; });
         s = s.replace(/\s*\((https?:\/\/[^\s)]+)\)/g, " $1");
       }
     } else {
-      s = s.replace(/^\s*\*\s+/gm, "- ");
+      s = s.replace(/^\s*\*\s+/gm, function () { stats.bullet++; return "- "; });
     }
 
     if (fixLines) {
       s = s.replace(/[ \t]+$/gm, "");
       s = s.replace(/\n{3,}/g, "\n\n");
     }
-    return s.replace(/^\s+|\s+$/g, "");
+    s = s.replace(/^\s+|\s+$/g, "");
+    return { text: restoreCode(s, prot.store, preset === "md"), stats: stats };
   }
 
-  function computeRows(msgs, lenIdx) {
+  function cleanTextWith(raw, opts) {
+    return runClean(raw, opts).text;
+  }
+
+  /* turns = average turns per conversation. Earlier turns are re-sent as input
+     tokens on every later turn, so with T turns the average message carries
+     tok * (T - 1) / 2 extra input tokens of history. T = 1 matches the
+     single-turn model (no re-sent history). */
+  function computeRows(msgs, lenIdx, turns) {
     var tok = TOKENS_MAP[lenIdx] || 1200;
-    var monthlyTokens = msgs * 30 * tok;
-    var inM = (monthlyTokens * 0.4) / 1000000;
-    var outM = (monthlyTokens * 0.6) / 1000000;
+    var T = Math.max(1, Math.round(Number(turns) || 1));
+    var month = msgs * 30;
+    var perMsgIn = 0.4 * tok + (tok * (T - 1)) / 2;
+    var perMsgOut = 0.6 * tok;
+    var inputTokens = month * perMsgIn;
+    var outputTokens = month * perMsgOut;
+    var historyTokens = month * ((tok * (T - 1)) / 2);
+    var monthlyTokens = inputTokens + outputTokens;
+    var inM = inputTokens / 1000000;
+    var outM = outputTokens / 1000000;
     var rows = MODELS.map(function (m) {
       return {
         name: m.name,
@@ -83,7 +261,14 @@
       };
     });
     rows.sort(function (a, b) { return a.usd - b.usd; });
-    return { monthlyTokens: monthlyTokens, rows: rows };
+    return {
+      monthlyTokens: monthlyTokens,
+      inputTokens: inputTokens,
+      outputTokens: outputTokens,
+      historyTokens: historyTokens,
+      turns: T,
+      rows: rows
+    };
   }
 
   /* ------------------------------------------------------------------------
@@ -173,8 +358,23 @@
       "c.selectedHint": "Selected — press Ctrl/⌘+C to copy",
       "c.emptyHint": "Paste an AI reply on the left and it will be cleaned instantly.",
       "c.chars": " chars",
+      "c.statsLine": function (st) {
+        var changed = [];
+        if (st.emphasis) changed.push(st.emphasis + (st.emphasis === 1 ? " emphasis mark" : " emphasis marks"));
+        if (st.heading) changed.push(st.heading + (st.heading === 1 ? " heading" : " headings"));
+        if (st.rule) changed.push(st.rule + (st.rule === 1 ? " divider line" : " divider lines"));
+        if (st.link) changed.push(st.link + (st.link === 1 ? " link" : " links"));
+        if (st.bullet) changed.push(st.bullet + (st.bullet === 1 ? " bullet" : " bullets"));
+        var kept = [];
+        if (st.codeSpans) kept.push(st.codeSpans + (st.codeSpans === 1 ? " code span" : " code spans"));
+        if (st.codeBlocks) kept.push(st.codeBlocks + (st.codeBlocks === 1 ? " code block" : " code blocks"));
+        var parts = [];
+        if (changed.length) parts.push("Cleaned: " + changed.join(", ") + ".");
+        if (kept.length) parts.push("Left as-is: " + kept.join(", ") + ".");
+        return parts.join(" ");
+      },
 
-      "k.heroKicker": "Best option for this usage",
+      "k.heroKicker": "API vs flat $20 plan for this usage",
       "k.currencyAria": "Switch currency between KRW and USD",
       "k.curKrw": "₩ KRW",
       "k.curUsd": "$ USD",
@@ -186,20 +386,28 @@
       "k.qHeavySub": "100 msgs/day",
       "k.sMsgs": "Messages per day",
       "k.sLen": "Average message length",
+      "k.sTurns": "Turns per conversation",
+      "k.turnsFmt": function (n) { return n === 1 ? "1 turn (new chat each message)" : n + " turns (history re-sent)"; },
+      "k.turnsHint": "In a multi-turn chat, every new message re-sends the earlier turns as input tokens. 1 = no history (each message starts a new chat); 4–6 is typical for a real conversation.",
       "k.len1": "Short (500 tokens)",
       "k.len2": "Medium (1,200 tokens)",
       "k.len3": "Long (3,000 tokens)",
       "k.msgUnit": "/day",
       "k.monthlyPrefix": "Est. monthly: ~",
       "k.monthlySuffix": "M tokens",
+      "k.historyNoteFmt": function (m) { return " (incl. " + m + "M re-sent history)"; },
       "k.bestTag": "Lowest",
       "k.subTag": "Flat",
       "k.apiTag": "API",
-      "k.verdictApi": "Pay-as-you-go wins",
-      "k.verdictSub": "Flat subscription wins",
-      "k.saveFmt": function (m) { return "Save about " + m + "/mo vs a flat $20 plan."; },
-      "k.subDesc": "At this volume, a flat monthly plan is the safer pick.",
-      "k.note": "* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.",
+      "k.refTag": "Verdict compares",
+      "k.verdictApiFmt": function (model) { return "Pay-as-you-go wins vs " + model; },
+      "k.verdictSubFmt": function (model) { return "Flat $20 plan wins vs " + model; },
+      "k.saveFmt": function (model, price, save) { return model + " API: about " + price + "/mo — save about " + save + "/mo vs a flat $20 plan."; },
+      "k.subDescFmt": function (model, price, extra) { return model + " API at this usage costs about " + price + "/mo — about " + extra + " more than a flat $20 plan."; },
+      "k.cheapestFmt": function (model, price) { return "Cheapest API overall: " + model + " · " + price + "/mo"; },
+      "k.cheapestBelow": " — still below the $20 flat plan.",
+      "k.cheapestAbove": " — the $20 flat plan is cheaper than every API model.",
+      "k.note": "* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Input tokens include earlier turns re-sent when Turns per conversation is above 1. Prompt-caching discounts (cached input pricing) and reasoning tokens are not modeled. Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.",
       "k.updated": "Updated Dec 2026",
       "k.listTitle": "Estimated monthly cost",
       "k.tabsAria": "Usage presets",
@@ -217,20 +425,20 @@
       "cp.clean.title": "What the cleaner removes",
       "cp.clean.lead": "Every option runs locally in JavaScript. Turn any rule off under Options.",
       "cp.f1.t": "Bold and italic asterisks",
-      "cp.f1.d": "Strips **, __, and * wrappers around bold and italic words while keeping the words themselves.",
+      "cp.f1.d": "Strips **bold** and *italic* wrappers — and multi-word __…__ emphasis — while keeping the words. Code spans, fenced code blocks, and identifiers like __init__ or *.py are left untouched.",
       "cp.f2.t": "Markdown headings",
       "cp.f2.d": "Removes #, ##, and ### prefixes at the start of lines so headings read like plain sentences.",
       "cp.f3.t": "Horizontal rules",
       "cp.f3.d": "Deletes --- and *** divider lines that clutter pasted AI answers.",
       "cp.f4.t": "Links and inline code",
-      "cp.f4.d": "Turns [label](url) into label (url) and removes backticks from `code`.",
+      "cp.f4.d": "Turns [label](url) into label (url) and removes the backticks around `inline code`; the code itself, and anything inside a fenced code block, is kept exactly as written.",
       "cp.f5.t": "Smart quotes and em-dashes",
       "cp.f5.d": "Curly quotes become straight quotes and long dashes (—) become simple hyphens (-).",
       "cp.f6.t": "Extra blank lines",
       "cp.f6.d": "Trims trailing spaces and collapses runs of empty lines into clean paragraph breaks.",
       "cp.faq.title": "AI text cleaner FAQ",
       "faq.c1.q": "How do I remove asterisks from ChatGPT text?",
-      "faq.c1.a": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
+      "faq.c1.a": "Paste the ChatGPT reply into the cleaner above. The “Remove **bold** asterisks” option is on by default, so double and single asterisks around bold and italic words disappear as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Then press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
       "faq.c2.q": "Is this AI text cleaner free?",
       "faq.c2.a": "Yes. TrimAI is free to use, with no sign-up, no login, and no limit on how many times you clean text.",
       "faq.c3.q": "Is my text uploaded or stored anywhere?",
@@ -274,11 +482,11 @@
       "pp.clean.title": "What this paste cleaner removes",
       "pp.clean.lead": "Every rule runs locally in JavaScript on this page. Turn any of them off under Options.",
       "pp.f1.t": "Bold and italic asterisks",
-      "pp.f1.d": "Strips **, __, and * wrappers around bold and italic words while keeping the words themselves.",
+      "pp.f1.d": "Strips **bold** and *italic* wrappers — and multi-word __…__ emphasis — while keeping the words. Code spans, fenced code blocks, and identifiers like __init__ or *.py are left untouched.",
       "pp.f2.t": "Headings and divider lines",
       "pp.f2.d": "Removes #, ##, and ### prefixes at the start of lines and deletes --- and *** divider lines.",
       "pp.f3.t": "Links and inline code",
-      "pp.f3.d": "Turns [label](url) into label (url) and removes backticks from `code`.",
+      "pp.f3.d": "Turns [label](url) into label (url) and removes the backticks around `inline code`; the code itself, and anything inside a fenced code block, is kept exactly as written.",
       "pp.f4.t": "Bullets matched to your preset",
       "pp.f4.d": "Email · Docs turns * and - bullets into •, Chat · Slack uses -, and Plain text drops the bullet symbols entirely.",
       "pp.f5.t": "Blank lines and trailing spaces",
@@ -297,7 +505,7 @@
       "pp.preset.md.d": "Keeps #, **, and links intact and only tidies bullet symbols and extra blank lines, for Notion, Obsidian, or GitHub.",
       "pp.faq.title": "ChatGPT paste cleaner FAQ",
       "faq.p1.q": "How do I remove markdown from a ChatGPT paste?",
-      "faq.p1.a": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
+      "faq.p1.a": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.",
       "faq.p2.q": "Why does my ChatGPT text paste with asterisks and # symbols?",
       "faq.p2.a": "ChatGPT and Claude format answers in Markdown. When you copy a reply, the **, #, -, and --- markers can be copied along with the words, and email editors, documents, and chat apps show them as raw characters. TrimAI removes those markers without changing your text.",
       "faq.p3.q": "How do I fix broken line breaks when pasting ChatGPT text?",
@@ -333,7 +541,7 @@
       "vp.compare.col3": "Input / 1M tokens",
       "vp.compare.col4": "Output / 1M tokens",
       "vp.compare.col5": "Est. monthly at Regular*",
-      "vp.compare.note": "* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, and a 30-day month. KRW uses a fixed $1 = 1,400 KRW estimate. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate.",
+      "vp.compare.note": "* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, a 30-day month, and single-turn chats (Turns per conversation = 1, no re-sent history). KRW uses a fixed $1 = 1,400 KRW estimate. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate.",
       "vp.break.title": "Where does the $20/month plan break even?",
       "vp.break.lead": "Pay-as-you-go API is usually cheaper until your monthly API bill would pass $20. The table shows how many messages a day it takes for each API model to reach $20, depending on message length.",
       "vp.break.col1": "Model",
@@ -342,7 +550,7 @@
       "vp.break.col4": "Long (3,000 tokens) · msgs/day",
       "vp.break.p1": "At this calculator's 40% input / 60% output mix, GPT-6.2 Sol reaches $20 a month at about 197 messages a day when messages are Short (500 tokens), about 82 at Medium length (1,200 tokens), and only about 33 at Long length (3,000 tokens). Gemini Carbon gets there at about 99, 41, and 17 messages a day, Gemini Neon at about 131, 55, and 22, and the top tier — GPT-6.3 Astra and Claude Fable 5.2 — at about 50, 21, and 9.",
       "vp.break.p2": "The budget tier is hard to beat: GPT-6 Luna and Claude Haiku 5.5 need about 1,634 messages a day at Medium length to reach $20, and Gemini 3.5 Flash-Lite about 343. Even at the slider's 200-message maximum with Medium messages, Luna and Haiku 5.5 cost only about $2.45 a month, and Flash-Lite about $11.66. In short, light and regular users almost always pay less with the API; the flat plan pulls ahead for heavy daily use — and top-tier models already pass $20 at Regular usage (GPT-6.3 Astra and Claude Fable 5.2: about $24.48 a month).",
-      "vp.break.note": "Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month). Below the number, the API is cheaper; above it, the $20 flat plan wins.",
+      "vp.break.note": "Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month, single-turn chats with no re-sent history). Below the number, the API is cheaper; above it, the $20 flat plan wins.",
       "vp.point.title": "What decides the winner between Claude, ChatGPT, and Gemini",
       "vp.point.lead": "Six price facts from this calculator that explain most of the difference.",
       "vp.point.1.t": "Luna and Haiku 5.5 lead on price",
@@ -385,7 +593,7 @@
       "kp.sub": "Choose how much you chat — or drag the sliders — to estimate your monthly bill on pay-as-you-go API pricing versus a flat $20/month subscription like ChatGPT Plus or Claude Pro.",
       "kp.how.title": "How the estimate works",
       "kp.how.1.t": "Count your messages",
-      "kp.how.1.d": "Daily messages × 30 days × average tokens per message gives your estimated monthly token volume.",
+      "kp.how.1.d": "Daily messages × 30 days × average tokens per message gives your estimated monthly token volume. When Turns per conversation is above 1, the earlier turns re-sent as input on every later turn are added too.",
       "kp.how.2.t": "Split input and output",
       "kp.how.2.d": "A typical chat is about 40% input tokens and 60% output tokens, which is the ratio used here.",
       "kp.how.3.t": "Compare API vs subscription",
@@ -411,8 +619,10 @@
       "faq.k4.a": "The per-token list prices were checked against the official OpenAI, Anthropic, and Google Gemini pricing pages in December 2026 (Updated Dec 2026), using standard pay-as-you-go rates: OpenAI Standard short-context prices (up to 272K input tokens), Claude Haiku 5.5 at its ≤100K-token prompt rate, and Gemini paid-tier list prices. Monthly totals are still estimates, and providers change prices and model names often, so confirm on the official pages before deciding.",
       "faq.k5.q": "Does API pricing include everything a subscription does?",
       "faq.k5.a": "No. Subscriptions usually bundle chat apps, voice mode, image generation, and higher limits. This calculator compares only text-token API cost with the flat monthly fee.",
+      "faq.k6.q": "Does the estimate include earlier messages that get re-sent on every API call?",
+      "faq.k6.a": "Yes, when Turns per conversation is above 1: each turn re-sends the earlier turns of that chat as input tokens, and the calculator adds that history to the input side. The default is 1 turn (each message starts a new chat), so the numbers in this FAQ assume no re-sent history. Prompt-caching discounts (for example cached-input pricing) and reasoning tokens are not modeled, so a real bill can differ in either direction.",
       "kp.disclaimer.title": "Please note",
-      "kp.disclaimer.body": "Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching."
+      "kp.disclaimer.body": "Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, prompt-caching discounts (not modeled), turns per chat (earlier turns are re-sent as input), and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching."
     },
 
     ko: {
@@ -498,8 +708,23 @@
       "c.selectedHint": "선택됐어요 — 길게 누르거나 Ctrl/⌘+C로 복사하세요",
       "c.emptyHint": "왼쪽에 AI 답변을 붙여넣으면 바로 정리돼요.",
       "c.chars": "자",
+      "c.statsLine": function (st) {
+        var changed = [];
+        if (st.emphasis) changed.push("강조 기호 " + st.emphasis + "개");
+        if (st.heading) changed.push("제목 # " + st.heading + "개");
+        if (st.rule) changed.push("구분선 " + st.rule + "개");
+        if (st.link) changed.push("링크 " + st.link + "개");
+        if (st.bullet) changed.push("글머리표 " + st.bullet + "개");
+        var kept = [];
+        if (st.codeSpans) kept.push("인라인 코드 " + st.codeSpans + "개");
+        if (st.codeBlocks) kept.push("코드 블록 " + st.codeBlocks + "개");
+        var parts = [];
+        if (changed.length) parts.push("정리한 항목: " + changed.join(", ") + ".");
+        if (kept.length) parts.push("그대로 둔 항목: " + kept.join(", ") + ".");
+        return parts.join(" ");
+      },
 
-      "k.heroKicker": "이 사용량에서 가장 유리한 선택",
+      "k.heroKicker": "이 사용량의 API vs $20 정액 비교",
       "k.currencyAria": "원/달러 표시 전환",
       "k.curKrw": "₩ KRW",
       "k.curUsd": "$ USD",
@@ -511,20 +736,28 @@
       "k.qHeavySub": "하루 100회",
       "k.sMsgs": "하루 평균 대화 수",
       "k.sLen": "평균 글 길이",
+      "k.sTurns": "대화당 턴 수",
+      "k.turnsFmt": function (n) { return n === 1 ? "1턴 (매 메시지 새 대화)" : n + "턴 (이전 대화 재전송 포함)"; },
+      "k.turnsHint": "멀티턴 대화에서는 새 메시지를 보낼 때마다 이전 대화 전체가 입력 토큰으로 다시 전송됩니다. 1 = 누적 없음(매 메시지가 새 대화), 실제 대화는 보통 4~6턴 정도입니다.",
       "k.len1": "짧게 (500 토큰)",
       "k.len2": "보통 (1,200 토큰)",
       "k.len3": "길게 (3,000 토큰)",
       "k.msgUnit": "회",
       "k.monthlyPrefix": "월 예상: ~",
       "k.monthlySuffix": "만 토큰",
+      "k.historyNoteFmt": function (m) { return " (이전 대화 재전송 " + m + "만 포함)"; },
       "k.bestTag": "최저가",
       "k.subTag": "정액",
       "k.apiTag": "API",
-      "k.verdictApi": "API 종량제 추천",
-      "k.verdictSub": "정액 구독 추천",
-      "k.saveFmt": function (m) { return "$20 구독 대신 상위 API 기준 매달 약 " + m + " 절약돼요."; },
-      "k.subDesc": "이 사용량이라면 정액 구독(ChatGPT Plus / Claude Pro)이 더 든든해요.",
-      "k.note": "* 입력 40% : 출력 60%, 한 달 30일, 환율 $1 = 1,400원(추정) 기준 추정치입니다. 요금은 OpenAI·Anthropic·Google 공식 요금 페이지에서 2026년 12월 기준으로 확인했습니다. 실제 요금은 각 서비스 공식 요금표를 확인하세요.",
+      "k.refTag": "판정 비교 기준",
+      "k.verdictApiFmt": function (model) { return "API 종량제가 " + model + "보다 유리"; },
+      "k.verdictSubFmt": function (model) { return "$20 정액이 " + model + "보다 유리"; },
+      "k.saveFmt": function (model, price, save) { return model + " API는 월 약 " + price + " — $20 정액제보다 매달 약 " + save + " 절약돼요."; },
+      "k.subDescFmt": function (model, price, extra) { return "이 사용량이면 " + model + " API는 월 약 " + price + "으로, $20 정액제보다 약 " + extra + " 더 들어요."; },
+      "k.cheapestFmt": function (model, price) { return "전체 최저가 API: " + model + " · 월 " + price; },
+      "k.cheapestBelow": " — $20 정액제보다 아직 저렴해요.",
+      "k.cheapestAbove": " — $20 정액제가 모든 API 모델보다 저렴해요.",
+      "k.note": "* 입력 40% : 출력 60%, 한 달 30일, 환율 $1 = 1,400원(추정) 기준 추정치입니다. ‘대화당 턴 수’가 1보다 크면 이전 턴이 입력 토큰으로 다시 전송되는 것까지 포함합니다. 프롬프트 캐싱 할인(캐시 입력 요금)과 추론(reasoning) 토큰은 반영하지 않았습니다. 요금은 OpenAI·Anthropic·Google 공식 요금 페이지에서 2026년 12월 기준으로 확인했습니다. 실제 요금은 각 서비스 공식 요금표를 확인하세요.",
       "k.updated": "2026년 12월 기준 확인",
       "k.listTitle": "월 예상 비용",
       "k.tabsAria": "사용량 프리셋",
@@ -542,20 +775,20 @@
       "cp.clean.title": "이런 것들을 지워 드려요",
       "cp.clean.lead": "모든 옵션은 자바스크립트로 이 기기에서만 실행됩니다. 세부 옵션에서 각 규칙을 켜고 끌 수 있어요.",
       "cp.f1.t": "굵게·기울임 별표",
-      "cp.f1.d": "굵게(**), 기울임(*)을 감싸던 별표·밑줄 기호만 제거하고 단어는 그대로 둡니다.",
+      "cp.f1.d": "굵게(**), 기울임(*), 여러 단어 __강조__를 감싸던 기호만 제거하고 단어는 그대로 둡니다. `코드`, 코드 블록, __init__·*.py 같은 식별자는 건드리지 않습니다.",
       "cp.f2.t": "마크다운 제목",
       "cp.f2.d": "줄 앞의 #, ##, ### 기호를 지워 제목도 평범한 문장처럼 읽히게 합니다.",
       "cp.f3.t": "구분선",
       "cp.f3.d": "붙여넣은 글을 어지럽히는 ---, *** 구분선을 삭제합니다.",
       "cp.f4.t": "링크·인라인 코드",
-      "cp.f4.d": "[라벨](주소)는 ‘라벨 (주소)’로 바꾸고, `코드`의 백틱은 제거합니다.",
+      "cp.f4.d": "[라벨](주소)는 ‘라벨 (주소)’로 바꾸고, `인라인 코드`의 백틱은 제거합니다. 코드 내용과 ``` 코드 블록 ``` 안의 글은 적힌 그대로 둡니다.",
       "cp.f5.t": "곡선 따옴표·긴 대시",
       "cp.f5.d": "둥근 따옴표(“ ”)는 곧은 따옴표로, 긴 대시(—)는 짧은 하이픈(-)으로 바꿉니다.",
       "cp.f6.t": "과한 빈 줄",
       "cp.f6.d": "줄 끝 공백을 지우고, 여러 줄로 이어진 빈 줄을 깔끔한 문단 간격으로 줄입니다.",
       "cp.faq.title": "AI 글 청소기 자주 묻는 질문",
       "faq.c1.q": "ChatGPT 글에서 별표(*)를 없애려면?",
-      "faq.c1.a": "ChatGPT 답변을 위 청소기에 붙여넣으세요. ‘**굵게** 별표 제거’ 옵션이 기본으로 켜져 있어서, 굵게·기울임을 감싸던 별표가 입력하는 즉시 사라집니다. 그다음 ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 텍스트 파일로 바로 저장할 수도 있어요.",
+      "faq.c1.a": "ChatGPT 답변을 위 청소기에 붙여넣으세요. ‘**굵게** 별표 제거’ 옵션이 기본으로 켜져 있어서, 굵게·기울임을 감싸던 별표가 입력하는 즉시 사라집니다. 2*3*4 같은 계산식, `코드` 스팬, 코드 블록, __init__·*.py 같은 식별자는 건드리지 않습니다. 그다음 ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 텍스트 파일로 바로 저장할 수도 있어요.",
       "faq.c2.q": "이 AI 글 청소기는 무료인가요?",
       "faq.c2.a": "네. TrimAI는 무료이고, 가입·로그인·사용 횟수 제한이 없습니다.",
       "faq.c3.q": "붙여넣은 글이 어딘가에 저장되거나 전송되나요?",
@@ -599,11 +832,11 @@
       "pp.clean.title": "이 복붙 정리기가 지워 드려요",
       "pp.clean.lead": "모든 규칙은 이 페이지의 자바스크립트로 기기에서만 실행됩니다. ‘세부 옵션’에서 각 규칙을 켜고 끌 수 있어요.",
       "pp.f1.t": "굵게·기울임 별표",
-      "pp.f1.d": "굵게(**), 기울임(*)을 감싸던 별표·밑줄 기호만 제거하고 단어는 그대로 둡니다.",
+      "pp.f1.d": "굵게(**), 기울임(*), 여러 단어 __강조__를 감싸던 기호만 제거하고 단어는 그대로 둡니다. `코드`, 코드 블록, __init__·*.py 같은 식별자는 건드리지 않습니다.",
       "pp.f2.t": "제목과 구분선",
       "pp.f2.d": "줄 앞의 #, ##, ### 기호를 지우고 ---, *** 구분선을 삭제합니다.",
       "pp.f3.t": "링크와 인라인 코드",
-      "pp.f3.d": "[라벨](주소)는 ‘라벨 (주소)’로 바꾸고, `코드`의 백틱은 제거합니다.",
+      "pp.f3.d": "[라벨](주소)는 ‘라벨 (주소)’로 바꾸고, `인라인 코드`의 백틱은 제거합니다. 코드 내용과 ``` 코드 블록 ``` 안의 글은 적힌 그대로 둡니다.",
       "pp.f4.t": "프리셋에 맞춘 글머리표",
       "pp.f4.d": "이메일·문서는 *와 - 글머리표를 •로, 카톡·슬랙은 -로, 순수 텍스트는 글머리 기호를 아예 없앱니다.",
       "pp.f5.t": "빈 줄과 줄 끝 공백",
@@ -622,7 +855,7 @@
       "pp.preset.md.d": "#, **, 링크는 그대로 두고 글머리표와 과한 빈 줄만 다듬습니다. Notion·Obsidian·GitHub용.",
       "pp.faq.title": "ChatGPT 복붙 정리 자주 묻는 질문",
       "faq.p1.q": "ChatGPT에서 복사한 글의 마크다운은 어떻게 지우나요?",
-      "faq.p1.a": "복사한 답변을 위 청소기에 붙여넣으세요. 이 페이지는 ‘순수 텍스트’ 프리셋이 기본이고 ‘**굵게** 별표 제거’ 옵션도 켜져 있어서 별표, # 제목, --- 구분선, 백틱, 링크가 입력하는 즉시 정리됩니다. ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 정리된 글을 텍스트 파일로 저장할 수도 있어요.",
+      "faq.p1.a": "복사한 답변을 위 청소기에 붙여넣으세요. 이 페이지는 ‘순수 텍스트’ 프리셋이 기본이고 ‘**굵게** 별표 제거’ 옵션도 켜져 있어서 별표, # 제목, --- 구분선, 백틱, 링크가 입력하는 즉시 정리됩니다. 2*3*4 같은 계산식, `코드` 스팬, 코드 블록, __init__·*.py 같은 식별자는 건드리지 않습니다. ‘결과 복사하기’를 누르면 끝. ‘파일 저장 (.txt)’ 버튼으로 정리된 글을 텍스트 파일로 저장할 수도 있어요.",
       "faq.p2.q": "ChatGPT 글을 붙여넣으면 별표와 # 기호가 같이 붙는 이유는?",
       "faq.p2.a": "ChatGPT와 Claude는 답변을 마크다운 형식으로 쓰기 때문입니다. 복사할 때 **, #, -, --- 기호가 단어와 함께 복사되고, 메일 편집기·문서·채팅앱은 이를 글자 그대로 보여 줍니다. TrimAI는 글 내용은 그대로 두고 이 기호들만 지웁니다.",
       "faq.p3.q": "ChatGPT 글을 붙여넣을 때 줄바꿈이 깨지는 건 어떻게 정리하나요?",
@@ -658,7 +891,7 @@
       "vp.compare.col3": "입력 / 100만 토큰",
       "vp.compare.col4": "출력 / 100만 토큰",
       "vp.compare.col5": "보통 사용량* 월 예상",
-      "vp.compare.note": "* 월 예상은 하루 25회·회당 1,200토큰, 입력 40% : 출력 60%, 한 달 30일 기준입니다. 원화는 $1 = 1,400원 고정 환율(추정)로 환산합니다. OpenAI 요금은 표준 단축 컨텍스트(입력 272K 토큰 이하) 기준이고, Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준입니다.",
+      "vp.compare.note": "* 월 예상은 하루 25회·회당 1,200토큰, 입력 40% : 출력 60%, 한 달 30일, 단일 턴 대화(대화당 턴 수 1, 이전 대화 재전송 없음) 기준입니다. 원화는 $1 = 1,400원 고정 환율(추정)로 환산합니다. OpenAI 요금은 표준 단축 컨텍스트(입력 272K 토큰 이하) 기준이고, Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준입니다.",
       "vp.break.title": "$20 정액 구독 손익분기는 어디일까요?",
       "vp.break.lead": "월 API 요금이 $20을 넘기 전까지는 종량제가 보통 더 저렴합니다. 아래 표는 글 길이별로 각 API 모델이 월 $20에 닿는 하루 대화 수입니다.",
       "vp.break.col1": "모델",
@@ -667,7 +900,7 @@
       "vp.break.col4": "길게 (3,000 토큰) · 하루 대화 수",
       "vp.break.p1": "이 계산기의 입력 40% : 출력 60% 비중 기준으로, GPT-6.2 Sol은 짧은 글(500토큰)이면 하루 약 197회, 보통 길이(1,200토큰)면 약 82회, 긴 글(3,000토큰)이면 약 33회에서 월 $20에 닿습니다. Gemini Carbon은 약 99회·41회·17회, Gemini Neon은 약 131회·55회·22회, 최상위 등급인 GPT-6.3 Astra와 Claude Fable 5.2는 약 50회·21회·9회가 필요합니다.",
       "vp.break.p2": "저가 모델은 쉽게 넘기 어렵습니다. GPT-6 Luna와 Claude Haiku 5.5는 보통 길이에서 월 $20에 닿으려면 하루 약 1,634회, Gemini 3.5 Flash-Lite는 약 343회가 필요합니다. 슬라이더 최대치인 하루 200회·보통 길이에서도 Luna·Haiku 5.5는 월 약 $2.45, Flash-Lite는 약 $11.66에 그칩니다. 즉 가볍거나 보통 수준으로 쓴다면 API가 거의 항상 저렴하고, 정액제는 매일 많이 쓸 때 유리합니다. 반대로 GPT-6.3 Astra·Claude Fable 5.2 같은 최상위 모델은 보통 사용량에서도 이미 월 약 $24.48로 $20을 넘습니다.",
-      "vp.break.note": "각 API 모델의 월 예상 요금이 $20에 닿는 하루 대화 수(입력 40% : 출력 60%, 30일 기준). 이 숫자보다 적게 쓰면 API가, 많게 쓰면 $20 정액제가 유리합니다.",
+      "vp.break.note": "각 API 모델의 월 예상 요금이 $20에 닿는 하루 대화 수(입력 40% : 출력 60%, 30일, 이전 대화 재전송이 없는 단일 턴 대화 기준). 이 숫자보다 적게 쓰면 API가, 많게 쓰면 $20 정액제가 유리합니다.",
       "vp.point.title": "Claude·ChatGPT·제미나이 중 뭐가 유리한지 가르는 것",
       "vp.point.lead": "이 계산기에서 뽑은 여섯 가지 가격 포인트로 차이를 정리했습니다.",
       "vp.point.1.t": "최저가는 Luna·Haiku 5.5",
@@ -710,7 +943,7 @@
       "kp.sub": "하루 대화 횟수와 글 길이를 고르면, 주요 AI 모델을 API 종량제로 쓸 때와 월 $20 정액 구독(ChatGPT Plus·Claude Pro)을 쓸 때의 월 예상 비용을 바로 비교해 드립니다.",
       "kp.how.title": "이렇게 계산해요",
       "kp.how.1.t": "대화량 세기",
-      "kp.how.1.d": "하루 대화 수 × 30일 × 대화 한 건당 평균 토큰 수로 한 달 예상 토큰량을 구합니다.",
+      "kp.how.1.d": "하루 대화 수 × 30일 × 대화 한 건당 평균 토큰 수로 한 달 예상 토큰량을 구합니다. ‘대화당 턴 수’가 1보다 크면 이후 턴마다 입력으로 다시 전송되는 이전 턴의 토큰도 더합니다.",
       "kp.how.2.t": "입력·출력 나누기",
       "kp.how.2.d": "일반적인 채팅은 입력 40% : 출력 60% 비중이라 이 계산기도 같은 비율을 씁니다.",
       "kp.how.3.t": "API vs 구독 비교",
@@ -736,8 +969,10 @@
       "faq.k4.a": "100만 토큰당 정가는 2026년 12월에 OpenAI·Anthropic·Google Gemini 공식 요금 페이지에서 확인했습니다(2026년 12월 기준 확인). OpenAI 표준 단축 컨텍스트(입력 272K 토큰 이하), Claude Haiku 5.5는 10만 토큰 이하 프롬프트 기준, Gemini 유료 등급 정가를 사용했습니다. 다만 월 예상액은 여전히 추정치이고 업체가 가격과 모델 이름을 자주 바꾸므로, 결정 전에 공식 페이지에서 확인하세요.",
       "faq.k5.q": "API 요금에는 구독 기능이 다 포함되나요?",
       "faq.k5.a": "아니요. 구독에는 보통 채팅 앱, 음성 모드, 이미지 생성, 더 높은 한도가 포함됩니다. 이 계산기는 텍스트 토큰 API 비용과 월 정액 요금만 비교합니다.",
+      "faq.k6.q": "매 API 호출마다 다시 전송되는 이전 메시지도 계산에 포함되나요?",
+      "faq.k6.a": "네, ‘대화당 턴 수’를 1보다 크게 두면 포함됩니다. 각 턴은 그 대화의 이전 턴 전체를 입력 토큰으로 다시 전송하고, 계산기는 이 누적 토큰을 입력 쪽에 더합니다. 기본값은 1턴(매 메시지가 새 대화)이라 이 FAQ의 숫자들은 이전 대화 재전송이 없는 기준입니다. 프롬프트 캐싱 할인(예: 캐시 입력 요금)과 추론(reasoning) 토큰은 반영하지 않았으므로 실제 청구액은 늘거나 줄 수 있습니다.",
       "kp.disclaimer.title": "꼭 확인하세요",
-      "kp.disclaimer.body": "이 페이지의 모든 숫자는 견적이 아닌 추정치입니다. 언어마다 토큰 수가 달라서 한국어는 같은 내용이라도 영어보다 토큰을 더 쓸 수 있고, 실제 청구액은 모델 선택·입력 캐시·출력 길이에 따라 달라집니다. 가격은 2026년 12월에 OpenAI·Anthropic·Google 공식 요금 페이지를 기준으로 확인해 반영했습니다(2026년 12월 기준 확인). 구독하거나 갈아타기 전에 항상 각 서비스 공식 요금표를 확인하세요."
+      "kp.disclaimer.body": "이 페이지의 모든 숫자는 견적이 아닌 추정치입니다. 언어마다 토큰 수가 달라서 한국어는 같은 내용이라도 영어보다 토큰을 더 쓸 수 있고, 실제 청구액은 모델 선택·프롬프트 캐싱 할인(계산기 미반영)·대화당 턴 수(이전 턴이 입력으로 재전송)·출력 길이에 따라 달라집니다. 가격은 2026년 12월에 OpenAI·Anthropic·Google 공식 요금 페이지를 기준으로 확인해 반영했습니다(2026년 12월 기준 확인). 구독하거나 갈아타기 전에 항상 각 서비스 공식 요금표를 확인하세요."
     }
   };
 
@@ -749,6 +984,7 @@
       FX: FX,
       TOKENS_MAP: TOKENS_MAP,
       cleanTextWith: cleanTextWith,
+      runClean: runClean,
       computeRows: computeRows
     };
   }
@@ -782,6 +1018,7 @@
     preset: "email",
     msgs: 25,
     lenIdx: 2,
+    turns: 1,
     optOpen: false
   };
 
@@ -803,6 +1040,8 @@
     if (savedMsgs >= 2 && savedMsgs <= 200) state.msgs = Math.round(savedMsgs);
     var savedLen = Number(readStore("trimai_len"));
     if (savedLen >= 1 && savedLen <= 3) state.lenIdx = Math.round(savedLen);
+    var savedTurns = Number(readStore("trimai_turns"));
+    if (savedTurns >= 1 && savedTurns <= 20) state.turns = Math.round(savedTurns);
   })();
 
   /* ---------- Shared UI bits ---------- */
@@ -851,7 +1090,8 @@
     if (!input || !output) return;
     var t = I18N[state.lang];
     var raw = input.value || "";
-    var out = cleanTextWith(raw, getCleanOptions());
+    var detail = runClean(raw, getCleanOptions());
+    var out = detail.text;
 
     var badge = $("diff-badge");
     if (badge) {
@@ -876,6 +1116,12 @@
     if (copyBtn) copyBtn.disabled = !out.length;
     var dlBtn = $("btn-download");
     if (dlBtn) dlBtn.disabled = !out.length;
+    var note = $("clean-note");
+    if (note) {
+      var noteText = raw.length && typeof t["c.statsLine"] === "function" ? t["c.statsLine"](detail.stats) : "";
+      note.textContent = noteText;
+      note.classList.toggle("hidden", !noteText);
+    }
   }
 
   function selectOutput() {
@@ -1030,20 +1276,27 @@
     var list = $("cost-list");
     if (!list) return;
     var t = I18N[state.lang];
-    var result = computeRows(state.msgs, state.lenIdx);
+    var result = computeRows(state.msgs, state.lenIdx, state.turns);
     var monthlyTokens = result.monthlyTokens;
+    var historyTokens = result.historyTokens;
     var rows = result.rows;
 
     var vMsgs = $("v-msgs");
     if (vMsgs) vMsgs.textContent = state.msgs + t["k.msgUnit"];
     var vLen = $("v-len");
     if (vLen) vLen.textContent = t["k.len" + state.lenIdx];
+    var vTurns = $("v-turns");
+    if (vTurns) vTurns.textContent = t["k.turnsFmt"](state.turns);
     var mTok = $("t-monthly-tokens");
     if (mTok) {
       if (state.lang === "ko") {
-        mTok.textContent = t["k.monthlyPrefix"] + Math.round(monthlyTokens / 10000).toLocaleString("ko-KR") + t["k.monthlySuffix"];
+        var koLine = t["k.monthlyPrefix"] + Math.round(monthlyTokens / 10000).toLocaleString("ko-KR") + t["k.monthlySuffix"];
+        if (state.turns > 1) koLine += t["k.historyNoteFmt"](Math.round(historyTokens / 10000).toLocaleString("ko-KR"));
+        mTok.textContent = koLine;
       } else {
-        mTok.textContent = t["k.monthlyPrefix"] + (monthlyTokens / 1000000).toFixed(2) + t["k.monthlySuffix"];
+        var enLine = t["k.monthlyPrefix"] + (monthlyTokens / 1000000).toFixed(2) + t["k.monthlySuffix"];
+        if (state.turns > 1) enLine += t["k.historyNoteFmt"]((historyTokens / 1000000).toFixed(2));
+        mTok.textContent = enLine;
       }
     }
 
@@ -1059,31 +1312,47 @@
     }
 
     var maxUsd = Math.max(rows[rows.length - 1].usd, 20);
+    var cheapest = null;
+    var cheapestNames = [];
     var flagship = null;
     for (var k = 0; k < rows.length; k++) {
       if (rows[k].name === "GPT-6.2 Sol") flagship = rows[k];
     }
+    for (var c = 0; c < rows.length; c++) {
+      if (rows[c].type !== "api") continue;
+      if (!cheapest) cheapest = rows[c];
+      if (Math.abs(rows[c].usd - cheapest.usd) < 1e-9) cheapestNames.push(rows[c].name);
+    }
+    if (!cheapest) cheapest = rows[0];
+    var ref = flagship || rows[0];
 
     var heroTitle = $("hero-title");
     var heroSub = $("hero-sub");
     if (heroTitle && heroSub) {
-      if (flagship && flagship.usd > 20) {
-        heroTitle.textContent = t["k.verdictSub"] + " · " + fmtMoney(20);
-        heroSub.textContent = t["k.subDesc"];
+      if (ref.usd > 20) {
+        heroTitle.textContent = t["k.verdictSubFmt"](ref.name) + " · " + fmtMoney(20);
+        heroSub.textContent = t["k.subDescFmt"](ref.name, fmtMoney(ref.usd), fmtMoney(ref.usd - 20));
       } else {
-        var refUsd = flagship ? flagship.usd : rows[0].usd;
-        heroTitle.textContent = t["k.verdictApi"] + " · " + fmtMoney(refUsd);
-        heroSub.textContent = t["k.saveFmt"](fmtMoney(Math.max(0, 20 - refUsd)));
+        heroTitle.textContent = t["k.verdictApiFmt"](ref.name) + " · " + fmtMoney(ref.usd);
+        heroSub.textContent = t["k.saveFmt"](ref.name, fmtMoney(ref.usd), fmtMoney(Math.max(0, 20 - ref.usd)));
       }
+    }
+    var heroCheapest = $("hero-cheapest");
+    if (heroCheapest) {
+      var cheapLine = t["k.cheapestFmt"](cheapestNames.join(" & "), fmtMoney(cheapest.usd));
+      cheapLine += cheapest.usd < 20 ? t["k.cheapestBelow"] : t["k.cheapestAbove"];
+      heroCheapest.textContent = cheapLine;
     }
 
     var html = "";
     for (var r = 0; r < rows.length; r++) {
       var row = rows[r];
       var pct = Math.max(5, Math.min(100, (row.usd / maxUsd) * 100));
-      var tagClass = r === 0 ? "tag best" : "tag";
-      var tagText = r === 0 ? t["k.bestTag"] : (row.type === "sub" ? t["k.subTag"] : t["k.apiTag"]);
-      var fillClass = r === 0 ? "fill best" : (row.type === "sub" ? "fill sub" : "fill");
+      var isLowest = row.type === "api" && Math.abs(row.usd - cheapest.usd) < 1e-9;
+      var isRef = row === ref && row.name === "GPT-6.2 Sol";
+      var tagClass = isLowest ? "tag best" : (isRef ? "tag ref" : "tag");
+      var tagText = isLowest ? t["k.bestTag"] : (isRef ? t["k.refTag"] : (row.type === "sub" ? t["k.subTag"] : t["k.apiTag"]));
+      var fillClass = isLowest ? "fill best" : (row.type === "sub" ? "fill sub" : "fill");
       html +=
         '<div class="cost-item">' +
           '<div class="cost-top">' +
@@ -1115,6 +1384,15 @@
       lenRange.addEventListener("input", function () {
         state.lenIdx = Number(this.value);
         writeStore("trimai_len", String(state.lenIdx));
+        renderCost();
+      });
+    }
+    var turnsRange = $("r-turns");
+    if (turnsRange) {
+      turnsRange.value = state.turns;
+      turnsRange.addEventListener("input", function () {
+        state.turns = Math.max(1, Math.min(20, Number(this.value) || 1));
+        writeStore("trimai_turns", String(state.turns));
         renderCost();
       });
     }

@@ -98,7 +98,7 @@
           "name": "How do I remove markdown from a ChatGPT paste?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file."
+            "text": "Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file."
           }
         },
         {
@@ -234,6 +234,7 @@
           <button type="button" class="btn-main" id="btn-copy" data-i18n="c.copy">Copy clean text</button>
           <button type="button" class="btn-sub" id="btn-download" data-i18n="c.download">Download .txt</button>
         </div>
+        <p class="clean-note hidden" id="clean-note" aria-live="polite"></p>
       </div>
     </div>
     <p class="panel-footlink-wrap"><a class="panel-footlink" href="clean.html" data-i18n="pp.more.clean">Open the full AI Text Cleaner page →</a></p>
@@ -271,9 +272,9 @@
       <h2 id="clean-title" data-i18n="pp.clean.title">What this paste cleaner removes</h2>
       <p class="section-lead" data-i18n="pp.clean.lead">Every rule runs locally in JavaScript on this page. Turn any of them off under Options.</p>
       <div class="feature-grid">
-        <div class="feature"><strong data-i18n="pp.f1.t">Bold and italic asterisks</strong><span data-i18n="pp.f1.d">Strips **, __, and * wrappers around bold and italic words while keeping the words themselves.</span></div>
+        <div class="feature"><strong data-i18n="pp.f1.t">Bold and italic asterisks</strong><span data-i18n="pp.f1.d">Strips **bold** and *italic* wrappers — and multi-word __…__ emphasis — while keeping the words. Code spans, fenced code blocks, and identifiers like __init__ or *.py are left untouched.</span></div>
         <div class="feature"><strong data-i18n="pp.f2.t">Headings and divider lines</strong><span data-i18n="pp.f2.d">Removes #, ##, and ### prefixes at the start of lines and deletes --- and *** divider lines.</span></div>
-        <div class="feature"><strong data-i18n="pp.f3.t">Links and inline code</strong><span data-i18n="pp.f3.d">Turns [label](url) into label (url) and removes backticks from `code`.</span></div>
+        <div class="feature"><strong data-i18n="pp.f3.t">Links and inline code</strong><span data-i18n="pp.f3.d">Turns [label](url) into label (url) and removes the backticks around `inline code`; the code itself, and anything inside a fenced code block, is kept exactly as written.</span></div>
         <div class="feature"><strong data-i18n="pp.f4.t">Bullets matched to your preset</strong><span data-i18n="pp.f4.d">Email · Docs turns * and - bullets into •, Chat · Slack uses -, and Plain text drops the bullet symbols entirely.</span></div>
         <div class="feature"><strong data-i18n="pp.f5.t">Blank lines and trailing spaces</strong><span data-i18n="pp.f5.d">Collapses runs of empty lines into one clean paragraph gap, trims trailing spaces, and normalizes line endings.</span></div>
         <div class="feature"><strong data-i18n="pp.f6.t">Curly quotes and em-dashes</strong><span data-i18n="pp.f6.d">Curly quotes become straight quotes and long dashes (—) become a simple hyphen (-).</span></div>
@@ -296,7 +297,7 @@
       <div class="faq">
         <details open>
           <summary data-i18n="faq.p1.q">How do I remove markdown from a ChatGPT paste?</summary>
-          <div class="faq-a"><p data-i18n="faq.p1.a">Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.</p></div>
+          <div class="faq-a"><p data-i18n="faq.p1.a">Paste the copied reply into the cleaner at the top of this page. The Plain text preset is selected by default here, and the “Remove **bold** asterisks” option is on, so asterisks, # headings, --- rules, backticks, and links are cleaned as you type — while numbers like 2*3*4, code spans, fenced code blocks, and identifiers such as __init__ or *.py stay untouched. Press “Copy clean text” to copy the result, or “Download .txt” to save it as a file.</p></div>
         </details>
         <details>
           <summary data-i18n="faq.p2.q">Why does my ChatGPT text paste with asterisks and # symbols?</summary>

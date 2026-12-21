@@ -51,6 +51,7 @@
         "ChatGPT Plus vs API cost comparison",
         "Claude Pro vs API cost comparison",
         "Light, Regular, and Heavy one-tap usage presets",
+        "Turns-per-conversation input for history re-sent on every API call",
         "KRW and USD currency display"
       ],
       "isPartOf": { "@id": "https://wnrdmffkrn-wq.github.io/trimai/#website" }
@@ -91,6 +92,11 @@
           "@type": "Question",
           "name": "Does API pricing include everything a subscription does?",
           "acceptedAnswer": { "@type": "Answer", "text": "No. Subscriptions usually bundle chat apps, voice mode, image generation, and higher limits. This calculator compares only text-token API cost with the flat monthly fee." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the estimate include earlier messages that get re-sent on every API call?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, when Turns per conversation is above 1: each turn re-sends the earlier turns of that chat as input tokens, and the calculator adds that history to the input side. The default is 1 turn (each message starts a new chat), so the numbers in this FAQ assume no re-sent history. Prompt-caching discounts (for example cached-input pricing) and reasoning tokens are not modeled, so a real bill can differ in either direction." }
         }
       ]
     }
@@ -130,14 +136,15 @@
 
   <!-- COST CALCULATOR TOOL -->
   <section class="tool-shell" aria-label="AI cost calculator tool">
-    <div class="hero">
-      <div class="card-head">
-        <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
-        <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
+      <div class="hero">
+        <div class="card-head">
+          <span class="hero-kicker" data-i18n="k.heroKicker">API vs flat $20 plan for this usage</span>
+          <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
+        </div>
+        <div class="hero-price mono" id="hero-title">Pay-as-you-go wins vs GPT-6.2 Sol · $6.12</div>
+        <div class="hero-caption" id="hero-sub">GPT-6.2 Sol API: about $6.12/mo — save about $13.88/mo vs a flat $20 plan.</div>
+        <div class="hero-cheapest" id="hero-cheapest">Cheapest API overall: GPT-6 Luna &amp; Claude Haiku 5.5 · $0.31/mo — still below the $20 flat plan.</div>
       </div>
-      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.12</div>
-      <div class="hero-caption" id="hero-sub">Save about $13.88/mo vs a flat $20 plan.</div>
-    </div>
 
     <div class="card">
       <div class="quick-grid" id="quick-presets" role="group" data-i18n-aria="k.tabsAria" aria-label="Usage presets">
@@ -162,6 +169,15 @@
         <input type="range" id="r-len" min="1" max="3" step="1" value="2">
       </div>
 
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="r-turns" data-i18n="k.sTurns">Turns per conversation</label>
+          <strong class="mono" id="v-turns">1 turn (new chat each message)</strong>
+        </div>
+        <input type="range" id="r-turns" min="1" max="20" step="1" value="1">
+        <p class="slider-hint" data-i18n="k.turnsHint">In a multi-turn chat, every new message re-sends the earlier turns as input tokens. 1 = no history (each message starts a new chat); 4–6 is typical for a real conversation.</p>
+      </div>
+
       <div class="card-head">
         <span class="stat-badge mono" id="t-monthly-tokens">Est. monthly: ~0.90M tokens</span>
       </div>
@@ -173,7 +189,7 @@
         <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
       </div>
       <div class="cost-list" id="cost-list"></div>
-      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
+      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Input tokens include earlier turns re-sent when Turns per conversation is above 1. Prompt-caching discounts (cached input pricing) and reasoning tokens are not modeled. Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
     </div>
   </section>
   <p class="panel-footlink-wrap"><a class="panel-footlink" href="claude-vs-gpt-api-cost.html" data-i18n="kp.related.vs">Compare Claude, ChatGPT, and Gemini API prices and the $20 break-even →</a></p>
@@ -185,7 +201,7 @@
         <div class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <h3 data-i18n="kp.how.1.t">Count your messages</h3>
-          <p data-i18n="kp.how.1.d">Daily messages × 30 days × average tokens per message gives your estimated monthly token volume.</p>
+          <p data-i18n="kp.how.1.d">Daily messages × 30 days × average tokens per message gives your estimated monthly token volume. When Turns per conversation is above 1, the earlier turns re-sent as input on every later turn are added too.</p>
         </div>
         <div class="step">
           <span class="step-num" aria-hidden="true">2</span>
@@ -261,12 +277,16 @@
           <summary data-i18n="faq.k5.q">Does API pricing include everything a subscription does?</summary>
           <div class="faq-a"><p data-i18n="faq.k5.a">No. Subscriptions usually bundle chat apps, voice mode, image generation, and higher limits. This calculator compares only text-token API cost with the flat monthly fee.</p></div>
         </details>
+        <details>
+          <summary data-i18n="faq.k6.q">Does the estimate include earlier messages that get re-sent on every API call?</summary>
+          <div class="faq-a"><p data-i18n="faq.k6.a">Yes, when Turns per conversation is above 1: each turn re-sends the earlier turns of that chat as input tokens, and the calculator adds that history to the input side. The default is 1 turn (each message starts a new chat), so the numbers in this FAQ assume no re-sent history. Prompt-caching discounts (for example cached-input pricing) and reasoning tokens are not modeled, so a real bill can differ in either direction.</p></div>
+        </details>
       </div>
     </section>
 
     <section class="note-box" aria-labelledby="disclaimer-title">
       <h2 id="disclaimer-title" data-i18n="kp.disclaimer.title">Please note</h2>
-      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching.</p>
+      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, prompt-caching discounts (not modeled), turns per chat (earlier turns are re-sent as input), and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching.</p>
     </section>
   </div>
 

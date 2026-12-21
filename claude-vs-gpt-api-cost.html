@@ -198,11 +198,12 @@
   <section class="tool-shell" aria-label="Claude vs ChatGPT vs Gemini API cost calculator tool">
     <div class="hero">
       <div class="card-head">
-        <span class="hero-kicker" data-i18n="k.heroKicker">Best option for this usage</span>
+        <span class="hero-kicker" data-i18n="k.heroKicker">API vs flat $20 plan for this usage</span>
         <button type="button" class="lang-toggle" id="btn-currency" data-i18n-aria="k.currencyAria" aria-label="Switch currency between KRW and USD">$ USD</button>
       </div>
-      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins · $6.12</div>
-      <div class="hero-caption" id="hero-sub">Save about $13.88/mo vs a flat $20 plan.</div>
+      <div class="hero-price mono" id="hero-title">Pay-as-you-go wins vs GPT-6.2 Sol · $6.12</div>
+      <div class="hero-caption" id="hero-sub">GPT-6.2 Sol API: about $6.12/mo — save about $13.88/mo vs a flat $20 plan.</div>
+      <div class="hero-cheapest" id="hero-cheapest">Cheapest API overall: GPT-6 Luna &amp; Claude Haiku 5.5 · $0.31/mo — still below the $20 flat plan.</div>
     </div>
 
     <div class="card">
@@ -228,6 +229,15 @@
         <input type="range" id="r-len" min="1" max="3" step="1" value="2">
       </div>
 
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="r-turns" data-i18n="k.sTurns">Turns per conversation</label>
+          <strong class="mono" id="v-turns">1 turn (new chat each message)</strong>
+        </div>
+        <input type="range" id="r-turns" min="1" max="20" step="1" value="1">
+        <p class="slider-hint" data-i18n="k.turnsHint">In a multi-turn chat, every new message re-sends the earlier turns as input tokens. 1 = no history (each message starts a new chat); 4–6 is typical for a real conversation.</p>
+      </div>
+
       <div class="card-head">
         <span class="stat-badge mono" id="t-monthly-tokens">Est. monthly: ~0.90M tokens</span>
       </div>
@@ -239,7 +249,7 @@
         <span class="updated-badge" data-i18n="k.updated">Updated Dec 2026</span>
       </div>
       <div class="cost-list" id="cost-list"></div>
-      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
+      <p class="footnote" data-i18n="k.note">* Estimates only: 40% input / 60% output tokens, 30-day month, $1 = 1,400 KRW (estimate). Input tokens include earlier turns re-sent when Turns per conversation is above 1. Prompt-caching discounts (cached input pricing) and reasoning tokens are not modeled. Prices checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026. Check each provider's official pricing page for current rates.</p>
     </div>
     <p class="panel-footlink-wrap"><a class="panel-footlink" href="cost.html" data-i18n="vp.more.cost">Open the full AI Cost Calculator page →</a></p>
   </section>
@@ -251,7 +261,7 @@
         <div class="step">
           <span class="step-num" aria-hidden="true">1</span>
           <h3 data-i18n="kp.how.1.t">Count your messages</h3>
-          <p data-i18n="kp.how.1.d">Daily messages × 30 days × average tokens per message gives your estimated monthly token volume.</p>
+          <p data-i18n="kp.how.1.d">Daily messages × 30 days × average tokens per message gives your estimated monthly token volume. When Turns per conversation is above 1, the earlier turns re-sent as input on every later turn are added too.</p>
         </div>
         <div class="step">
           <span class="step-num" aria-hidden="true">2</span>
@@ -297,7 +307,7 @@
           </tbody>
         </table>
       </div>
-      <p class="footnote" style="margin-top:10px;" data-i18n="vp.compare.note">* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, and a 30-day month. KRW uses a fixed $1 = 1,400 KRW estimate. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate.</p>
+      <p class="footnote" style="margin-top:10px;" data-i18n="vp.compare.note">* Monthly figures assume 25 messages a day at 1,200 tokens each, 40% input / 60% output tokens, a 30-day month, and single-turn chats (Turns per conversation = 1, no re-sent history). KRW uses a fixed $1 = 1,400 KRW estimate. OpenAI prices are Standard short-context rates (up to 272K input tokens); Claude Haiku 5.5 is shown at its ≤100K-token prompt rate.</p>
     </section>
 
     <section class="section-block" aria-labelledby="break-title">
@@ -323,7 +333,7 @@
           </tbody>
         </table>
       </div>
-      <p class="footnote" style="margin-top:10px;" data-i18n="vp.break.note">Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month). Below the number, the API is cheaper; above it, the $20 flat plan wins.</p>
+      <p class="footnote" style="margin-top:10px;" data-i18n="vp.break.note">Messages per day at which each API model's estimated monthly cost reaches $20 (40% input / 60% output, 30-day month, single-turn chats with no re-sent history). Below the number, the API is cheaper; above it, the $20 flat plan wins.</p>
       <p class="section-lead" style="margin-top:14px;" data-i18n="vp.break.p1">At this calculator's 40% input / 60% output mix, GPT-6.2 Sol reaches $20 a month at about 197 messages a day when messages are Short (500 tokens), about 82 at Medium length (1,200 tokens), and only about 33 at Long length (3,000 tokens). Gemini Carbon gets there at about 99, 41, and 17 messages a day, Gemini Neon at about 131, 55, and 22, and the top tier — GPT-6.3 Astra and Claude Fable 5.2 — at about 50, 21, and 9.</p>
       <p class="section-lead" data-i18n="vp.break.p2">The budget tier is hard to beat: GPT-6 Luna and Claude Haiku 5.5 need about 1,634 messages a day at Medium length to reach $20, and Gemini 3.5 Flash-Lite about 343. Even at the slider's 200-message maximum with Medium messages, Luna and Haiku 5.5 cost only about $2.45 a month, and Flash-Lite about $11.66. In short, light and regular users almost always pay less with the API; the flat plan pulls ahead for heavy daily use — and top-tier models already pass $20 at Regular usage (GPT-6.3 Astra and Claude Fable 5.2: about $24.48 a month).</p>
     </section>
@@ -381,7 +391,7 @@
 
     <section class="note-box" aria-labelledby="disclaimer-title">
       <h2 id="disclaimer-title" data-i18n="kp.disclaimer.title">Please note</h2>
-      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, cached input, and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching.</p>
+      <p data-i18n="kp.disclaimer.body">Every number on this page is an estimate, not a quote. Token counts vary by language — Korean text can use more tokens per character than English — and real bills depend on model choice, prompt-caching discounts (not modeled), turns per chat (earlier turns are re-sent as input), and output length. Prices were checked against the official OpenAI, Anthropic, and Google pricing pages in December 2026 (Updated Dec 2026). Always check the provider's official pricing page before subscribing or switching.</p>
     </section>
 
     <section class="section-block" aria-labelledby="related-title">
