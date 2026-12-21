@@ -90,8 +90,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .brand img { width: 30px; height: 30px; border-radius: 8px; }
 .site-nav {
-  order: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%;
-  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+  order: 3; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; width: 100%;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 16px; padding: 3px;
 }
 .site-nav a {
   display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 8px;

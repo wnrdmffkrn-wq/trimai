@@ -18,14 +18,23 @@ trimai-site/
 ├── claude-vs-gpt-api-cost.html # Claude vs ChatGPT vs Gemini API 비용 비교 랜딩 (요금 비교표 + $20 손익분기 + FAQ 8개)
 ├── clean/index.html        # 짧은 주소 .../trimai/clean → clean.html 자동 리다이렉트
 ├── cost/index.html         # 짧은 주소 .../trimai/cost → cost.html 자동 리다이렉트
+├── affiliate-disclosure.html   # 제휴·광고 고지 전문 (영/한)
+├── privacy.html            # 개인정보처리방침 (영/한)
 ├── assets/
 │   ├── style.css           # 공용 스타일 (라이트/다크 자동, 인디고 포인트)
+│   ├── directory.css       # 디렉터리·법적 고지 페이지용 스타일
 │   └── app.js              # 공용 스크립트 (한/영 i18n, 청소기, 계산기, 클립보드)
+├── data/                   # 디렉터리 데이터(JSON): tools·models·categories·comparisons·sources
+├── scripts/                # build_directory.py(생성기), check_links.py(내부 링크 검사)
+├── tools/                  # [자동 생성] AI 도구 디렉터리(허브·카테고리·툴·비교)
+├── models/                 # [자동 생성] API 모델 가격표·모델 비교
+├── go/                     # [자동 생성] 외부 이동 스텁(noindex, 현재는 공식 페이지로 리다이렉트)
+├── llms.txt                # [자동 생성] AI 검색용 사이트 요약
 ├── favicon.svg             # 사이트 아이콘 (인디고 타일 + 트림 마크)
 ├── apple-touch-icon.png    # iOS 홈 화면 아이콘 (180×180)
 ├── og-image.png            # OpenGraph/Twitter 공유 카드 이미지 (1200×630)
 ├── robots.txt              # 크롤링 허용 + 사이트맵 주소
-├── sitemap.xml             # 5개 페이지 사이트맵
+├── sitemap.xml             # 전체 페이지 사이트맵(정적 7 + 디렉터리 41 = 48 URL)
 └── README.md
 ```
 
@@ -109,7 +118,8 @@ git add -A && git commit -m "Update TrimAI site" && git push origin main
 | `claude-vs-gpt-api-cost.html` | `canonical`, `og:url`, `og:image`, `twitter:image`, JSON-LD(`WebApplication`·`BreadcrumbList`·`FAQPage`) |
 | `clean/index.html`, `cost/index.html` | 리다이렉트 대상 절대 주소(리다이렉트 URL·canonical) |
 | `robots.txt` | `Sitemap:` 주소 |
-| `sitemap.xml` | `<loc>` 5개 |
+| `sitemap.xml` | 전체 `<loc>` (scripts/build_directory.py가 생성) |
+| `data/*.json`, `scripts/*.py`, `tools/`, `models/`, `go/`, `llms.txt` | 생성기 `--base` 기본값(`https://wnrdmffkrn-wq.github.io/trimai/`)으로 만든 절대 주소 |
 
 치환 예시 (저장소 루트에서):
 
@@ -143,7 +153,7 @@ grep -rl "https://wnrdmffkrn-wq.github.io/trimai" . | xargs sed -i 's#https://wn
 
 ## 6. Google AdSense 체크리스트 (방문자가 쌓인 뒤)
 
-- [ ] **개인정보처리방침 페이지** 준비 — AdSense 승인에 사실상 필수입니다. `privacy.html`을 만들어 쿠키·제3자 광고(Google AdSense) 고지, 문의 이메일을 적고 전 페이지 푸터에 링크하세요. *(현재 사이트에는 아직 없음)*
+- [ ] **개인정보처리방침 페이지** 준비 — AdSense 승인에 사실상 필수입니다. `privacy.html`(2026-12-21 추가)에 쿠키·분석 도구 미사용·제휴 링크 시 제3자 쿠키 가능성·문의 이메일을 적어 두었고, 전 페이지 푸터에 링크했습니다. AdSense를 붙이면 `privacy.html`에 Google 광고 쿠키 고지를 추가하세요.
 - [ ] 사이트 심사 신청: https://adsense.google.com → 사이트 추가 → `wnrdmffkrn-wq.github.io` (또는 커스텀 도메인) → 결제 정보·세금 정보 입력
 - [ ] 승인 후 `ca-pub-XXXXXXXXXXXXXXXX`으로 시작하는 **광고 코드 스니펫**을 각 페이지 `<head>`에 추가
 - [ ] 광고 지면 배치: 예) `index.html` 도구 아래, `clean.html` FAQ 상단, `cost.html` 요금표 아래
@@ -159,3 +169,20 @@ grep -rl "https://wnrdmffkrn-wq.github.io/trimai" . | xargs sed -i 's#https://wn
 - **문구 수정**: 화면 문구는 HTML 본문(영어 기본값)과 `assets/app.js`의 `I18N`(`en`/`ko`)에 한 쌍으로 들어 있습니다. 한쪽만 고치면 언어 전환 시 어긋나므로 둘 다 바꿔 주세요. `data-i18n="키"`로 연결되어 있습니다.
 - **오프라인 동작**: 외부 폰트·CDN·분석 스크립트를 쓰지 않아 `file://`로 열어도 그대로 동작합니다(복사는 클립보드 권한이 되는 https에서 가장 매끄럽습니다).
 - **색상 토큰**: `assets/style.css` 맨 위 `:root`(라이트)와 `@media (prefers-color-scheme: dark)`(다크)에 모여 있습니다. 인디고 포인트 `--accent: #4F46E5`.
+
+---
+
+## 8. AI 도구·API 가격 디렉터리 (자동 생성)
+
+`data/*.json`을 원천으로 `scripts/build_directory.py`가 정적 HTML을 만듭니다(파이썬 표준 라이브러리만 사용, 네트워크 요청 없음).
+
+```bash
+cd trimai-site
+python3 scripts/build_directory.py   # tools/ models/ go/ sitemap.xml llms.txt 재생성
+python3 scripts/check_links.py       # 내부 링크·canonical 검사 (0 errors 확인)
+```
+
+- **생성 페이지**: `tools/`(허브) + 카테고리 6 + 툴 18 + 툴 비교 2 + `models/`(허브) + 모델 9 + 모델 비교 4 = 41개 색인 URL. `go/<slug>/` 18개는 `noindex,nofollow` 리다이렉트 스텁.
+- **수익화 상태(2026-12-21)**: 아직 어떤 제휴 프로그램에도 신청·승인 전이므로 `data/tools.json`의 모든 `affiliate.affiliate_url`은 `null`입니다. `/go/<slug>/`는 각 서비스의 공식 가격 페이지로 연결되는 **일반 공식 링크**이며, 툴 페이지·고지 배너·`affiliate-disclosure.html`에 “제휴 링크 미연결, 수수료 없음”을 명시합니다. 승인된 제휴 링크가 생기면 해당 툴의 `affiliate_url`만 채우고 다시 생성하면 `rel="sponsored nofollow"`와 제휴 고지로 자동 전환됩니다.
+- **가격**: `pricing.price_verified_at`이 있는 경우에만 표시하며, 없는 툴은 “Price not yet verified”로 표시합니다.
+- **스타일**: 생성 페이지는 `assets/style.css` + `assets/directory.css`를 링크합니다(인라인 CSS 없음).

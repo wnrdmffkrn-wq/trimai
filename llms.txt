@@ -1,0 +1,49 @@
+# TrimAI
+
+> Free AI text cleaner, AI cost calculator and price-verified directory of AI writing and content tools (English/Korean).
+
+Updated: 2026-12-21
+
+## Calculators
+- [AI Cost Calculator](https://wnrdmffkrn-wq.github.io/trimai/cost.html): ChatGPT Plus / Claude Pro $20 vs API pricing for your usage.
+- [AI text cleaner](https://wnrdmffkrn-wq.github.io/trimai/clean.html): strip markdown from AI replies in the browser.
+- [AI tools directory](https://wnrdmffkrn-wq.github.io/trimai/tools/): AI writing, SEO, voice, video, presentation, automation and newsletter tools compared by price and vendor affiliate program terms.
+
+## API models
+- [All models](https://wnrdmffkrn-wq.github.io/trimai/models/): list prices per 1M tokens, cost per 1,000 words and $20 break-even.
+- [GPT-6 Luna](https://wnrdmffkrn-wq.github.io/trimai/models/gpt-6-luna/): $0.10/$0.50 per 1M tokens in/out (checked 2026-12-19)
+- [Claude Haiku 5.5](https://wnrdmffkrn-wq.github.io/trimai/models/claude-haiku-5-5/): $0.10/$0.50 per 1M tokens in/out (checked 2026-12-19)
+- [Gemini 3.5 Flash-Lite](https://wnrdmffkrn-wq.github.io/trimai/models/gemini-3-5-flash-lite/): $0.30/$2.50 per 1M tokens in/out (checked 2026-12-19)
+- [GPT-6.2 Sol](https://wnrdmffkrn-wq.github.io/trimai/models/gpt-6-2-sol/): $2.00/$10.00 per 1M tokens in/out (checked 2026-12-19)
+- [Claude Sonnet 5.5](https://wnrdmffkrn-wq.github.io/trimai/models/claude-sonnet-5-5/): $2.00/$10.00 per 1M tokens in/out (checked 2026-12-19)
+- [Gemini Neon](https://wnrdmffkrn-wq.github.io/trimai/models/gemini-neon/): $3.00/$15.00 per 1M tokens in/out (checked 2026-12-19)
+- [Gemini Carbon](https://wnrdmffkrn-wq.github.io/trimai/models/gemini-carbon/): $4.00/$20.00 per 1M tokens in/out (checked 2026-12-19)
+- [GPT-6.3 Astra](https://wnrdmffkrn-wq.github.io/trimai/models/gpt-6-3-astra/): $8.00/$40.00 per 1M tokens in/out (checked 2026-12-19)
+- [Claude Fable 5.2](https://wnrdmffkrn-wq.github.io/trimai/models/claude-fable-5-2/): $8.00/$40.00 per 1M tokens in/out (checked 2026-12-19)
+
+## Tools
+- [beehiiv](https://wnrdmffkrn-wq.github.io/trimai/tools/beehiiv/): Newsletter platform with growth, monetization and ad tools.
+- [ChatGPT Plus](https://wnrdmffkrn-wq.github.io/trimai/tools/chatgpt-plus/): Flat $20/month chat subscription used as the baseline in TrimAI's calculator.
+- [Claude Pro](https://wnrdmffkrn-wq.github.io/trimai/tools/claude-pro/): Flat $20/month Claude subscription compared with API pricing in TrimAI.
+- [Copy.ai](https://wnrdmffkrn-wq.github.io/trimai/tools/copy-ai/): Former AI copywriting tool, now positioned as an enterprise GTM platform.
+- [Descript](https://wnrdmffkrn-wq.github.io/trimai/tools/descript/): Edit video and podcasts by editing the transcript.
+- [ElevenLabs](https://wnrdmffkrn-wq.github.io/trimai/tools/elevenlabs/): AI voice generation, dubbing and voice agents.
+- [Fliki](https://wnrdmffkrn-wq.github.io/trimai/tools/fliki/): AI video and voiceover creation from text, scripts and blogs.
+- [Gamma](https://wnrdmffkrn-wq.github.io/trimai/tools/gamma/): AI presentations, websites and visual documents.
+- [Grammarly](https://wnrdmffkrn-wq.github.io/trimai/tools/grammarly/): Writing assistant for grammar, clarity and tone, with a free plan.
+- [Jasper](https://wnrdmffkrn-wq.github.io/trimai/tools/jasper-ai/): AI marketing copywriting platform for teams and creators.
+- [Kit (ConvertKit)](https://wnrdmffkrn-wq.github.io/trimai/tools/kit/): Email newsletter, automation and digital product tools for creators.
+- [Make](https://wnrdmffkrn-wq.github.io/trimai/tools/make/): Visual workflow automation across thousands of apps and AI tools.
+- [n8n](https://wnrdmffkrn-wq.github.io/trimai/tools/n8n/): Workflow automation with AI agents, available as cloud or self-hosted.
+- [ProWritingAid](https://wnrdmffkrn-wq.github.io/trimai/tools/prowritingaid/): Editing and style checker for long-form English writing.
+- [Surfer](https://wnrdmffkrn-wq.github.io/trimai/tools/surfer-seo/): Content optimization platform for SEO and AI-search visibility.
+- [Synthesia](https://wnrdmffkrn-wq.github.io/trimai/tools/synthesia/): AI avatar videos and training videos from text.
+- [Systeme.io](https://wnrdmffkrn-wq.github.io/trimai/tools/systeme-io/): All-in-one funnel, course and email marketing platform for solo creators.
+- [Writesonic](https://wnrdmffkrn-wq.github.io/trimai/tools/writesonic/): AI writing and SEO content platform with a 7-day free trial.
+
+## Notes
+- Prices are estimates checked against official pages; verify on the vendor's page before buying.
+- TrimAI has no affiliate links connected yet: every /go/ link is a plain official link and TrimAI earns no commission right now. If affiliate links are added, they will use rel="sponsored nofollow" and will never change rankings or price data.
+- Paid placements, if any, are always labeled Sponsored/Featured and never change rankings or price data.
+- Affiliate disclosure: https://wnrdmffkrn-wq.github.io/trimai/affiliate-disclosure.html
+- Privacy: https://wnrdmffkrn-wq.github.io/trimai/privacy.html

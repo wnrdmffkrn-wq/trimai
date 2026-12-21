@@ -1,0 +1,1100 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-21",
+  "disclosure_version": "1.0",
+  "_note": "Live directory data (2026-12-21). Affiliate program terms reflect the 2026-12-21 research in affiliate-programs-2026.md. TrimAI has NOT applied for or been approved by any affiliate program yet, so every affiliate_url is null and every outbound /go/<slug>/ link is a plain official link (no commission is earned). Tool prices stay null until verified on each official pricing page.",
+  "tools": [
+    {
+      "slug": "jasper-ai",
+      "name": "Jasper",
+      "vendor": "Jasper AI, Inc.",
+      "one_liner": "AI marketing copywriting platform for teams and creators.",
+      "one_liner_ko": "팀과 크리에이터를 위한 AI 마케팅 카피라이팅 플랫폼.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "Marketing teams shipping campaign copy",
+        "Blog and ad copy at volume"
+      ],
+      "avoid_if": [
+        "You only need occasional casual chats (a $20 chatbot plan may be cheaper)",
+        "You need Business or Enterprise plans (not commissionable)"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": false,
+        "free_trial_days": 7,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.jasper.ai/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Jasper Marketing Affiliate Program",
+        "status": "active",
+        "commission_summary": "25% of subscription for the first 12 months (30% after 100 leads + 100 conversions in 12 months)",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 14,
+        "payout_min_usd": 25,
+        "payout_methods": [
+          "PayPal",
+          "Wise"
+        ],
+        "network": "FirstPromoter",
+        "signup_url": "https://www.jasper.ai/affiliates",
+        "terms_url": "https://www.jasper.ai/legal/affiliates",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Business plans excluded. Brand-term paid search banned."
+      },
+      "scores": {
+        "value": 4,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "writesonic",
+      "name": "Writesonic",
+      "vendor": "Writesonic, Inc.",
+      "one_liner": "AI writing and SEO content platform with a 7-day free trial.",
+      "one_liner_ko": "7일 무료 체험이 있는 AI 글쓰기·SEO 콘텐츠 플랫폼.",
+      "categories": [
+        "ai-writing",
+        "content-seo"
+      ],
+      "best_for": [
+        "SEO blog drafts and marketing copy",
+        "Solo marketers who want a writing tool plus AI-search content"
+      ],
+      "avoid_if": [
+        "You need a free-forever writing tool"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": false,
+        "free_trial_days": 7,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://writesonic.com/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Writesonic Affiliate Program",
+        "status": "active",
+        "commission_summary": "20% of every payment for up to 12 months per referral (Enterprise: 20% of deal)",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 30,
+        "payout_min_usd": 50,
+        "payout_methods": [
+          "PayPal",
+          "Stripe",
+          "Wise"
+        ],
+        "network": "FirstPromoter",
+        "signup_url": "https://affiliates.writesonic.com/signup",
+        "terms_url": "https://writesonic.com/affiliate",
+        "verified_at": "2026-12-21",
+        "verification": "official+directory",
+        "affiliate_url": null,
+        "notes": "Official page says 30-day first-click cookie; directories report 60-day last-click. Confirm in dashboard. W-8BEN required for non-US."
+      },
+      "scores": {
+        "value": 4,
+        "ease": 5,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "grammarly",
+      "name": "Grammarly",
+      "vendor": "Grammarly, Inc.",
+      "one_liner": "Writing assistant for grammar, clarity and tone, with a free plan.",
+      "one_liner_ko": "문법·명료성·톤을 도와주는 글쓰기 도우미, 무료 플랜 있음.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "English writing at work and school",
+        "Rephrasing and grammar checks before publishing"
+      ],
+      "avoid_if": [
+        "You need a tool that writes full long-form articles for you"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": 7,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.grammarly.com/plans",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Grammarly Affiliate Program",
+        "status": "active",
+        "commission_summary": "$20 per paid upgrade + $0.20 per free account signup (one-time)",
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": 90,
+        "payout_min_usd": 25,
+        "payout_methods": [
+          "Bank wire (USD, non-US)",
+          "Direct deposit"
+        ],
+        "network": "Impact",
+        "signup_url": "https://www.grammarly.com/affiliates",
+        "terms_url": "https://www.grammarly.com/affiliates",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "No PayPal. Non-US affiliates are paid by bank wire in USD only."
+      },
+      "scores": {
+        "value": 4,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "prowritingaid",
+      "name": "ProWritingAid",
+      "vendor": "Orpheus Technology",
+      "one_liner": "Editing and style checker for long-form English writing.",
+      "one_liner_ko": "장문 영문 글쓰기를 위한 편집·문체 교정 도구.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "Novelists and long-form writers",
+        "Authors who want a one-time-editor feel"
+      ],
+      "avoid_if": [
+        "You only need short business emails"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://prowritingaid.com/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "ProWritingAid Affiliate Program",
+        "status": "active",
+        "commission_summary": "$20 per confirmed sale + $0.25 per verified free signup; bonuses at $1K/$4K/$10K monthly sales",
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": 30,
+        "payout_min_usd": 20,
+        "payout_methods": [
+          "Bank transfer (via Awin)"
+        ],
+        "network": "Awin",
+        "signup_url": "https://prowritingaid.com/affiliates",
+        "terms_url": "https://prowritingaid.com/affiliates",
+        "verified_at": "2026-12-21",
+        "verification": "official+directory",
+        "affiliate_url": null,
+        "notes": "Requires an Awin publisher account. Korea payout via Awin unverified."
+      },
+      "scores": {
+        "value": 3,
+        "ease": 3,
+        "support": 3
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "surfer-seo",
+      "name": "Surfer",
+      "vendor": "Surfer SEO",
+      "one_liner": "Content optimization platform for SEO and AI-search visibility.",
+      "one_liner_ko": "SEO·AI 검색 노출을 위한 콘텐츠 최적화 플랫폼.",
+      "categories": [
+        "content-seo"
+      ],
+      "best_for": [
+        "Content marketers optimizing pages against ranking data",
+        "SEO freelancers and agencies"
+      ],
+      "avoid_if": [
+        "You only write casual social posts",
+        "You want a recurring affiliate commission (the program now pays one-time CPA)"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": false,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://surferseo.com/pricing/",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Surfer Affiliate Program",
+        "status": "active",
+        "commission_summary": "75%/100%/125% CPA on the first monthly payment (tiers 0-10 / 11-50 / 51+ referrals); 15%/20%/25% on the first yearly payment",
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": 90,
+        "payout_min_usd": null,
+        "payout_methods": [
+          "PayPal",
+          "Stripe",
+          "Bank (PartnerStack)"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://surferseo.com/affiliate-program/",
+        "terms_url": "https://surferseo.com/affiliate-terms-and-conditions/",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Old 25% recurring terms are retired. NET-45 approval. No branded ads."
+      },
+      "scores": {
+        "value": 4,
+        "ease": 2,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "vendor": "ElevenLabs Inc.",
+      "one_liner": "AI voice generation, dubbing and voice agents.",
+      "one_liner_ko": "AI 음성 생성·더빙·음성 에이전트.",
+      "categories": [
+        "voice-video"
+      ],
+      "best_for": [
+        "YouTubers and podcasters",
+        "Audiobook and localization work",
+        "Developers adding voice to apps"
+      ],
+      "avoid_if": [
+        "You only need occasional text-to-speech for personal use"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://elevenlabs.io/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "ElevenLabs Affiliate Program",
+        "status": "active",
+        "commission_summary": "22% of payments for the first 12 months (11% on Business); Enterprise excluded",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": null,
+        "payout_min_usd": null,
+        "payout_methods": [
+          "PayPal",
+          "Stripe",
+          "Bank (PartnerStack)"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://elevenlabs.io/affiliates",
+        "terms_url": "https://elevenlabs.io/affiliates/terms",
+        "verified_at": "2026-12-21",
+        "verification": "official+directory",
+        "affiliate_url": null,
+        "notes": "Official guide confirms 22%/12 months and 90-day commission activation; cookie days and minimum payout not published by ElevenLabs (90 days / $25 reported by directories). No Google Ads."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 5,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "synthesia",
+      "name": "Synthesia",
+      "vendor": "Synthesia Limited",
+      "one_liner": "AI avatar videos and training videos from text.",
+      "one_liner_ko": "텍스트로 만드는 AI 아바타 영상·교육 영상.",
+      "categories": [
+        "voice-video"
+      ],
+      "best_for": [
+        "Training and explainer videos",
+        "Localizing video into many languages"
+      ],
+      "avoid_if": [
+        "You need cinematic AI video generation (this is avatar-style video)"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.synthesia.io/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Synthesia Affiliate Partner Program",
+        "status": "active",
+        "commission_summary": "25% of net payments on Starter and Creator plans for 12 months from first purchase",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 60,
+        "payout_min_usd": 30,
+        "payout_methods": [
+          "PayPal",
+          "Wise"
+        ],
+        "network": "Rewardful",
+        "signup_url": "https://www.synthesia.io/partners/affiliates",
+        "terms_url": "https://www.synthesia.io/partners/affiliates",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Paid monthly in the first five business days. Perks after 10 sales (free Starter for a year) and 15 sales (custom avatar)."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "fliki",
+      "name": "Fliki",
+      "vendor": "Nine Thirty Five LLC",
+      "one_liner": "AI video and voiceover creation from text, scripts and blogs.",
+      "one_liner_ko": "텍스트·스크립트·블로그를 AI 영상·음성으로 바꾸는 도구.",
+      "categories": [
+        "voice-video"
+      ],
+      "best_for": [
+        "Faceless YouTube and short-form videos",
+        "Blog-to-video repurposing"
+      ],
+      "avoid_if": [
+        "You need a full avatar presenter"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://fliki.ai/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Friends of Fliki Affiliate Program",
+        "status": "active",
+        "commission_summary": "30% of payments for 12 months from each referred customer's first payment",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 30,
+        "payout_min_usd": 50,
+        "payout_methods": [
+          "Wise",
+          "PayPal"
+        ],
+        "network": "Rewardful",
+        "signup_url": "https://affiliates.fliki.ai/signup",
+        "terms_url": "https://fliki.ai/affiliate-program/terms",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Official terms say 12 months, not lifetime. No paid ads, no coupon sites."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 5,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "descript",
+      "name": "Descript",
+      "vendor": "Descript, Inc.",
+      "one_liner": "Edit video and podcasts by editing the transcript.",
+      "one_liner_ko": "전사본을 편집하면 영상·팟캐스트가 편집되는 도구.",
+      "categories": [
+        "voice-video"
+      ],
+      "best_for": [
+        "Podcasters and YouTube editors",
+        "Turning recordings into clips and transcripts"
+      ],
+      "avoid_if": [
+        "You only need text-to-speech"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.descript.com/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Descript Affiliate Program",
+        "status": "active",
+        "commission_summary": "$25 one-time per new qualifying subscription (Creator/Pro)",
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": 30,
+        "payout_min_usd": 0,
+        "payout_methods": [
+          "PayPal",
+          "Stripe"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://www.descript.com/affiliate",
+        "terms_url": "https://www.descript.com/affiliate-terms",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "No minimum payout. Annual cap $100,000 per affiliate."
+      },
+      "scores": {
+        "value": 3,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "gamma",
+      "name": "Gamma",
+      "vendor": "Gamma Tech, Inc.",
+      "one_liner": "AI presentations, websites and visual documents.",
+      "one_liner_ko": "AI 프레젠테이션·웹사이트·시각 문서.",
+      "categories": [
+        "presentations"
+      ],
+      "best_for": [
+        "Fast slide decks from a prompt or outline",
+        "Pitching and internal reports"
+      ],
+      "avoid_if": [
+        "You need slide-by-slide pixel-perfect PowerPoint control"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://gamma.app/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Gamma Partner Program",
+        "status": "active",
+        "commission_summary": "25% revenue share on the first 12 months of paid subscription",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 60,
+        "payout_min_usd": 5,
+        "payout_methods": [
+          "PayPal",
+          "Stripe",
+          "Bank (PartnerStack)"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://gammaapp.partnerstack.com/?group=affiliates",
+        "terms_url": "https://partners-jh3zj6f.gamma.site/faq",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Non-English promotion allowed. Approval usually 5-10 business days. No brand bidding."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "make",
+      "name": "Make",
+      "vendor": "Celonis, Inc.",
+      "one_liner": "Visual workflow automation across thousands of apps and AI tools.",
+      "one_liner_ko": "수천 개 앱과 AI 도구를 연결하는 비주얼 자동화 플랫폼.",
+      "categories": [
+        "automation"
+      ],
+      "best_for": [
+        "Connecting AI writing tools to sheets, email and CRMs",
+        "No-code automation consultants"
+      ],
+      "avoid_if": [
+        "You only connect two apps occasionally"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": 14,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.make.com/en/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Make Affiliate Program",
+        "status": "active",
+        "commission_summary": "35% of subscription payments for 12 months after registration",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 30,
+        "payout_min_usd": 100,
+        "payout_methods": [
+          "Wise"
+        ],
+        "network": "Direct",
+        "signup_url": "https://www.make.com/affiliate",
+        "terms_url": "https://www.make.com/affiliate",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Requires 3 unique paying users AND $100 minimum, Wise only. No retroactive attribution."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "n8n",
+      "name": "n8n",
+      "vendor": "n8n GmbH",
+      "one_liner": "Workflow automation with AI agents, available as cloud or self-hosted.",
+      "one_liner_ko": "AI 에이전트까지 다루는 워크플로 자동화(클라우드·셀프호스팅).",
+      "categories": [
+        "automation"
+      ],
+      "best_for": [
+        "Builders who want AI agent workflows",
+        "Teams already comfortable with APIs"
+      ],
+      "avoid_if": [
+        "You need only a simple two-app zap"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://n8n.io/pricing/",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "n8n Cloud Affiliate Partner Program",
+        "status": "active",
+        "commission_summary": "30% of net n8n Cloud revenue for 12 months",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": null,
+        "payout_min_usd": 100,
+        "payout_methods": [
+          "PayPal"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://n8n.io/affiliates/",
+        "terms_url": "https://n8n.io/affiliates/",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Minimum EUR 100. No paid ads of any kind. Self-hosted/Enterprise excluded."
+      },
+      "scores": {
+        "value": 4,
+        "ease": 3,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "kit",
+      "name": "Kit (ConvertKit)",
+      "vendor": "Kit, Inc.",
+      "one_liner": "Email newsletter, automation and digital product tools for creators.",
+      "one_liner_ko": "크리에이터를 위한 이메일 뉴스레터·자동화·디지털 상품 도구.",
+      "categories": [
+        "newsletter-creator"
+      ],
+      "best_for": [
+        "Creators running a newsletter and digital products",
+        "Solo businesses building an email list"
+      ],
+      "avoid_if": [
+        "You need a website builder first (pair it with another tool)"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://kit.com/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Kit Affiliate Program",
+        "status": "active",
+        "commission_summary": "50% of each referral's revenue for the first 12 months; 10-20% recurring tail at Bronze-Silver-Gold tiers",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 90,
+        "payout_min_usd": 5,
+        "payout_methods": [
+          "PayPal",
+          "Stripe",
+          "Bank (PartnerStack)"
+        ],
+        "network": "PartnerStack",
+        "signup_url": "https://kit.com/affiliate",
+        "terms_url": "https://kit.com/affiliate-tos",
+        "verified_at": "2026-12-21",
+        "verification": "official+directory",
+        "affiliate_url": null,
+        "notes": "Approval 2-3 business days. Payout around the 13th after a 31-day hold. Zero tolerance for brand bidding."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "beehiiv",
+      "name": "beehiiv",
+      "vendor": "beehiiv, Inc.",
+      "one_liner": "Newsletter platform with growth, monetization and ad tools.",
+      "one_liner_ko": "성장·수익화·광고 도구를 갖춘 뉴스레터 플랫폼.",
+      "categories": [
+        "newsletter-creator"
+      ],
+      "best_for": [
+        "Newsletter operators who want built-in monetization",
+        "Creators growing a paid publication"
+      ],
+      "avoid_if": [
+        "You only need a simple contact form"
+      ],
+      "pricing": {
+        "model": "freemium",
+        "free_plan": true,
+        "free_trial_days": 14,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Verify current plans on the official pricing page.",
+        "price_source_url": "https://www.beehiiv.com/pricing",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "beehiiv Partner Program",
+        "status": "active",
+        "commission_summary": "50% of referred revenue for 12 months (55% Silver, 60% Gold with volume); up to $15,000 per customer",
+        "recurring": true,
+        "recurring_months": 12,
+        "cookie_days": 60,
+        "payout_min_usd": null,
+        "payout_methods": [
+          "Bank (Stripe Express via Dub)",
+          "Stablecoin (USDC via Dub)"
+        ],
+        "network": "Dub",
+        "signup_url": "https://www.beehiiv.com/partners",
+        "terms_url": "https://www.beehiiv.com/partner-terms",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "First-click attribution. Referred users get a 14-day trial + 20% off 3 months. No Google/Bing search ads."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 4,
+        "support": 4
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "systeme-io",
+      "name": "Systeme.io",
+      "vendor": "Systeme.io",
+      "one_liner": "All-in-one funnel, course and email marketing platform for solo creators.",
+      "one_liner_ko": "1인 크리에이터를 위한 퍼널·코스·이메일 마케팅 올인원.",
+      "categories": [
+        "newsletter-creator"
+      ],
+      "best_for": [
+        "Selling an online course or lead magnet",
+        "Low-cost funnel building"
+      ],
+      "avoid_if": [
+        "You need an enterprise marketing suite"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": true,
+        "free_trial_days": 0,
+        "starts_at_usd_monthly": 17,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [
+          {
+            "name": "Startup",
+            "monthly_usd": 17
+          },
+          {
+            "name": "Webinar",
+            "monthly_usd": 47
+          },
+          {
+            "name": "Unlimited",
+            "monthly_usd": 97
+          }
+        ],
+        "price_note": "List prices shown on systeme.io's official affiliate page (Dec 2026). Confirm current plans on systeme.io before subscribing.",
+        "price_source_url": "https://systeme.io/affiliate-program",
+        "price_verified_at": "2026-12-21"
+      },
+      "affiliate": {
+        "program": "systeme.io Affiliate Program",
+        "status": "active",
+        "commission_summary": "60% lifetime recurring on every subscription payment",
+        "recurring": true,
+        "recurring_months": 0,
+        "cookie_days": 365,
+        "payout_min_usd": 30,
+        "payout_methods": [
+          "PayPal",
+          "Bank transfer"
+        ],
+        "network": "Direct",
+        "signup_url": "https://systeme.io/affiliate-program",
+        "terms_url": "https://systeme.io/affiliate-agreement",
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Lifetime attribution after free signup (email-tagged). Paid on the 10th after a 30-day hold. No application required."
+      },
+      "scores": {
+        "value": 5,
+        "ease": 5,
+        "support": 3
+      },
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "vendor": "OpenAI",
+      "one_liner": "Flat $20/month chat subscription used as the baseline in TrimAI's calculator.",
+      "one_liner_ko": "TrimAI 계산기의 기준이 되는 월 $20 정액 채팅 구독.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "Everyday chat, voice and image generation",
+        "People who rarely use API keys"
+      ],
+      "avoid_if": [
+        "You send very high daily volume (API may be cheaper — run the calculator)"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": true,
+        "free_trial_days": 0,
+        "starts_at_usd_monthly": 20,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [
+          {
+            "name": "Plus",
+            "monthly_usd": 20
+          }
+        ],
+        "price_note": "Baseline flat plan used in the calculator.",
+        "price_source_url": "https://openai.com/chatgpt/pricing/",
+        "price_verified_at": "2026-12-19"
+      },
+      "affiliate": {
+        "program": null,
+        "status": "none",
+        "commission_summary": null,
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": null,
+        "payout_min_usd": null,
+        "payout_methods": [],
+        "network": null,
+        "signup_url": null,
+        "terms_url": null,
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "OpenAI has no consumer pay-per-sale affiliate program (as of 2026-10)."
+      },
+      "scores": null,
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "claude-pro",
+      "name": "Claude Pro",
+      "vendor": "Anthropic",
+      "one_liner": "Flat $20/month Claude subscription compared with API pricing in TrimAI.",
+      "one_liner_ko": "TrimAI에서 API 가격과 비교하는 월 $20 Claude 구독.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "Long-form writing and reasoning in the Claude app",
+        "Users who want a flat monthly bill"
+      ],
+      "avoid_if": [
+        "You only need occasional API calls for a product"
+      ],
+      "pricing": {
+        "model": "subscription",
+        "free_plan": true,
+        "free_trial_days": 0,
+        "starts_at_usd_monthly": 20,
+        "starts_at_usd_annual_monthly": 17,
+        "plans": [
+          {
+            "name": "Pro (monthly)",
+            "monthly_usd": 20
+          },
+          {
+            "name": "Pro (annual, per month)",
+            "monthly_usd": 17
+          }
+        ],
+        "price_note": "Baseline flat plan used in the calculator.",
+        "price_source_url": "https://www.anthropic.com/pricing",
+        "price_verified_at": "2026-12-19"
+      },
+      "affiliate": {
+        "program": null,
+        "status": "none",
+        "commission_summary": null,
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": null,
+        "payout_min_usd": null,
+        "payout_methods": [],
+        "network": null,
+        "signup_url": null,
+        "terms_url": null,
+        "verified_at": "2026-12-21",
+        "verification": "official",
+        "affiliate_url": null,
+        "notes": "Anthropic has no consumer pay-per-sale affiliate program (as of 2026-10)."
+      },
+      "scores": null,
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    },
+    {
+      "slug": "copy-ai",
+      "name": "Copy.ai",
+      "vendor": "Copy.ai (Fullcast)",
+      "one_liner": "Former AI copywriting tool, now positioned as an enterprise GTM platform.",
+      "one_liner_ko": "과거 AI 카피라이팅 도구, 현재는 엔터프라이즈 GTM 플랫폼.",
+      "categories": [
+        "ai-writing"
+      ],
+      "best_for": [
+        "Enterprise GTM teams (sales-led demo)"
+      ],
+      "avoid_if": [
+        "You want a self-serve affiliate-friendly writing tool",
+        "You found an old '45% recurring' affiliate claim (program is closed)"
+      ],
+      "pricing": {
+        "model": "enterprise",
+        "free_plan": false,
+        "free_trial_days": null,
+        "starts_at_usd_monthly": null,
+        "starts_at_usd_annual_monthly": null,
+        "plans": [],
+        "price_note": "Demo-led sales.",
+        "price_source_url": "https://www.copy.ai/",
+        "price_verified_at": null
+      },
+      "affiliate": {
+        "program": "Copy.ai Affiliate Program",
+        "status": "closed",
+        "commission_summary": "Formerly 45% recurring for 12 months; program page returns 404 (2026-11-12)",
+        "recurring": false,
+        "recurring_months": 0,
+        "cookie_days": 60,
+        "payout_min_usd": null,
+        "payout_methods": [],
+        "network": null,
+        "signup_url": null,
+        "terms_url": null,
+        "verified_at": "2026-12-21",
+        "verification": "official+directory",
+        "affiliate_url": null,
+        "notes": "Do not list as active. Kept to show status field handling."
+      },
+      "scores": null,
+      "sponsored": {
+        "tier": null,
+        "start": null,
+        "end": null
+      },
+      "last_reviewed": "2026-12-21",
+      "next_review": "2027-01-20"
+    }
+  ]
+}

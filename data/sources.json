@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sources": [
+    { "id": "openai-pricing", "label": "OpenAI API Pricing", "url": "https://openai.com/api/pricing/", "kind": "api-pricing", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "anthropic-pricing", "label": "Anthropic API Pricing", "url": "https://www.anthropic.com/pricing", "kind": "api-pricing", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "gemini-pricing", "label": "Google Gemini API Pricing", "url": "https://ai.google.dev/gemini-api/docs/pricing", "kind": "api-pricing", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "jasper-pricing", "label": "Jasper Pricing", "url": "https://www.jasper.ai/pricing", "kind": "tool-pricing", "tool_slug": "jasper-ai", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "writesonic-pricing", "label": "Writesonic Pricing", "url": "https://writesonic.com/pricing", "kind": "tool-pricing", "tool_slug": "writesonic", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "elevenlabs-pricing", "label": "ElevenLabs Pricing", "url": "https://elevenlabs.io/pricing", "kind": "tool-pricing", "tool_slug": "elevenlabs", "last_hash": null, "last_checked": null, "last_changed": null },
+    { "id": "jasper-affiliate-terms", "label": "Jasper Affiliate Agreement", "url": "https://www.jasper.ai/legal/affiliates", "kind": "affiliate-terms", "tool_slug": "jasper-ai", "last_hash": null, "last_checked": null, "last_changed": null }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "comparisons": [
+    {
+      "a": "jasper-ai",
+      "b": "writesonic",
+      "verdict_en": "Pick Jasper if your team writes campaign and ad copy at volume and you value the larger brand and team workflow. Pick Writesonic if you are a solo marketer who wants a lower entry price, a 7-day trial and SEO-focused content. Both pay a 12-month recurring commission; verify current plan prices on each official page.",
+      "description": "Jasper vs Writesonic: compare pricing, free trials, best-fit use cases and affiliate terms (Dec 2026)."
+    },
+    {
+      "a": "elevenlabs",
+      "b": "fliki",
+      "verdict_en": "Pick ElevenLabs for the highest-quality AI voices, dubbing and voice agents. Pick Fliki if you want to turn scripts or blog posts into finished faceless videos with voiceover in one tool. Both offer 12-month recurring affiliate commissions (22% and 30%).",
+      "description": "ElevenLabs vs Fliki: AI voice quality vs built-in video creation — pricing and best fit compared."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-21",
+  "fx_krw": 1400,
+  "fx_note": "Estimate only; $1 = 1,400 KRW fixed for display.",
+  "assumption": { "input_share": 0.4, "output_share": 0.6, "days_per_month": 30, "words_per_1000_tokens": 750 },
+  "subscription_compare": { "name": "ChatGPT Plus / Claude Pro", "flat_usd_month": 20 },
+  "models": [
+    { "slug": "gpt-6-luna", "name": "GPT-6 Luna", "provider": "OpenAI", "in_per_mtok": 0.10, "out_per_mtok": 0.50, "source_url": "https://openai.com/api/pricing/", "verified_at": "2026-12-19", "notes": "Standard short-context rates (up to 272K input tokens)." },
+    { "slug": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "provider": "Anthropic", "in_per_mtok": 0.10, "out_per_mtok": 0.50, "source_url": "https://www.anthropic.com/pricing", "verified_at": "2026-12-19", "notes": "Rate for prompts up to 100,000 tokens." },
+    { "slug": "gemini-3-5-flash-lite", "name": "Gemini 3.5 Flash-Lite", "provider": "Google", "in_per_mtok": 0.30, "out_per_mtok": 2.50, "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "verified_at": "2026-12-19", "notes": "Paid-tier list price." },
+    { "slug": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "provider": "OpenAI", "in_per_mtok": 2.00, "out_per_mtok": 10.00, "source_url": "https://openai.com/api/pricing/", "verified_at": "2026-12-19", "notes": "Standard short-context rates." },
+    { "slug": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "provider": "Anthropic", "in_per_mtok": 2.00, "out_per_mtok": 10.00, "source_url": "https://www.anthropic.com/pricing", "verified_at": "2026-12-19", "notes": "" },
+    { "slug": "gemini-neon", "name": "Gemini Neon", "provider": "Google", "in_per_mtok": 3.00, "out_per_mtok": 15.00, "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "verified_at": "2026-12-19", "notes": "" },
+    { "slug": "gemini-carbon", "name": "Gemini Carbon", "provider": "Google", "in_per_mtok": 4.00, "out_per_mtok": 20.00, "source_url": "https://ai.google.dev/gemini-api/docs/pricing", "verified_at": "2026-12-19", "notes": "" },
+    { "slug": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "provider": "OpenAI", "in_per_mtok": 8.00, "out_per_mtok": 40.00, "source_url": "https://openai.com/api/pricing/", "verified_at": "2026-12-19", "notes": "" },
+    { "slug": "claude-fable-5-2", "name": "Claude Fable 5.2", "provider": "Anthropic", "in_per_mtok": 8.00, "out_per_mtok": 40.00, "source_url": "https://www.anthropic.com/pricing", "verified_at": "2026-12-19", "notes": "" }
+  ],
+  "comparison_pairs": [
+    ["claude-haiku-5-5", "gpt-6-luna"],
+    ["claude-sonnet-5-5", "gpt-6-2-sol"],
+    ["gemini-neon", "gpt-6-2-sol"],
+    ["claude-fable-5-2", "gpt-6-3-astra"]
+  ]
+}

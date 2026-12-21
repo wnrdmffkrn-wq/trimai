@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "categories": [
+    { "id": "ai-writing", "slug": "ai-writing", "name": "AI Writing & Copy", "name_ko": "AI 글쓰기·카피", "description": "Writing, copywriting and editing tools compared by price.", "description_ko": "가격으로 비교하는 AI 글쓰기·카피·교정 도구.", "order": 1 },
+    { "id": "content-seo", "slug": "content-seo", "name": "SEO & Content Optimization", "name_ko": "SEO·콘텐츠 최적화", "description": "Tools that optimize content for search and AI answers.", "description_ko": "검색·AI 답변에 맞게 콘텐츠를 최적화하는 도구.", "order": 2 },
+    { "id": "voice-video", "slug": "voice-video", "name": "Voice & Video", "name_ko": "음성·영상", "description": "Voice, avatar video and editing tools for creators.", "description_ko": "크리에이터를 위한 음성·아바타 영상·편집 도구.", "order": 3 },
+    { "id": "presentations", "slug": "presentations", "name": "Presentations", "name_ko": "프레젠테이션", "description": "AI tools for slides, decks and visual documents.", "description_ko": "슬라이드·발표자료·시각 문서를 만드는 AI 도구.", "order": 4 },
+    { "id": "automation", "slug": "automation", "name": "Automation", "name_ko": "자동화", "description": "Workflow automation that connects AI tools to the rest of your stack.", "description_ko": "AI 도구를 업무 흐름에 연결하는 자동화 플랫폼.", "order": 5 },
+    { "id": "newsletter-creator", "slug": "newsletter-creator", "name": "Newsletter & Creator", "name_ko": "뉴스레터·크리에이터", "description": "Email, newsletter and funnel platforms for solo creators.", "description_ko": "1인 크리에이터를 위한 이메일·뉴스레터·퍼널 플랫폼.", "order": 6 }
+  ]
+}
