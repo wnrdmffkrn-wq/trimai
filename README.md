@@ -183,6 +183,6 @@ python3 scripts/check_links.py       # 내부 링크·canonical 검사 (0 errors
 ```
 
 - **생성 페이지**: `tools/`(허브) + 카테고리 6 + 툴 18 + 툴 비교 2 + `models/`(허브) + 모델 9 + 모델 비교 4 = 41개 색인 URL. `go/<slug>/` 18개는 `noindex,nofollow` 리다이렉트 스텁.
-- **수익화 상태(2026-12-21)**: 아직 어떤 제휴 프로그램에도 신청·승인 전이므로 `data/tools.json`의 모든 `affiliate.affiliate_url`은 `null`입니다. `/go/<slug>/`는 각 서비스의 공식 가격 페이지로 연결되는 **일반 공식 링크**이며, 툴 페이지·고지 배너·`affiliate-disclosure.html`에 “제휴 링크 미연결, 수수료 없음”을 명시합니다. 승인된 제휴 링크가 생기면 해당 툴의 `affiliate_url`만 채우고 다시 생성하면 `rel="sponsored nofollow"`와 제휴 고지로 자동 전환됩니다.
+- **수익화 상태(2026-12-22)**: 승인된 제휴 링크는 **2개 도구(`systeme-io`, `fliki`)**에만 연결되어 있습니다(`data/tools.json`의 해당 `affiliate.affiliate_url`만 채움). 나머지 16개 도구는 `affiliate_url: null`이며 `/go/<slug>/`는 각 서비스의 공식 가격 페이지로 연결되는 **일반 공식 링크**(수수료 없음)입니다. 제휴 2곳은 `/go/<slug>/` 리다이렉트가 제휴 추적 URL로 이동하고, 툴 페이지·카드·비교 페이지에 “Affiliate link” 배지·제휴 고지·`rel="sponsored nofollow noopener"`가 반영되며, `affiliate-disclosure.html`·`privacy.html`·푸터 고지도 제휴 활성 상태에 맞춰 갱신했습니다. `systeme-io`의 가격 출처는 공식 가격 페이지(`https://systeme.io/pricing`, 2026-12-22 HTTP 200 확인)로 수정했습니다.
 - **가격**: `pricing.price_verified_at`이 있는 경우에만 표시하며, 없는 툴은 “Price not yet verified”로 표시합니다.
 - **스타일**: 생성 페이지는 `assets/style.css` + `assets/directory.css`를 링크합니다(인라인 CSS 없음).

@@ -2,7 +2,7 @@
 
 > Free AI text cleaner, AI cost calculator and price-verified directory of AI writing and content tools (English/Korean).
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 
 ## Calculators
 - [AI Cost Calculator](https://wnrdmffkrn-wq.github.io/trimai/cost.html): ChatGPT Plus / Claude Pro $20 vs API pricing for your usage.
@@ -43,7 +43,7 @@ Updated: 2026-12-21
 
 ## Notes
 - Prices are estimates checked against official pages; verify on the vendor's page before buying.
-- TrimAI has no affiliate links connected yet: every /go/ link is a plain official link and TrimAI earns no commission right now. If affiliate links are added, they will use rel="sponsored nofollow" and will never change rankings or price data.
+- TrimAI currently has affiliate links for these tools only: fliki, systeme-io. Their /go/ links go to the vendor's affiliate tracking URL and use rel="sponsored nofollow". Every other /go/ link is a plain official link and TrimAI earns no commission from it. Affiliate links never change rankings or price data.
 - Paid placements, if any, are always labeled Sponsored/Featured and never change rankings or price data.
 - Affiliate disclosure: https://wnrdmffkrn-wq.github.io/trimai/affiliate-disclosure.html
 - Privacy: https://wnrdmffkrn-wq.github.io/trimai/privacy.html

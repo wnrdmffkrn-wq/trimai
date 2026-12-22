@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "disclosure_version": "1.0",
-  "_note": "Live directory data (2026-12-21). Affiliate program terms reflect the 2026-12-21 research in affiliate-programs-2026.md. TrimAI has NOT applied for or been approved by any affiliate program yet, so every affiliate_url is null and every outbound /go/<slug>/ link is a plain official link (no commission is earned). Tool prices stay null until verified on each official pricing page.",
+  "_note": "Live directory data (2026-12-22). Affiliate program terms reflect the 2026-12-21 research. TrimAI has approved affiliate tracking links for 2 tools only (systeme-io, fliki); every other tool has affiliate_url null and its /go/<slug>/ link is a plain official link (no commission is earned). Tool prices stay null until verified on each official pricing page.",
   "tools": [
     {
       "slug": "jasper-ai",
@@ -474,7 +474,7 @@
         "terms_url": "https://fliki.ai/affiliate-program/terms",
         "verified_at": "2026-12-21",
         "verification": "official",
-        "affiliate_url": null,
+        "affiliate_url": "https://fliki.ai?via=wh-jeon",
         "notes": "Official terms say 12 months, not lifetime. No paid ads, no coupon sites."
       },
       "scores": {
@@ -487,7 +487,7 @@
         "start": null,
         "end": null
       },
-      "last_reviewed": "2026-12-21",
+      "last_reviewed": "2026-12-22",
       "next_review": "2027-01-20"
     },
     {
@@ -886,9 +886,9 @@
             "monthly_usd": 97
           }
         ],
-        "price_note": "List prices shown on systeme.io's official affiliate page (Dec 2026). Confirm current plans on systeme.io before subscribing.",
-        "price_source_url": "https://systeme.io/affiliate-program",
-        "price_verified_at": "2026-12-21"
+        "price_note": "List prices (Free; Startup $17/mo, Webinar $47/mo, Unlimited $97/mo) checked on systeme.io's official pricing page on 2026-12-22. Confirm current plans on systeme.io before subscribing.",
+        "price_source_url": "https://systeme.io/pricing",
+        "price_verified_at": "2026-12-22"
       },
       "affiliate": {
         "program": "systeme.io Affiliate Program",
@@ -907,7 +907,7 @@
         "terms_url": "https://systeme.io/affiliate-agreement",
         "verified_at": "2026-12-21",
         "verification": "official",
-        "affiliate_url": null,
+        "affiliate_url": "https://systeme.io/?sa=sa02893538438639f42176ab0a18ae4dd18082e29c",
         "notes": "Lifetime attribution after free signup (email-tagged). Paid on the 10th after a 30-day hold. No application required."
       },
       "scores": {
@@ -920,7 +920,7 @@
         "start": null,
         "end": null
       },
-      "last_reviewed": "2026-12-21",
+      "last_reviewed": "2026-12-22",
       "next_review": "2027-01-20"
     },
     {

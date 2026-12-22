@@ -47,14 +47,15 @@ STATIC_PAGES = [
 ]
 
 DISC_BANNER_NONE = (
-    '<div class="disclosure" role="note"><strong>How we make money:</strong> TrimAI has no affiliate links '
-    'connected yet — every outbound link on this page goes to the official vendor website. Some links may become '
-    'affiliate links in the future; if you sign up through one, TrimAI may earn a commission at no extra cost to '
-    'you. Commissions never change our rankings or the prices we show. Prices are checked against official pages '
-    'and dated. <a href="{base}affiliate-disclosure.html">Learn more</a><br>'
-    '<span lang="ko">수익 구조 안내: 현재 이 페이지에는 제휴 링크가 연결되어 있지 않으며, 모든 링크는 공식 사이트로 '
-    '연결됩니다. 일부 링크는 제휴 링크로 전환될 예정이며, 이를 통해 가입하시면 추가 비용 없이 TrimAI가 수수료를 받을 수 '
-    '있지만 순위와 가격은 변경되지 않습니다. 가격은 공식 페이지에서 확인한 날짜와 함께 표시합니다.</span></div>'
+    '<div class="disclosure" role="note"><strong>How we make money:</strong> This page has no affiliate links — '
+    'every outbound link on this page goes to the official vendor website and TrimAI earns no commission from it. '
+    'Other pages on TrimAI may include affiliate links; if you sign up through one, TrimAI may earn a commission at '
+    'no extra cost to you. Commissions never change our rankings or the prices we show. Prices are checked against '
+    'official pages and dated. <a href="{base}affiliate-disclosure.html">Learn more</a><br>'
+    '<span lang="ko">수익 구조 안내: 이 페이지에는 제휴 링크가 없으며, 모든 링크는 공식 사이트로 연결되고 클릭·가입으로 '
+    'TrimAI가 수수료를 받지 않습니다. TrimAI의 다른 페이지에는 제휴 링크가 있을 수 있으며, 이를 통해 가입하시면 추가 비용 '
+    '없이 TrimAI가 수수료를 받을 수 있지만 순위와 가격은 변경되지 않습니다. 가격은 공식 페이지에서 확인한 날짜와 함께 '
+    '표시합니다.</span></div>'
 )
 DISC_BANNER_AFF = (
     '<div class="disclosure" role="note"><strong>How we make money:</strong> Some links on this page are '
@@ -63,6 +64,15 @@ DISC_BANNER_AFF = (
     'and dated. <a href="{base}affiliate-disclosure.html">Learn more</a><br>'
     '<span lang="ko">수익 구조 안내: 이 페이지의 일부 링크는 제휴 링크입니다. 이를 통해 가입하시면 추가 비용 없이 '
     'TrimAI가 수수료를 받을 수 있지만 순위와 가격은 변경되지 않습니다. 가격은 공식 페이지에서 확인한 날짜와 함께 표시합니다.</span></div>'
+)
+DISC_BANNER_AFF_LIST = (
+    '<div class="disclosure" role="note"><strong>How we make money:</strong> Some tools listed on this page have '
+    'affiliate links on their TrimAI pages (marked “Affiliate link”). If you sign up through one, TrimAI may earn a '
+    'commission at no extra cost to you. Commissions never change our rankings or the prices we show. Prices are '
+    'checked against official pages and dated. <a href="{base}affiliate-disclosure.html">Learn more</a><br>'
+    '<span lang="ko">수익 구조 안내: 이 페이지에 소개된 일부 도구의 TrimAI 상세 페이지에는 제휴 링크가 있으며(‘Affiliate link’ 표시), '
+    '이를 통해 가입하시면 추가 비용 없이 TrimAI가 수수료를 받을 수 있지만 순위와 가격은 변경되지 않습니다. 가격은 공식 '
+    '페이지에서 확인한 날짜와 함께 표시합니다.</span></div>'
 )
 
 NAV_ITEMS = [
@@ -122,9 +132,15 @@ def disc_banner(base: str, tools: list) -> str:
     return template.format(base=base)
 
 
+def disc_banner_list(base: str, tools: list) -> str:
+    """Disclosure for list/comparison pages (cards link to tool pages, not directly to /go/)."""
+    template = DISC_BANNER_AFF_LIST if has_live_affiliate(tools) else DISC_BANNER_NONE
+    return template.format(base=base)
+
+
 def site_footer(base: str) -> str:
     return f"""<footer class="site-footer">
-  <p class="footer-disclosure">TrimAI is reader-supported. Some links may become affiliate links in the future (<a href="{base}affiliate-disclosure.html">disclosure</a>). Paid placements, if any, are always labeled “Sponsored” or “Featured” and never affect rankings or price data. <span lang="ko">TrimAI는 앞으로 일부 링크를 통해 수수료를 받을 수 있으며, 유료 배치는 항상 “Sponsored/Featured”로 표시하고 순위에 영향을 주지 않습니다.</span></p>
+  <p class="footer-disclosure">TrimAI is reader-supported. Some links on this site are affiliate links — if you sign up through them, TrimAI may earn a commission at no extra cost to you (<a href="{base}affiliate-disclosure.html">disclosure</a>). Paid placements, if any, are always labeled “Sponsored” or “Featured” and never affect rankings or price data. <span lang="ko">TrimAI는 독자 지원으로 운영되며 일부 링크는 제휴 링크입니다. 이를 통해 가입하시면 추가 비용 없이 TrimAI가 수수료를 받을 수 있습니다. 유료 배치는 항상 “Sponsored/Featured”로 표시하고 순위에 영향을 주지 않습니다.</span></p>
   <div class="footer-top">
     <a class="footer-brand" href="{base}"><img src="{base}favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
     <nav class="footer-links" aria-label="Footer">
@@ -408,7 +424,7 @@ def build_category_page(cat: dict, tools: list, base: str, today: str) -> str:
     items = sort_tools([t for t in tools if cat["id"] in t.get("categories", [])], today)
     cards = "".join(card(t, base, today) for t in items) or '<p class="muted">No tools yet.</p>'
     body = f"""
-{disc_banner(base, items)}
+{disc_banner_list(base, items)}
 {crumbs(base, [("Home", base), ("Tools", base + "tools/"), (cat["name"], None)])}
 <h1>{esc(cat['name'])}</h1>
 <p>{esc(cat.get('description',''))}</p>
@@ -429,11 +445,17 @@ def build_tools_hub(tools: list, cats_doc: dict, base: str, today: str, updated_
         for c in cats
     )
     cards = "".join(card(t, base, today) for t in sort_tools(tools, today))
+    if has_live_affiliate(tools):
+        aff_line = ("Some outbound links are affiliate links (marked “Affiliate link”) and use "
+                    "rel=\"sponsored nofollow\"; the rest are plain official links. Affiliate links never change "
+                    "rankings or price data.")
+    else:
+        aff_line = "TrimAI has no affiliate links connected yet — outbound links are plain official links."
     body = f"""
-{disc_banner(base, tools)}
+{disc_banner_list(base, tools)}
 <h1>AI tools compared by price</h1>
 <p class="muted">Directory of AI writing, SEO, voice, video, presentation, automation and newsletter tools — with vendor affiliate program terms, free-plan notes and subscription-vs-API cost links. Data updated {esc(updated_at)}. English, with a Korean one-line summary on each page.</p>
-<p class="small muted">Only prices checked against the official pricing page show a verification date; everything else is marked “Price not yet verified”. TrimAI has no affiliate links connected yet — outbound links are plain official links.</p>
+<p class="small muted">Only prices checked against the official pricing page show a verification date; everything else is marked “Price not yet verified”. {aff_line}</p>
 <div class="chips">{chips}</div>
 <p><input id="q" class="search" type="search" placeholder="Filter tools…" aria-label="Filter tools"></p>
 <div class="grid" id="grid">{cards}</div>
@@ -553,13 +575,20 @@ def affcell(t: dict) -> str:
     status = aff.get("status")
     if status == "active":
         kind = "recurring" if aff.get("recurring") else "one-time"
+        if affiliate_live(t):
+            return f"Vendor program active — {aff.get('commission_summary')} ({kind}); TrimAI has an affiliate link connected"
         return f"Vendor program active — {aff.get('commission_summary')} ({kind}); TrimAI not enrolled yet (no link connected)"
     return f"Vendor program {status}"
 
 
 def build_tool_vs(a: dict, b: dict, pair: dict, base: str, today: str, updated_at: str) -> str:
+    if affiliate_live(a) or affiliate_live(b):
+        aff_sentence = ("Some tools compared here have affiliate links on their TrimAI tool pages (marked "
+                        "rel=\"sponsored nofollow\"); they never change rankings or price data.")
+    else:
+        aff_sentence = "TrimAI has no affiliate links connected — links are plain official links."
     body = f"""
-{disc_banner(base, [a, b])}
+{disc_banner_list(base, [a, b])}
 {crumbs(base, [("Home", base), ("Tools", base + "tools/"), (f"{a['name']} vs {b['name']}", None)])}
 <h1>{esc(a['name'])} vs {esc(b['name'])}</h1>
 <p>{esc(pair.get('verdict_en', ''))}</p>
@@ -572,7 +601,7 @@ def build_tool_vs(a: dict, b: dict, pair: dict, base: str, today: str, updated_a
 <tr><td>Pricing</td><td>{esc(price_line(a))}</td><td>{esc(price_line(b))}</td></tr>
 <tr><td>Vendor affiliate program</td><td>{esc(affcell(a))}</td><td>{esc(affcell(b))}</td></tr>
 </tbody></table></div>
-<p class="small muted">Vendor affiliate program terms verified {esc(updated_at)}. Prices show their own verification date; “not yet verified” means TrimAI has not confirmed a current price on the official page yet. TrimAI has no affiliate links connected — links are plain official links.</p>
+<p class="small muted">Vendor affiliate program terms verified {esc(updated_at)}. Prices show their own verification date; “not yet verified” means TrimAI has not confirmed a current price on the official page yet. {esc(aff_sentence)}</p>
 </div>
 <div class="card"><h2>Try them</h2><div class="cta-row"><a class="btn" href="{base}tools/{esc(a['slug'])}/">{esc(a['name'])} details</a><a class="btn btn-secondary" href="{base}tools/{esc(b['slug'])}/">{esc(b['name'])} details</a></div></div>
 """
@@ -788,11 +817,20 @@ def main():
     lines += ["", "## Tools"]
     for t in sort_tools(tools, today):
         lines.append(f"- [{t['name']}]({base}tools/{t['slug']}/): {t.get('one_liner','')}")
+    if has_live_affiliate(tools):
+        live_slugs = ", ".join(t["slug"] for t in tools if affiliate_live(t))
+        aff_llms = (f"TrimAI currently has affiliate links for these tools only: {live_slugs}. Their /go/ links go to "
+                    "the vendor's affiliate tracking URL and use rel=\"sponsored nofollow\". Every other /go/ link is a plain "
+                    "official link and TrimAI earns no commission from it. Affiliate links never change rankings or price data.")
+    else:
+        aff_llms = ("TrimAI has no affiliate links connected yet: every /go/ link is a plain official link and TrimAI earns "
+                    "no commission right now. If affiliate links are added, they will use rel=\"sponsored nofollow\" and will "
+                    "never change rankings or price data.")
     lines += [
         "",
         "## Notes",
         "- Prices are estimates checked against official pages; verify on the vendor's page before buying.",
-        "- TrimAI has no affiliate links connected yet: every /go/ link is a plain official link and TrimAI earns no commission right now. If affiliate links are added, they will use rel=\"sponsored nofollow\" and will never change rankings or price data.",
+        f"- {aff_llms}",
         "- Paid placements, if any, are always labeled Sponsored/Featured and never change rankings or price data.",
         f"- Affiliate disclosure: {base}affiliate-disclosure.html",
         f"- Privacy: {base}privacy.html",
