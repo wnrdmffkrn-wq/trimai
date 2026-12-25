@@ -142,7 +142,7 @@ def site_footer(base: str) -> str:
     return f"""<footer class="site-footer">
   <p class="footer-disclosure">TrimAI is reader-supported. Some links on this site are affiliate links — if you sign up through them, TrimAI may earn a commission at no extra cost to you (<a href="{base}affiliate-disclosure.html">disclosure</a>). Paid placements, if any, are always labeled “Sponsored” or “Featured” and never affect rankings or price data. <span lang="ko">TrimAI는 독자 지원으로 운영되며 일부 링크는 제휴 링크입니다. 이를 통해 가입하시면 추가 비용 없이 TrimAI가 수수료를 받을 수 있습니다. 유료 배치는 항상 “Sponsored/Featured”로 표시하고 순위에 영향을 주지 않습니다.</span></p>
   <div class="footer-top">
-    <a class="footer-brand" href="{base}"><img src="{base}favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
+    <a class="footer-brand" href="{base}"><img src="{base}favicon.svg" alt="TrimAI" width="20" height="20"><span>TrimAI</span></a>
     <nav class="footer-links" aria-label="Footer">
       <a href="{base}">Home</a>
       <a href="{base}tools/">Tools</a>
@@ -165,7 +165,7 @@ def header(base: str, current: str = "") -> str:
         links.append(f'<a href="{base}{path}"{cur}>{label}</a>')
     return (
         '<header class="site-header"><div class="wrap header-inner">'
-        f'<a class="brand" href="{base}" aria-label="TrimAI home"><img src="{base}favicon.svg" alt="" width="30" height="30"><span>TrimAI</span></a>'
+        f'<a class="brand" href="{base}" aria-label="TrimAI home"><img src="{base}favicon.svg" alt="TrimAI" width="30" height="30"><span>TrimAI</span></a>'
         f'<nav class="site-nav" aria-label="Main navigation">{"".join(links)}</nav>'
         '</div></header>'
     )
@@ -191,6 +191,7 @@ def page(title: str, description: str, base: str, body: str, canonical_path: str
 <meta name="theme-color" content="#F5F6FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="TrimAI">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">

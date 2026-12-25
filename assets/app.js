@@ -312,6 +312,9 @@
       "footer.feedback.title": "Found a bug or have a feature idea?",
       "footer.feedback.email": "Send feedback (Email)",
       "footer.feedback.github": "GitHub Issues",
+      "footer.channels.label": "More from the same team",
+      "footer.channels.blog": "챙김사전 Blog",
+      "footer.channels.youtube": "챙김사전 YouTube",
 
       "hub.kicker": "TRIMAI · FREE · NO SIGN-UP",
       "hub.h1": "AI text cleaner & AI cost calculator",
@@ -319,6 +322,18 @@
       "hub.badge1": "100% in-browser",
       "hub.badge2": "No sign-up",
       "hub.badge3": "Free forever",
+      "hub.demo.aria": "Example: messy AI text becomes clean text in one click. The cost calculator compares a $20 flat plan with $6.12 of API usage.",
+      "hub.demo.before": "Pasted AI text",
+      "hub.demo.after": "Cleaned",
+      "hub.demo.count": "180 → 161 chars",
+      "hub.demo.l1": "Meeting notes",
+      "hub.demo.l2": "Key point",
+      "hub.demo.l3": "launch Monday",
+      "hub.demo.l4": "See details",
+      "hub.demo.cost": "Cost calc · 25 msgs/day",
+      "hub.demo.flat": "Flat $20/mo",
+      "hub.demo.api": "API $6.12/mo",
+      "hub.demo.save": "−69%",
       "tab.cleaner": "AI Text Cleaner",
       "tab.cost": "AI Cost Calculator",
       "tabs.aria": "Choose a tool",
@@ -662,6 +677,9 @@
       "footer.feedback.title": "오류 제보나 추가했으면 하는 기능이 있나요?",
       "footer.feedback.email": "의견 보내기 (이메일)",
       "footer.feedback.github": "GitHub 이슈 등록",
+      "footer.channels.label": "같은 팀의 다른 채널",
+      "footer.channels.blog": "챙김사전 블로그",
+      "footer.channels.youtube": "챙김사전 유튜브",
 
       "hub.kicker": "TRIMAI · 무료 · 가입 없음",
       "hub.h1": "AI 복붙 글 정리 & AI 비용 계산기",
@@ -669,6 +687,18 @@
       "hub.badge1": "브라우저에서만 처리",
       "hub.badge2": "가입 없음",
       "hub.badge3": "평생 무료",
+      "hub.demo.aria": "예시: 마크다운 별표와 # 기호가 섞인 AI 답변이 한 번에 깔끔한 글로 바뀝니다. 비용 계산기는 월 $20 정액제와 $6.12 API 요금을 비교합니다.",
+      "hub.demo.before": "붙여넣은 AI 글",
+      "hub.demo.after": "정리 완료",
+      "hub.demo.count": "180 → 161자",
+      "hub.demo.l1": "회의 요약",
+      "hub.demo.l2": "핵심",
+      "hub.demo.l3": "월요일 출시",
+      "hub.demo.l4": "참고 자료 확인",
+      "hub.demo.cost": "비용 계산 · 하루 25개",
+      "hub.demo.flat": "정액 $20/월",
+      "hub.demo.api": "API $6.12/월",
+      "hub.demo.save": "−69%",
       "tab.cleaner": "AI 글 청소기",
       "tab.cost": "AI 비용 계산기",
       "tabs.aria": "도구 선택",
@@ -1469,6 +1499,12 @@
     var descKey = "meta." + PAGE + ".desc";
     var descEl = document.querySelector('meta[name="description"]');
     if (descEl && t[descKey]) descEl.setAttribute("content", t[descKey]);
+
+    /* Keep Open Graph locale in step with the language actually shown. */
+    var ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute("content", state.lang === "ko" ? "ko_KR" : "en_US");
+    var ogLocaleAlt = document.querySelector('meta[property="og:locale:alternate"]');
+    if (ogLocaleAlt) ogLocaleAlt.setAttribute("content", state.lang === "ko" ? "en_US" : "ko_KR");
 
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i++) {

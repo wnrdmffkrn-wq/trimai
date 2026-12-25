@@ -74,7 +74,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html" data-i18n-aria="brand.aria" aria-label="TrimAI home">
-      <img src="favicon.svg" alt="" width="30" height="30">
+      <img src="favicon.svg" alt="TrimAI" width="30" height="30">
       <span>TrimAI</span>
     </a>
     <nav class="site-nav" data-i18n-aria="nav.aria" aria-label="Main navigation">
@@ -89,19 +89,64 @@
 
 <main class="wrap" id="main">
   <section class="hub-hero">
-    <span class="kicker" data-i18n="hub.kicker">TRIMAI · FREE · NO SIGN-UP</span>
-    <h1 class="page-title" data-i18n="hub.h1">AI text cleaner &amp; AI cost calculator</h1>
-    <p class="hero-sub" data-i18n="hub.sub">Paste any ChatGPT, Claude, or Gemini reply to strip messy formatting in one click — or compare ChatGPT Plus and Claude Pro with API pricing in seconds. Everything runs privately in your browser.</p>
-    <div class="badges">
-      <span class="badge" data-i18n="hub.badge1">100% in-browser</span>
-      <span class="badge" data-i18n="hub.badge2">No sign-up</span>
-      <span class="badge" data-i18n="hub.badge3">Free forever</span>
+    <div class="hero-copy">
+      <span class="kicker" data-i18n="hub.kicker">TRIMAI · FREE · NO SIGN-UP</span>
+      <h1 class="page-title" data-i18n="hub.h1">AI text cleaner &amp; AI cost calculator</h1>
+      <p class="hero-sub" data-i18n="hub.sub">Paste any ChatGPT, Claude, or Gemini reply to strip messy formatting in one click — or compare ChatGPT Plus and Claude Pro with API pricing in seconds. Everything runs privately in your browser.</p>
+      <div class="badges">
+        <span class="badge" data-i18n="hub.badge1">100% in-browser</span>
+        <span class="badge" data-i18n="hub.badge2">No sign-up</span>
+        <span class="badge" data-i18n="hub.badge3">Free forever</span>
+      </div>
     </div>
+    <figure class="hero-anchor" data-i18n-aria="hub.demo.aria" aria-label="Example: messy AI text becomes clean text in one click. The cost calculator compares a $20 flat plan with $6.12 of API usage.">
+      <div class="ha-clean">
+        <div class="ha-pane ha-before">
+          <span class="ha-tag" data-i18n="hub.demo.before">Pasted AI text</span>
+          <div class="ha-lines mono">
+            <p><span class="dm">##</span> <span data-i18n="hub.demo.l1">Meeting notes</span></p>
+            <p><span class="dm">**</span><span data-i18n="hub.demo.l2">Key point</span><span class="dm">**</span> <span class="dm">—</span> <span data-i18n="hub.demo.l3">launch Monday</span></p>
+            <p><span class="dm">-</span> <span data-i18n="hub.demo.l4">See details</span></p>
+          </div>
+        </div>
+        <span class="ha-arrow" aria-hidden="true">→</span>
+        <div class="ha-pane ha-after">
+          <div class="ha-tag-row">
+            <span class="ha-tag" data-i18n="hub.demo.after">Cleaned</span>
+            <span class="ha-count mono" data-i18n="hub.demo.count">180 → 161 chars</span>
+          </div>
+          <div class="ha-lines">
+            <p data-i18n="hub.demo.l1">Meeting notes</p>
+            <p><span data-i18n="hub.demo.l2">Key point</span> - <span data-i18n="hub.demo.l3">launch Monday</span></p>
+            <p><span aria-hidden="true">•</span> <span data-i18n="hub.demo.l4">See details</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="ha-cost">
+        <span class="ha-cost-label" data-i18n="hub.demo.cost">Cost calc · 25 msgs/day</span>
+        <div class="ha-bar-row">
+          <span class="ha-cost-name" data-i18n="hub.demo.flat">Flat $20/mo</span>
+          <span class="ha-bar" aria-hidden="true"><i style="width:100%"></i></span>
+          <span class="ha-save"></span>
+        </div>
+        <div class="ha-bar-row">
+          <span class="ha-cost-name" data-i18n="hub.demo.api">API $6.12/mo</span>
+          <span class="ha-bar" aria-hidden="true"><i class="win" style="width:31%"></i></span>
+          <span class="ha-save" data-i18n="hub.demo.save">−69%</span>
+        </div>
+      </div>
+    </figure>
   </section>
 
   <nav class="seg hub-tabs" role="tablist" data-i18n-aria="tabs.aria" aria-label="Choose a tool">
-    <button type="button" class="active" id="tab-cleaner" role="tab" aria-selected="true" aria-controls="panel-cleaner" data-i18n="tab.cleaner">AI Text Cleaner</button>
-    <button type="button" id="tab-cost" role="tab" aria-selected="false" aria-controls="panel-cost" data-i18n="tab.cost">AI Cost Calculator</button>
+    <button type="button" class="active" id="tab-cleaner" role="tab" aria-selected="true" aria-controls="panel-cleaner">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h11"/><path d="M4 18h7"/><path d="M19 10l3 9"/><path d="M15 4l3 9"/></svg>
+      <span data-i18n="tab.cleaner">AI Text Cleaner</span>
+    </button>
+    <button type="button" id="tab-cost" role="tab" aria-selected="false" aria-controls="panel-cost">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+      <span data-i18n="tab.cost">AI Cost Calculator</span>
+    </button>
   </nav>
 
   <!-- PANEL 1: AI TEXT CLEANER -->
@@ -270,7 +315,7 @@
       </div>
     </section>
     <div class="footer-top">
-      <a class="footer-brand" href="index.html"><img src="favicon.svg" alt="" width="20" height="20"><span>TrimAI</span></a>
+      <a class="footer-brand" href="index.html"><img src="favicon.svg" alt="TrimAI" width="20" height="20"><span>TrimAI</span></a>
       <nav class="footer-links" data-i18n-aria="footer.aria" aria-label="Footer">
         <a href="index.html" data-i18n="nav.home">Home</a>
         <a href="clean.html" data-i18n="nav.clean">Text Cleaner</a>
@@ -280,6 +325,17 @@
         <a href="privacy.html" data-i18n="footer.privacyPolicy">Privacy Policy</a>
       </nav>
     </div>
+    <p class="footer-channels">
+      <span class="fc-label" data-i18n="footer.channels.label">More from the same team</span>
+      <a href="https://chaenggimsajeon.blogspot.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        <span data-i18n="footer.channels.blog">챙김사전 Blog</span>
+      </a>
+      <a href="https://www.youtube.com/@chaenggimsajeon" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>
+        <span data-i18n="footer.channels.youtube">챙김사전 YouTube</span>
+      </a>
+    </p>
     <p data-i18n="footer.tagline">Free AI text cleaner &amp; AI cost calculator. Everything runs in your browser.</p>
     <p data-i18n="footer.privacy">All processing happens on your device. No text is uploaded or stored.</p>
     <p data-i18n="footer.estimate">Costs are estimates — check official pricing pages before deciding.</p>
